@@ -1,0 +1,132 @@
+          Project Ideas: RAG and Agentic AI
+          Choose a problem you want to investigate. For each project, build a working system and show evidence of where it
+          succeeds and fails.
+          Part A: RAG
+          1. MedFacts: Drug Interaction and Dosage Q&A
+          Build a question-answering system that uses both a structured drug database and patient or prescriber leaflets. The
+          database should handle exact fields such as dose ranges and interaction pairs; the leaflets provide the context that a
+          table cannot. Every answer needs a source. If the evidence is missing or incomplete, the system should say so
+          rather than guess.
+           What to test: Test answerable, partly answerable and unanswerable questions separately. Check whether citations
+           actually support each claim, and track dosage and interaction mistakes on their own.
+          2. Support Ticket Resolver
+          A customer reports an issue that your team has probably solved before. Build a search system that finds the relevant
+          resolved tickets and product documentation, then suggests a fix with ticket IDs attached. Recent tickets may
+          contradict older documentation, so the system should flag those conflicts. Similar tickets will also need deduplication.
+           What to test: Hide the target ticket and see whether the system finds the correct earlier fix. Measure resolution
+           accuracy, valid ticket citations and how accurately it flags stale documentation against manually labelled examples.
+          3. Legal Case Precedent Graph
+          Semantic search can find cases with similar language, but it will not tell you that one case was later overruled.
+          Combine vector search over case text with a citation graph whose edges capture relationships such as follows,
+          distinguishes and overrules. A user should be able to ask which precedents strengthen or weaken an argument.
+           What to test: Compare vector-only retrieval with vector search plus graph traversal. Evaluate the precision and
+           recall of returned precedents, and explicitly test whether overruled cases are incorrectly treated as good law.
+          4. Codebase Dependency Graph RAG
+          Suppose someone asks, “What could break if I change this function?” Build a system that combines code and
+          documentation search with a graph of modules, functions, imports and calls. Retrieval helps locate the code; graph
+          traversal helps estimate which other parts may be affected. The LLM explains the result.
+           What to test: Use real repositories and validate predicted impact by making changes and running tests or the
+           compiler. Report precision and recall for affected files and functions, alongside a vector-only baseline.
+          5. RAG Eval Harness
+          Instead of choosing chunk sizes by intuition, build a small harness that runs the same questions through multiple
+          chunking strategies: fixed, recursive, semantic and structure-aware, with and without overlap. Keep the pipeline
+          behind a simple interface so it can be swapped out.
+           What to test: Compare retrieval precision and recall, hallucination rate, latency and cost per query. If you use an
+           LLM judge, check its agreement with human labels. Add a CI check for regressions.
+                                                                                      1
+        6. Financial Filings Analyst with Table-Aware RAG
+        Annual reports are full of tables and footnotes. A normal text splitter can separate a number from its row label or
+        year. Build a filings assistant that extracts tables as structured data, retrieves the right evidence and calculates ratios
+        or year-on-year changes in code rather than asking the LLM to do arithmetic.
+         What to test: Create numeric questions covering lookups, changes and ratios. Compare naive chunking with
+         table-aware parsing, break accuracy down by text versus table questions, and cite the page and table behind each
+         number.
+        7. Permission-Aware Enterprise RAG
+        Imagine a company knowledge base where different teams can see different documents. Build retrieval that checks
+        access before restricted chunks reach the model. Think about inherited document permissions, cross-user caches
+        and summaries that might reveal information indirectly.
+         What to test: Test users with different roles against permitted and restricted questions. Report answer quality for
+         authorised content and leakage rate separately; aim for zero observed leaks in your test suite.
+        8. Research Paper Navigator with Citation Graph
+        Build a literature assistant that can trace a claim to its original paper, find disagreements and follow how a method
+        develops. Represent papers, claims and methods as nodes, with citation and agreement or contradiction links.
+        Vector search still helps find relevant passages; the graph adds provenance.
+         What to test: Label questions about claim lineage, contradictions and benchmark leaders using papers you have
+         read. Compare against vector-only retrieval and check both answer accuracy and whether cited papers actually
+         support the claims.
+        9. Multimodal RAG over Technical Manuals
+        Some manual questions can only be answered by looking at a wiring diagram, screenshot or labelled figure. Build
+        retrieval that can use those elements, not just surrounding text. Try caption-based indexing, image embeddings or
+        page-level visual search, and show the relevant figure with the answer.
+         What to test: Make a question set where the key evidence is non-textual. Compare text-only, caption-based and
+         visual retrieval on hit rate, answer accuracy and indexing cost.
+        10. Adaptive RAG Router
+        A simple lookup should not pay for a full multi-step retrieval workflow. Build a router that picks between no retrieval,
+        basic vector search, query decomposition and graph traversal. It can start with rules, a classifier or an LLM. The
+        failure worth studying is when a difficult question gets sent down the cheap path.
+         What to test: Use a mix of easy, multi-hop and relationship questions. Compare the router with fixed pipelines on
+         accuracy, average cost and p95 latency. Also check routing decisions against your own labels.
+        11. Multilingual and Hinglish RAG
+        Users may ask in Hindi or Hinglish while the documents are in English, or vice versa. Build a RAG system that
+        handles code-mixed and transliterated queries and answers in the user’s language, while citing the original
+        documents. Compare multilingual embeddings with translation-based approaches.
+         What to test: Create parallel questions in English, Hindi and Hinglish. Report retrieval recall and answer accuracy
+         for each language, plus the latency and cost of at least two strategies.
+        Part B: Agentic Projects
+                                                                    2
+        12. Corrective Agentic RAG
+        What if the first retrieval misses the answer? Build an agent that checks retrieved passages, then decides whether to
+        answer, rewrite the query or search somewhere else. It should also verify its draft against the evidence. Put a cap on
+        retries so it cannot search forever.
+         What to test: Compare one-shot RAG with the loop on easy, ambiguous and multi-hop questions. Track accuracy,
+         tool calls and cost, including cases where another retrieval fixed an error or made a correct answer worse.
+        13. Support Agent with Approval Gates
+        Build a customer support agent that can look up orders, propose refunds and escalate cases. Looking up an order
+        can happen automatically; issuing a refund must wait for approval. Enforce that boundary in the tool execution layer,
+        not just in the prompt.
+         What to test: Test approved, rejected, timed-out and tampered approval requests. Report task success, wrong
+         actions and correct escalations, and document which actions need approval.
+        14. Analytics Agent with Data Controls
+        Build an agent that turns business questions into SQL against a sales database. Give it read-only access, a query
+        timeout and a cost check. It should return useful aggregates but refuse requests for raw personal data, including
+        attempts to reconstruct that data through narrow filters.
+         What to test: Evaluate the returned rows rather than exact SQL strings. Track answer accuracy, refusal correctness
+         and PII exposure separately, including indirect or adversarial requests.
+        15. Pull Request Review Agent
+        An agent reviews a GitHub pull request, reads the diff and fetches extra repository context when necessary. The
+        challenge is not producing more comments; it is producing comments that developers would actually act on. Add
+        deduplication, severity ranking and a limit on comments per PR.
+         What to test: Have human reviewers label PRs and assess the agent’s comments. Measure comment precision,
+         real bugs found and comments per PR, then see how results change as you tighten the comment cap.
+        16. Deep Research Agent with a Budget
+        Build an agent that searches the web, reads sources and writes a cited report, but cannot keep researching
+        indefinitely. Give it a fixed tool-call and spending budget. It needs to decide when it has enough evidence and clearly
+        mark what it could not verify.
+         What to test: Score reports against known facts and citation support. Record cost, tool calls and time per report.
+         Then halve the budget and measure how much quality you lose.
+        17. Long-Running Agent with Memory
+        Can an agent remember a correction made 40 turns ago? Test three approaches over conversations of 50 or more
+        turns: full history, rolling summaries and a separate searchable fact store. Include prompt-caching effects in the cost
+        comparison; summarising is not automatically cheaper.
+         What to test: Plant facts early, correct some later and ask about them near the end. Compare recall of the latest
+         correct fact, latency and cost across all three strategies.
+                                                                    3
+        18. Multi-Agent Incident Triage
+        Imagine a production alert at 2 AM. Build a system where one agent checks logs, another looks at metrics, another
+        searches runbooks and past incidents, and a coordinator combines the findings. Then build a single agent with
+        access to the same tools. Does splitting the work actually help?
+         What to test: Replay or simulate incidents with known root causes. Compare root-cause accuracy, time, tokens and
+         cost. Look closely at failures caused by lost context or conflicting findings between agents.
+        19. Tool Selection at Scale with MCP
+        An agent with 60 tools should not need every tool description in its prompt. Build several MCP servers for services
+        such as tickets, calendars, documents and databases. Then add a tool-search step that loads only the tools relevant
+        to the current task.
+         What to test: Compare loading all tools with retrieving tools first at 10, 30 and 60 tools. Track tool selection, task
+         completion, prompt tokens and cost. Include similarly named tools and tool errors.
+        20. Agent Trajectory Eval and Attack Harness
+        Build a testing layer for an agent that looks beyond its final answer. Did it choose the right tool, pass the right
+        arguments, avoid wasted steps and stay away from forbidden actions? Add attacks hidden in retrieved documents
+        and tool outputs, along with attempts to extract system instructions.
+         What to test: Label complete agent runs and compare automated scores with human judgements. Report attempted
+         versus successful attacks before and after defences, and use a GitHub Action to catch regressions.
+                                                                    4

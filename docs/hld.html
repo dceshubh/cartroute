@@ -1,0 +1,464 @@
+<title>CartRoute HLD</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky tab bar over a single 1100px column; each tab is a "view" routed by #hash. Receipt-mono used for data. */
+:root{
+  --bg:#f6f7f5; --panel:#ffffff; --ink:#18211d; --mute:#5d6a63; --line:#d9dfdb; --soft:#eef2ef;
+  --accent:#0f7b5f; --accent-soft:#e2f2ec;
+  --llm:#2d64c8; --llm-bg:#e8effc; --code:#0f7b5f; --code-bg:#e2f2ec; --hitl:#b06d12; --hitl-bg:#fbf0de;
+  --mem:#6650c8; --mem-bg:#eeebfa; --trust:#c03b33; --trust-bg:#fdf1f0; --ext:#5d6a63; --ext-bg:#f1f3f2;
+  --hi:#f2b705;
+  --f-display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Inter",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111614; --panel:#18201c; --ink:#e6ece8; --mute:#9aa8a0; --line:#2c3732; --soft:#1e2723;
+  --accent:#3fc69a; --accent-soft:#163329;
+  --llm:#7fa6f2; --llm-bg:#1a2640; --code:#3fc69a; --code-bg:#163329; --hitl:#e7a64a; --hitl-bg:#33260f;
+  --mem:#a898f0; --mem-bg:#252040; --trust:#f07a72; --trust-bg:#341a18; --ext:#9aa8a0; --ext-bg:#222a26; --hi:#f2c94c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111614; --panel:#18201c; --ink:#e6ece8; --mute:#9aa8a0; --line:#2c3732; --soft:#1e2723;
+  --accent:#3fc69a; --accent-soft:#163329;
+  --llm:#7fa6f2; --llm-bg:#1a2640; --code:#3fc69a; --code-bg:#163329; --hitl:#e7a64a; --hitl-bg:#33260f;
+  --mem:#a898f0; --mem-bg:#252040; --trust:#f07a72; --trust-bg:#341a18; --ext:#9aa8a0; --ext-bg:#222a26; --hi:#f2c94c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+header.top{padding-block:28px 14px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--f-display);font-size:clamp(28px,4vw,40px);line-height:1.1;margin:6px 0 8px;text-wrap:balance}
+.lede{color:var(--mute);max-width:70ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{font-family:var(--f-mono);font-size:12px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 10px;color:var(--mute)}
+.pill b{color:var(--ink);font-weight:500}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:22px}
+nav.tabs .inner{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{font-family:var(--f-display);font-weight:500;font-size:14px;color:var(--mute);text-decoration:none;padding:12px 12px 10px;border-bottom:2px solid transparent;white-space:nowrap}
+nav.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+nav.tabs a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h2{font-family:var(--f-display);font-size:22px;margin:0 0 6px;text-wrap:balance}
+h3{font-family:var(--f-display);font-size:16px;margin:18px 0 6px}
+p{margin:6px 0 10px;max-width:75ch}
+.muted{color:var(--mute)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.k{font-family:var(--f-mono);font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.big{font-family:var(--f-display);font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+code,.mono{font-family:var(--f-mono);font-size:.88em}
+.formula{font-family:var(--f-mono);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:nowrap;font-size:13px}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:11px;border-radius:4px;padding:1px 6px;margin-right:4px;vertical-align:1px}
+.t-core{background:var(--code-bg);color:var(--code)}
+.t-stretch{background:var(--hitl-bg);color:var(--hitl)}
+.t-key{background:var(--llm-bg);color:var(--llm)}
+.t-nokey{background:var(--ext-bg);color:var(--ext)}
+.t-syn{background:var(--trust-bg);color:var(--trust)}
+/* Architecture */
+.arch{display:grid;grid-template-columns:1fr;gap:14px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.btn{font-family:var(--f-body);font-size:13px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:6px 10px;cursor:pointer}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{border-color:var(--mute)}
+.diagram{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px}
+.diagram svg{display:block;min-width:820px;width:100%;height:auto}
+.node{cursor:pointer}
+.node rect{transition:opacity .2s,stroke-width .2s}
+.node:hover rect{stroke-width:2.4}
+.node.sel rect{stroke-width:3}
+.dim{opacity:.18}
+.edge{transition:opacity .2s}
+.edge.hl path{stroke:var(--hi);stroke-width:3}
+.stretch-off .stretch{display:none}
+@media (prefers-reduced-motion:reduce){.node rect,.edge{transition:none}}
+.detail h3{margin-top:0}
+.detail dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0;font-size:14px}
+.detail dt{color:var(--mute);font-family:var(--f-mono);font-size:12px;padding-top:2px}
+.detail dd{margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mute);margin-top:8px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1.5px solid}
+ol.steps{margin:8px 0 0;padding-left:20px}
+ol.steps li{margin:3px 0}
+ol.steps li.on{font-weight:600}
+/* Timeline */
+.tl{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.tl svg{display:block;min-width:820px;width:100%;height:auto}
+.phase-bar{cursor:pointer}
+.phase-bar:hover rect{filter:brightness(.95)}
+.phase-card ul{margin:6px 0;padding-left:18px}
+.phase-card li{margin:2px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+tr.head td{background:var(--accent-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.qa{counter-reset:q}
+.qa li{margin:6px 0}
+.chg{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;font-size:14px}
+.chg .who{font-family:var(--f-mono);font-size:12px;color:var(--accent)}
+footer{margin-top:28px;color:var(--mute);font-size:13px}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">High-level design · v0.2 · for owner review</div>
+  <h1>CartRoute</h1>
+  <p class="lede">A chat-first grocery planner. You log items as you think of them and say “shopping Saturday, at most 3 stores, within 15 miles.” CartRoute works out where to buy each item and which card to pay with, then learns from your receipts.</p>
+  <div class="meta">
+    <span class="pill">Framework <b>LangGraph · Python 3.12</b></span>
+    <span class="pill">Models <b>OpenAI (config-driven)</b></span>
+    <span class="pill">Feature freeze <b>Sun Dec 6</b></span>
+    <span class="pill">Submit <b>Wed Dec 9 PT</b></span>
+    <span class="pill">Hard deadline <b>Dec 10, 11:59 PM IST</b></span>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections"><div class="inner" id="tabs"></div></nav>
+
+<!-- OVERVIEW -->
+<section data-view="overview">
+  <div class="grid g3">
+    <div class="panel"><div class="k">Problem</div><p>US stores have no fixed retail price like India's MRP. The same item costs different amounts at different chains and in different weeks. Promotions, memberships and card rewards change the price again. Nobody combines your usual products, your cards and a route across several stores.</p></div>
+    <div class="panel"><div class="k">What the LLM does</div><p>It works out what you mean, resolves vague items (“milk” means your usual A2 milk), reads messy receipts and web pages, and handles the conversation.</p></div>
+    <div class="panel"><div class="k">What code does</div><p>Every number. An exact solver picks at most <i>k</i> stores, decides which item goes where and which card to use at each stop, and accounts for the travel between them. The LLM never does arithmetic.</p></div>
+  </div>
+  <h3>Objective</h3>
+  <div class="formula">min over T ⊆ S′, |T| ≤ k :  Σᵢ min_{s∈T} g(i,s)  +  λ·|T|  +  μ·TSP(home, T)     ·  g(i,s) = best pack price × (1 − best card reward at s)  ·  λ $/stop · μ $/mile</div>
+  <p class="muted">S′ is the stores that are inside your radius, not banned, and where you hold any required membership (Costco). If any item is unavailable at every store in T, that combination of stores is infeasible. The travel cost brute-forces the visiting order, which is at most 6 orders for 3 stops.</p>
+  <h3>How we build it: baseline first, each step justified by a measurement</h3>
+  <div class="tw"><table>
+    <tr><th>Rung</th><th>System</th><th>Experiment that justifies the next rung</th><th>Phase</th></tr>
+    <tr><td class="num">0</td><td>Deterministic solver, no LLM</td><td>E0: savings vs cheapest single store and vs your default store</td><td>P0+P1</td></tr>
+    <tr><td class="num">1</td><td>LLM-only planner</td><td>E1: cost gap and rule violations vs solver</td><td>P2</td></tr>
+    <tr><td class="num">2</td><td>LLM + solver, single agent</td><td>Retrieval ablation; router accuracy</td><td>P2</td></tr>
+    <tr class="head"><td class="num">3</td><td>Orchestrator + sub-agents</td><td>E2 (headline): accuracy, p95 latency, fault recovery (decision rule set in advance)</td><td>P2 → P4</td></tr>
+    <tr><td class="num">4</td><td>+ memory &amp; compaction</td><td>E3: recall, tokens per turn, cached-token ratio</td><td>P3</td></tr>
+  </table></div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section data-view="architecture" hidden>
+  <h2>Architecture</h2>
+  <p class="muted">Click any component for details. Pick a flow to light up its path. Turn Stretch off to see the minimum system that will ship.</p>
+  <div class="toolbar">
+    <span class="k">Flow</span>
+    <span id="flowBtns"></span>
+    <span style="flex:1"></span>
+    <button class="btn" id="stretchBtn" aria-pressed="true">Stretch: shown</button>
+  </div>
+  <div class="arch">
+    <div>
+      <div class="diagram" id="diagramWrap"><svg id="diagram" viewBox="0 0 980 560" role="img" aria-label="CartRoute architecture diagram"></svg></div>
+      <div class="legend">
+        <span><span class="sw" style="background:var(--llm-bg);border-color:var(--llm)"></span>LLM agent or step</span>
+        <span><span class="sw" style="background:var(--code-bg);border-color:var(--code)"></span>Deterministic code</span>
+        <span><span class="sw" style="background:var(--hitl-bg);border-color:var(--hitl)"></span>You confirm (interrupt) / trigger</span>
+        <span><span class="sw" style="background:var(--mem-bg);border-color:var(--mem)"></span>Memory &amp; state</span>
+        <span><span class="sw" style="background:var(--trust-bg);border-color:var(--trust);border-style:dashed"></span>Trust boundary</span>
+        <span><span class="sw" style="background:transparent;border-color:var(--mute);border-style:dashed"></span>Stretch</span>
+      </div>
+    </div>
+    <aside class="panel detail" id="detail" aria-live="polite"></aside>
+  </div>
+  <div class="panel" style="margin-top:14px" id="flowPanel"></div>
+</section>
+
+<!-- PHASES -->
+<section data-view="phases" hidden>
+  <h2>Phases and timeline</h2>
+  <p class="muted">Each phase ends at a review gate: a PR, its tests and a demo command, then your feedback and a merge. Click a bar to see what's in that phase. Diamonds mark decision dates.</p>
+  <div class="tl"><svg id="timeline" viewBox="0 0 980 290" role="img" aria-label="Phase timeline Nov 21 to Dec 10"></svg></div>
+  <div class="panel phase-card" style="margin-top:14px" id="phaseCard"></div>
+</section>
+
+<!-- MEMORY -->
+<section data-view="memory" hidden>
+  <h2>Memory &amp; harness</h2>
+  <div class="grid g3">
+    <div class="panel"><div class="k">Working memory</div><h3>Thread state</h3><p>Recent turns, current intent, pending confirmation, active trip. Saved by the SQLite checkpointer on the parent graph. Scout results are merged with a reducer (<code>operator.add</code>).</p><p><b>Compaction</b> runs at the first turn boundary after the context passes 60% of the budget, or when a trip closes. Just before compacting, a batched fact extraction saves anything worth keeping. E3 tests whether this loses facts.</p></div>
+    <div class="panel"><div class="k">Trip memory (episodic)</div><h3>One thread per trip</h3><p>Status goes <code>open → planned → closed | expired</code>. A trip closes when its matching receipt is uploaded, or expires after the trip date. Refresh runs start a new run on the trip's thread. They never inject into a thread that is waiting at an interrupt, and a per-thread lock prevents overlap.</p></div>
+    <div class="panel"><div class="k">Long-term memory</div><h3>Store + SQLite</h3><p><b>LangGraph Store</b>, keyed by tuple namespaces, e.g. <code>("user", uid, "prefs", "brand")</code>: profile, cards, preferences, running list. <b>SQLite tables</b>: purchases, observed prices, aliases, discovered stores. These are time series, so they need range queries.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="panel"><div class="k">Write policy</div><ul>
+      <li>Explicit statements (“I got a new Amex Gold”) are written immediately and confirmed back to you.</li>
+      <li>An inferred preference needs 3 or more purchases.</li>
+      <li>The latest explicit statement always wins.</li>
+      <li>Every record carries <code>source · updated_at · confidence</code>.</li>
+      <li>The memory writer runs only on profile, receipt and edit intents, plus the pre-compaction batch.</li>
+    </ul></div>
+    <div class="panel"><div class="k">Prompt caching</div><ul>
+      <li>Prompt prefix order: system prompt, then fixed tool schemas, then a versioned profile snapshot. Dates and the running list go in the suffix.</li>
+      <li>Set <code>prompt_cache_key</code> and log <code>prompt_tokens_details.cached_tokens</code>.</li>
+      <li>The cache lives for minutes, so we report hit rates <b>within an agent loop</b> and <b>across turns with real gaps</b> separately.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- EVALS -->
+<section data-view="evals" hidden>
+  <h2>Evaluation</h2>
+  <p class="muted">Every reported number comes from a run folder (git SHA, config, model IDs, raw JSONL). Every table has a column showing whether the data is real or synthetic.</p>
+  <div class="tw"><table>
+    <tr><th>#</th><th>Comparison</th><th>Decision rule (set before running)</th><th>Data</th></tr>
+    <tr><td>E0</td><td>Baselines: cheapest single store; your default store</td><td>Reference point only</td><td><span class="tag t-core">real</span></td></tr>
+    <tr><td>E1</td><td>LLM-only planner (mini model and a reasoning model) vs LLM + solver, with identical inputs</td><td>Adopt solver if LLM-only gap &gt; 1% or violations &gt; 0, with the CI excluding 0</td><td><span class="tag t-core">real</span></td></tr>
+    <tr class="head"><td>E2</td><td>Single ReAct agent (same tools, model and budget, parallel tool calls on) vs orchestrator + <code>Send</code> sub-agents</td><td>Adopt multi-agent only if accuracy is no worse <b>and</b> fault recovery or p95 latency improves beyond the CI</td><td><span class="tag t-core">real</span> replayed HAR files</td></tr>
+    <tr><td>E3</td><td>Full history vs compaction + structured memory, about 6 sessions × 30 turns</td><td>Adopt if recall is no worse and tokens per turn drop ≥ 30%</td><td><span class="tag t-syn">synthetic</span> scripts built on real items and prices</td></tr>
+    <tr><td>R</td><td>Retrieval ablation: exact/alias → BM25 → embeddings → hybrid RRF → + history prior → + LLM rerank</td><td>Pick the simplest arm within 2 points of the best top-1</td><td><span class="tag t-core">real</span> 150–300 labelled queries</td></tr>
+    <tr><td>λ</td><td>Sweep of the per-stop and per-mile penalties</td><td>Report dollars saved per extra stop</td><td><span class="tag t-core">real</span></td></tr>
+  </table></div>
+  <h3>Component metrics</h3>
+  <div class="tw"><table>
+    <tr><th>Component</th><th>Metric</th><th>Target</th></tr>
+    <tr><td>Item resolution</td><td>top-1 / recall@5 / MRR on a time split (learn from earlier receipts, test on later ones); override rate</td><td class="num">&gt; 85% top-1</td></tr>
+    <tr><td>Receipt agent</td><td>line-item F1; receipt line → product accuracy (10 gold receipts)</td><td class="num">&gt; 90%</td></tr>
+    <tr><td>Solver</td><td>agreement with the independent verifier (brute force + MILP)</td><td class="num">100%</td></tr>
+    <tr><td>Router</td><td>intent accuracy</td><td class="num">&gt; 95%</td></tr>
+    <tr><td>Scouts</td><td>price matches a hand-checked value; validity under 20% injected faults</td><td class="num">&gt; 95%</td></tr>
+    <tr><td>LLM judge</td><td>explanation faithfulness; κ between the two humans and between judge and humans, with CI (about 50 items, both labellers)</td><td class="num">κ ≥ 0.6</td></tr>
+    <tr><td>Security</td><td>attack success rate before and after defences, with CI (10–15 planted injections)</td><td class="num">report</td></tr>
+    <tr><td>System</td><td>p50/p95 latency · cost per plan · tokens per turn · cached-token ratio</td><td class="num">report</td></tr>
+  </table></div>
+</section>
+
+<!-- RUBRIC -->
+<section data-view="rubric" hidden>
+  <h2>Spec &amp; rubric coverage</h2>
+  <div class="tw"><table>
+    <tr><th>Requirement</th><th>Where</th><th>Evidence at submission</th></tr>
+    <tr><td>Problem specificity</td><td>Design doc §1; README line 1</td><td>“Multi-store, card-aware plan for a 10–30 item list”</td></tr>
+    <tr><td>Data processing</td><td>P1 providers + provenance; P3 receipts; P4 live scouts</td><td>Receipt F1, source and date on every price</td></tr>
+    <tr><td>Retrieval design</td><td>P2 match cascade + ablation</td><td>top-1 / recall@5 / MRR table + ADR</td></tr>
+    <tr><td>Orchestration</td><td>Router, interrupts, <code>Send</code>, memory, compaction, trust boundary</td><td>Graph diagram generated from code; E2; E3</td></tr>
+    <tr><td>Evaluations</td><td>E0–E3, retrieval ablation, judge + κ, security</td><td>RESULTS.md with CIs and run IDs</td></tr>
+    <tr><td>Decision reasoning</td><td>ADRs linked to run IDs; evolution ladder</td><td>DECISIONS.md, final-choice ADR</td></tr>
+    <tr><td>≥ 2 approaches + justified final choice</td><td>E1, E2 with decision rules set in advance</td><td>Final-choice ADR (P5)</td></tr>
+    <tr><td>Failure analysis in README</td><td>FAILURE_LOG updated every phase</td><td>README section</td></tr>
+    <tr><td>Deliverables</td><td>P6</td><td>Repo access by Dec 8 · 5-page docs · 3-min video</td></tr>
+    <tr><td>No reuse · no fabrication</td><td>Fresh code; data integrity rules</td><td>Git history; source tags; synthetic flags; CI blocks <code>model=fake</code></td></tr>
+  </table></div>
+</section>
+
+<!-- RISKS -->
+<section data-view="risks" hidden>
+  <h2>Risks &amp; decision dates</h2>
+  <div class="tw"><table>
+    <tr><th>Risk</th><th>Impact</th><th>Mitigation / decision</th></tr>
+    <tr><td>Cohort OpenAI key arrives late</td><td>Blocks P2</td><td><b>Tue Nov 24:</b> switch to a personal key (about $20) if it hasn't arrived. P0+P1 need no key.</td></tr>
+    <tr><td>Walmart bot protection</td><td>No live Walmart prices</td><td>4-hour timebox on <b>Dec 3</b>, then fall back to receipts and weekly ads. Log it in the failure log.</td></tr>
+    <tr><td>Your data-entry time</td><td>P1 slips</td><td>About 40–50 products. Only Kroger is pulled automatically. A missing price means the item is unavailable there.</td></tr>
+    <tr><td>Browser scout returns a poisoned price</td><td>Wrong plan</td><td>Prices parsed from structured page data, checked against the DOM, flagged if ±50% off, domain allowlist.</td></tr>
+    <tr><td>Bad card-rule poisons memory</td><td>Every future plan is wrong</td><td>New rules need your confirmation; rates above 10% are rejected.</td></tr>
+    <tr><td>Interrupt re-execution</td><td>Duplicate writes</td><td>The interrupt comes first in its node, and that node has no side effects.</td></tr>
+    <tr><td>Small n</td><td>Weak claims</td><td>Count at item level (about 600 decisions), paired bootstrap CIs, honest reporting.</td></tr>
+    <tr><td>Timeline</td><td>Half-built system</td><td>Core/Stretch split, cut order by date, feature freeze <b>Dec 6</b>.</td></tr>
+  </table></div>
+  <h3>Cut order if behind</h3>
+  <ol class="steps">
+    <li><b>Dec 3:</b> Target/TJ scouts, offers agent, discovery research, scheduler</li>
+    <li><b>Dec 4:</b> live Walmart (keep the recorded HAR files)</li>
+    <li><b>Dec 5:</b> secondary judge criteria, onboarding/map UI</li>
+    <li><b>Dec 6:</b> E3 cut to 3 sessions</li>
+  </ol>
+</section>
+
+<!-- REVIEW -->
+<section data-view="review" hidden>
+  <h2>What the 4 review agents changed</h2>
+  <div class="panel chg">
+    <div class="who">Feasibility</div><div>The plan needs 95–100 hours, and 35–45 of those are work only you can do. So: dates reset, P0+P1 merged, E2 moved into P2 on replayed data, a key decision date, Walmart timeboxed, scheduler replaced by a refresh command, feature freeze Dec 6, submit Dec 9.</div>
+    <div class="who">Correctness</div><div>Solver objective made precise (order-dependent travel, pack sizes, membership, items unavailable at a store). The verifier is now independent of the solver. Fixed: interrupt re-execution, per-trip threads, tuple namespaces, time series moved to SQLite, cache lifetime handling, a trust boundary that checks values as well as schemas, and a fair E1/E2 setup.</div>
+    <div class="who">Compliance</div><div>Added: synthetic-data rules, a final-choice ADR, a 5-page docs outline, an evolution ladder to counter “architecture-first” bias, and decision rules set before each experiment.</div>
+    <div class="who">Grader</div><div>Retrieval was projected at 2/5, so a retrieval ablation was added. Evals: count at item level and report CIs. Orchestration: P4 shrunk. Also added a demo script and a README first screen, and dropped work that doesn't move the grade.</div>
+  </div>
+  <h3>Open questions for you</h3>
+  <ol class="qa">
+    <li><b>Stretch items you specifically wanted:</b> the offers research agent and the night-before scheduler are Stretch now (no rubric credit, high risk). Keep them as Stretch, or promote one to Core?</li>
+    <li><b>Repo name and location:</b> private <code>dceshubh/cartroute</code>, kept locally at <code>…/Nov 2026 Cohort/cartroute/</code> (gitignored by the course repo, same as the week-2 starter)?</li>
+    <li><b>Kroger developer account:</b> can you sign up today? It is free, but I can't create accounts for you.</li>
+    <li><b>Personal key fallback:</b> OK to use a personal OpenAI key on Nov 24 if the cohort key hasn't arrived?</li>
+    <li><b>Weekly time:</b> is 2.5 h on weekdays and 8–10 h on weekend days realistic for you?</li>
+  </ol>
+</section>
+
+<footer>CartRoute HLD v0.2 · source: <code>docs/HLD.md</code>, <code>docs/PLAN.md</code>, <code>docs/DECISIONS.md</code></footer>
+</div>
+
+<script>
+(function(){
+const VIEWS=[["overview","Overview"],["architecture","Architecture"],["phases","Phases"],["memory","Memory"],["evals","Evaluation"],["rubric","Rubric fit"],["risks","Risks"],["review","Review & questions"]];
+const tabs=document.getElementById('tabs');
+tabs.innerHTML=VIEWS.map(([id,l])=>`<a href="#${id}" data-tab="${id}">${l}</a>`).join('');
+function route(){
+  const h=(location.hash||'#overview').slice(1);
+  const id=VIEWS.some(v=>v[0]===h)?h:'overview';
+  document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==id);
+  tabs.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.tab===id?'page':'false'));
+}
+addEventListener('hashchange',route);route();
+
+/* ---------- Architecture ---------- */
+const K={llm:['var(--llm-bg)','var(--llm)'],code:['var(--code-bg)','var(--code)'],hitl:['var(--hitl-bg)','var(--hitl)'],mem:['var(--mem-bg)','var(--mem)'],ext:['var(--ext-bg)','var(--ext)']};
+const N=[
+ {id:'user',x:20,y:28,w:160,h:54,t:'You',s:'chat · CLI · receipts',k:'ext',tier:'Core',ph:'P2 / P6',what:'One chat thread after onboarding. Onboarding is config files (cards.yaml, memberships.yaml, profile.yaml); an onboarding UI is Stretch.',why:'You asked for a single conversation, not a form-driven app.',ev:'Demo video; golden conversations'},
+ {id:'router',x:20,y:128,w:160,h:58,t:'Intent Router',s:'log · plan · receipt · profile · edit · ?',k:'llm',tier:'Core',ph:'P2',what:'Classifies each message with structured output from a small, cheap model.',why:'Logging items must not trigger planning. Each intent goes to a different path.',ev:'Intent accuracy > 95%'},
+ {id:'receipt',x:20,y:232,w:160,h:58,t:'Receipt Agent',s:'vision → lines → products',k:'llm',tier:'Core',ph:'P3',what:'Extracts receipt lines with a vision model, then matches each line to a product using the item-matching steps. Writes purchases and observed prices, updates preferences, and closes the matching trip.',why:'Receipts are the only source of real Costco and Safeway prices, and they show which products you actually buy.',ev:'Line F1, line → product accuracy on 10 gold receipts'},
+ {id:'memw',x:20,y:336,w:160,h:58,t:'Memory writer · Compactor',s:'facts → Store · summarize turns',k:'llm',tier:'Core',ph:'P3',what:'The writer runs on profile, receipt and edit intents, plus one batch extraction before each compaction. The compactor summarizes old turns at the first turn boundary after 60% of the budget.',why:'Long chats stay cheap without losing facts. E3 tests this.',ev:'E3 recall; tokens per turn'},
+ {id:'resolve',x:232,y:58,w:300,h:50,t:'① Resolve items',s:'UPC → alias → hybrid RRF → history → LLM pick',k:'llm',tier:'Core',ph:'P2',what:'Each item goes through the matching steps in order. With no history it falls back to a category default and asks you.',why:'“Milk” has to mean your milk. Abbreviations like “KS ORG WHL MLK” defeat plain embeddings.',ev:'Retrieval ablation: top-1 / recall@5 / MRR'},
+ {id:'confirm',x:232,y:118,w:300,h:46,t:'② ⏸ Confirm list',s:'interrupt · first statement, no side effects',k:'hitl',tier:'Core',ph:'P2',what:'LangGraph interrupt() shows you the resolved list. You approve or change it, and Command(resume=…) continues.',why:'A wrong product match costs money and nobody notices. This is the cheapest guard.',ev:'Override rate'},
+ {id:'fanout',x:232,y:174,w:300,h:46,t:'③ Fan out (Send)',s:'one scout per chain · reducer join · RetryPolicy',k:'llm',tier:'Core',ph:'P2 → P4',what:'Send dispatches the scouts in parallel. Their results merge through an Annotated[list, operator.add] reducer.',why:'Context isolation, parallel calls, and a trust boundary. Kept only if E2 says so.',ev:'E2 (headline)'},
+ {id:'solver',x:232,y:230,w:300,h:50,t:'④ Solver + rules engine',s:'exact · ≤k stores · TSP order · best card per store',k:'code',tier:'Core',ph:'P1',what:'Considers every set of up to k stores and every visiting order. Card rules handle network acceptance and Prime pricing. An independent verifier checks the result by brute-force assignment and a PuLP MILP.',why:'LLMs drop items and get totals wrong. E1 measures how much.',ev:'Agreement with the verifier; E1'},
+ {id:'explain',x:232,y:290,w:300,h:50,t:'⑤ Explain + ⏸ edits',s:'solver numbers only · edits → re-solve',k:'hitl',tier:'Core',ph:'P2',what:'The explanation can only cite numbers from the solver output, and a code check enforces it. Edits become constraints, and the solver runs again.',why:'Keeps the explanation faithful to the plan. Edits stay deterministic.',ev:'LLM-judge faithfulness, κ against your labels'},
+ {id:'disc',x:604,y:54,w:350,h:44,t:'Discovery',s:'OSM nearby → map to chain (cached)',k:'code',tier:'Core',ph:'P1',what:'An Overpass query for supermarkets near the trip origin, cached, with a mirror and timeout. Each result is mapped to a known chain.',why:'Stores aren’t fixed. The plan uses wherever you are.',ev:'Recall against a manual map survey'},
+ {id:'kroger',x:604,y:106,w:350,h:44,t:'Kroger scout',s:'QFC · Fred Meyer · official API (locationId)',k:'llm',tier:'Core',ph:'P1 → P4',what:'Live per-store regular and promo prices from the official free API.',why:'The only legal, structured live price source.',ev:'Price accuracy; coverage'},
+ {id:'snap',x:604,y:158,w:350,h:44,t:'Snapshot / receipt / weekly-ad scout',s:'Costco · Safeway · Whole Foods · others',k:'llm',tier:'Core',ph:'P1',what:'Prices from your receipts and weekly ads, each with a source and date. A missing price means the item counts as unavailable at that store.',why:'Costco’s website prices aren’t its warehouse prices, so receipts are ground truth.',ev:'Coverage; staleness'},
+ {id:'walmart',x:604,y:210,w:350,h:44,t:'Walmart browser scout',s:'Playwright · JSON-LD parse · DOM-verified · 4 h box',k:'llm',tier:'Core',ph:'P4',what:'The LLM only navigates, inside a domain allowlist. Prices are parsed from structured page data, checked against the DOM, and flagged if more than ±50% off.',why:'A real agentic web task where the page can attack the agent, which makes it the security showcase.',ev:'Price accuracy; attack success rate'},
+ {id:'offers',x:604,y:262,w:350,h:44,t:'Offers Research Agent',s:'card terms · perks · new rules need your OK',k:'llm',tier:'Stretch',ph:'P4+',what:'Researches card and membership terms. New RewardRules need your confirmation, and rates above 10% are rejected.',why:'Keeps card data current. cards.yaml covers Core.',ev:'Rule correctness against issuer terms'},
+ {id:'refresh',x:604,y:338,w:350,h:40,t:'Refresh command',s:'make refresh TRIP=id · new run · per-thread lock',k:'hitl',tier:'Core',ph:'P4',what:'Re-plans a saved trip with fresh prices and shows what changed. Can run from cron.',why:'Prices change between Tuesday and Saturday.',ev:'—'},
+ {id:'sched',x:604,y:388,w:350,h:40,t:'Scheduler (night-before run)',s:'APScheduler',k:'hitl',tier:'Stretch',ph:'P4+',what:'Automatically runs the refresh the night before a trip.',why:'Convenience; it earns no rubric credit.',ev:'—'},
+ {id:'work',x:20,y:466,w:220,h:66,t:'Working memory',s:'thread checkpointer (SQLite)',k:'mem',tier:'Core',ph:'P0',what:'Messages, intent, pending confirmation, active trip, token count, merged prices.',why:'Lets the graph pause at an interrupt and resume later, even days later.',ev:'—'},
+ {id:'trip',x:256,y:466,w:220,h:66,t:'Trip memory',s:'one thread per trip · open→closed',k:'mem',tier:'Core',ph:'P3',what:'Holds the trip date, constraints, resolved list and plan. Closed by a receipt, or expires after the trip date.',why:'Trip details matter only until Saturday.',ev:'Expiry correctness'},
+ {id:'store',x:492,y:466,w:220,h:66,t:'Long-term Store',s:'("user",uid,"prefs","brand") …',k:'mem',tier:'Core',ph:'P3',what:'Profile, cards, brand and store preferences, running list. Every record has source, updated_at and confidence.',why:'Lets CartRoute remember you across chats.',ev:'E3 recall across sessions'},
+ {id:'sql',x:728,y:466,w:226,h:66,t:'SQLite tables',s:'purchases · prices · aliases · stores',k:'mem',tier:'Core',ph:'P1/P3',what:'Time-series data with range queries: purchase history, observed prices, learned aliases, discovered stores.',why:'A key-value Store is a poor fit for time-series queries.',ev:'—'}
+];
+const E=[
+ ['user','router','b','',''],['router','resolve','r','plan',''],['router','receipt','b','',''],['router','memw','b','',''],
+ ['router','store','x','log',''],
+ ['resolve','confirm','b','',''],['confirm','fanout','b','',''],['fanout','solver','b','',''],['solver','explain','b','',''],
+ ['fanout','disc','r','',''],['fanout','kroger','r','',''],['fanout','snap','r','',''],['fanout','walmart','r','',''],['fanout','offers','r','','stretch'],
+ ['walmart','solver','l','validated rows',''],
+ ['receipt','sql','x','',''],['receipt','store','x','',''],['memw','store','x','',''],['memw','offers','x','','stretch'],
+ ['explain','work','x','',''],['refresh','fanout','l','',''],['sched','refresh','u','','stretch'],['confirm','trip','x','','']
+];
+const F={
+ log:{l:'Log items',n:['user','router','store'],steps:['You type “milk, bread, eggs”.','The router classifies it as log_items.','The items are added to your running list in the Store. Nothing is planned.']},
+ plan:{l:'Plan a trip',n:['user','router','resolve','confirm','fanout','disc','kroger','snap','walmart','solver','explain','work','trip'],steps:['“Shopping Saturday, ≤3 stores, 15 mi” creates a Trip on its own thread.','Items are resolved to your usual products.','⏸ You confirm the list (interrupt).','Discovery finds stores near you.','Send fans out to one scout per chain, running in parallel.','Validated price rows merge through the reducer.','The solver computes the exact best set of stores, visiting order and cards.','⏸ The explanation shows the plan. Your edits become constraints and the solver runs again.']},
+ receipt:{l:'Upload receipt',n:['user','router','receipt','sql','store','trip'],steps:['You upload a photo or PDF.','The vision model extracts the lines.','Each line is matched to a product (alias → BM25/embed → LLM).','Purchases and observed prices are written to SQLite.','Preferences update (needs ≥ 3 purchases).','The matching open trip is closed.']},
+ profile:{l:'New card',n:['user','router','memw','store','offers'],steps:['“I got an Amex Gold.”','The router classifies it as profile_change.','The memory writer updates the Store and confirms back to you.','Stretch: the offers agent looks up the card terms. New rules need your OK.']},
+ refresh:{l:'Refresh trip',n:['refresh','sched','fanout','kroger','snap','walmart','solver','explain'],steps:['make refresh TRIP=id (or the Stretch scheduler) starts a new run on the trip thread.','The scouts fetch fresh prices.','The solver re-plans and shows the difference from the last plan.','If a fetch fails, cached prices are used and labelled as stale.']}
+};
+const svg=document.getElementById('diagram');const NS='http://www.w3.org/2000/svg';
+const byId=Object.fromEntries(N.map(n=>[n.id,n]));
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+function anchor(n,side){return side==='r'?[n.x+n.w,n.y+n.h/2]:side==='l'?[n.x,n.y+n.h/2]:side==='t'?[n.x+n.w/2,n.y]:[n.x+n.w/2,n.y+n.h]}
+function build(){
+  svg.innerHTML='';
+  const defs=el('defs',{});const m=el('marker',{id:'ar',viewBox:'0 0 10 10',refX:'9',refY:'5',markerWidth:'6',markerHeight:'6',orient:'auto-start-reverse'},defs);
+  el('path',{d:'M0,0L10,5L0,10z',fill:'var(--mute)'},m);
+  // group frames
+  el('rect',{x:218,y:18,width:328,height:336,rx:12,fill:'var(--panel)',stroke:'var(--ink)','stroke-width':1.4});
+  el('text',{x:382,y:40,'text-anchor':'middle','font-family':'var(--f-display)','font-size':14,'font-weight':600,fill:'var(--ink)'}).textContent='Trip Planner · orchestrator subgraph';
+  el('rect',{x:590,y:18,width:378,height:300,rx:12,fill:'var(--trust-bg)',stroke:'var(--trust)','stroke-dasharray':'6 5'});
+  el('text',{x:779,y:40,'text-anchor':'middle','font-size':11.5,'font-weight':600,fill:'var(--trust)'}).textContent='Sub-agents · untrusted input · IDs/enums only';
+  el('rect',{x:10,y:444,width:958,height:100,rx:12,fill:'var(--mem-bg)',stroke:'var(--mem)'});
+  el('text',{x:22,y:460,'font-size':12,'font-weight':600,fill:'var(--mem)'}).textContent='Memory & state';
+  // edges
+  const eg=el('g',{id:'edges'});
+  E.forEach(([a,b,mode,label,cls],i)=>{
+    const A=byId[a],B=byId[b];let p1,p2;
+    if(mode==='r'){p1=anchor(A,'r');p2=anchor(B,'l')}
+    else if(mode==='l'){p1=anchor(A,'l');p2=anchor(B,'r')}
+    else if(mode==='u'){p1=anchor(A,'t');p2=anchor(B,'b')}
+    else if(mode==='x'){p1=anchor(A,'b');p2=anchor(B,'t')}
+    else {p1=anchor(A,'b');p2=anchor(B,'t')}
+    let d;
+    if(mode==='r'||mode==='l'){const mx=(p1[0]+p2[0])/2;d=`M${p1[0]},${p1[1]} C${mx},${p1[1]} ${mx},${p2[1]} ${p2[0]},${p2[1]}`}
+    else{const my=(p1[1]+p2[1])/2;d=`M${p1[0]},${p1[1]} C${p1[0]},${my} ${p2[0]},${my} ${p2[0]},${p2[1]}`}
+    const g=el('g',{class:'edge'+(cls?' '+cls:''),'data-a':a,'data-b':b},eg);
+    el('path',{d,fill:'none',stroke:'var(--mute)','stroke-width':1.3,'marker-end':'url(#ar)',opacity:.75},g);
+    if(label){const t=el('text',{x:(p1[0]+p2[0])/2,y:(p1[1]+p2[1])/2-4,'text-anchor':'middle','font-size':10,fill:'var(--code)'},g);t.textContent=label}
+  });
+  // nodes
+  N.forEach(n=>{
+    const [bg,st]=K[n.k];const g=el('g',{class:'node'+(n.tier==='Stretch'?' stretch':''),'data-id':n.id,tabindex:0,role:'button','aria-label':n.t});
+    el('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:8,fill:bg,stroke:st,'stroke-width':1.4,'stroke-dasharray':n.tier==='Stretch'?'5 4':'none'},g);
+    const tx=el('text',{x:n.x+10,y:n.y+20,'font-size':13,'font-weight':600,fill:st,'font-family':'var(--f-display)'},g);tx.textContent=n.t;
+    const s=el('text',{x:n.x+10,y:n.y+37,'font-size':10.5,fill:'var(--ink)'},g);s.textContent=n.s;
+    if(n.tier==='Stretch'){const b=el('text',{x:n.x+n.w-8,y:n.y+16,'text-anchor':'end','font-size':9.5,'font-weight':600,fill:'var(--hitl)'},g);b.textContent='STRETCH'}
+    g.addEventListener('click',()=>select(n.id));
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(n.id)}});
+  });
+}
+const detail=document.getElementById('detail');
+let selected='solver',flow=null;
+function select(id){selected=id;const n=byId[id];
+  svg.querySelectorAll('.node').forEach(g=>g.classList.toggle('sel',g.dataset.id===id));
+  const kind={llm:'LLM agent / step',code:'Deterministic code',hitl:'Human-in-the-loop / trigger',mem:'Memory & state',ext:'User surface'}[n.k];
+  detail.innerHTML=`<div class="k">${kind}</div><h3>${n.t}</h3>
+  <span class="tag ${n.tier==='Core'?'t-core':'t-stretch'}">${n.tier}</span><span class="tag t-nokey">${n.ph}</span>
+  <dl><dt>What</dt><dd>${n.what}</dd><dt>Why</dt><dd>${n.why}</dd><dt>Measured by</dt><dd>${n.ev}</dd></dl>`;
+}
+function setFlow(f){flow=flow===f?null:f;
+  document.querySelectorAll('#flowBtns .btn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===flow));
+  const on=flow?new Set(F[flow].n):null;
+  svg.querySelectorAll('.node').forEach(g=>g.classList.toggle('dim',!!on&&!on.has(g.dataset.id)));
+  svg.querySelectorAll('.edge').forEach(g=>{const hit=on&&on.has(g.dataset.a)&&on.has(g.dataset.b);g.classList.toggle('hl',!!hit);g.classList.toggle('dim',!!on&&!hit)});
+  const fp=document.getElementById('flowPanel');
+  if(!flow){fp.innerHTML='<div class="k">Flows</div><p class="muted">Pick a flow above to see its steps and light up its path.</p>';return}
+  fp.innerHTML=`<div class="k">Flow</div><h3 style="margin-top:2px">${F[flow].l}</h3><ol class="steps">${F[flow].steps.map(s=>`<li>${s}</li>`).join('')}</ol>`;
+}
+document.getElementById('flowBtns').innerHTML=Object.entries(F).map(([k,v])=>`<button class="btn" data-f="${k}" aria-pressed="false">${v.l}</button>`).join(' ');
+document.querySelectorAll('#flowBtns .btn').forEach(b=>b.addEventListener('click',()=>setFlow(b.dataset.f)));
+const sb=document.getElementById('stretchBtn');
+sb.addEventListener('click',()=>{const on=sb.getAttribute('aria-pressed')!=='true';sb.setAttribute('aria-pressed',on);sb.textContent=on?'Stretch: shown':'Stretch: hidden';document.getElementById('diagramWrap').classList.toggle('stretch-off',!on)});
+build();select('solver');setFlow('plan');
+
+/* ---------- Timeline ---------- */
+const P=[
+ {id:'P0+P1',from:0,to:2,row:0,c:'code',key:false,title:'Foundation, data layer, exact solver, E0',gate:'Mon Nov 23',
+  tasks:['Repo, uv, ruff, pytest, CI, PR template with review-gate checklist','Pydantic domain models; LangGraph skeleton with the checkpointer on the parent graph','Eval harness: runs/ folders record SHA, config and model; synthetic column; CI blocks model=fake','Catalog of about 40–50 products; Snapshot, Kroger and Receipt PriceProviders','OSM discovery (cached); haversine travel; rules engine for cards and memberships','Exact solver plus an independent verifier (brute-force assignment + PuLP)','E0 baselines on real lists against the W48 snapshot'],
+  exit:'Solver agrees with the verifier on 100% of cases · make demo-p1 prints a real plan · E0 in runs/'},
+ {id:'Data sprint',from:0,to:4,row:1,c:'ext',key:false,title:'Your data sprint (in parallel)',gate:'feeds P1/P2',
+  tasks:['Sign up for the Kroger developer app (today)','25–30 receipts; hand-label 10 as gold','20–30 real lists, each with its source','cards.yaml · memberships.yaml · profile.yaml (metadata only)','W48 snapshot: Kroger pull + weekly ads + receipts','Book the Sat Dec 5 labelling session with your wife'],exit:'Data in data/ with source and captured_at on every row'},
+ {id:'P2',from:4,to:8,row:0,c:'llm',key:true,title:'Single-agent planner, retrieval ablation, E1, thin multi-agent, E2 v0',gate:'Sun Nov 29 (after a real shop)',
+  tasks:['Router (6 intents); running list','Item matching steps + cold start; retrieval ablation (150–300 labelled queries)','Confirm interrupt (first statement, no side effects); solve + explain with only solver numbers; edits → re-solve','E1: LLM-only (mini + reasoning model) vs LLM + solver, same inputs','Thin multi-agent path: Send → snapshot scouts → reducer → solver','E2 v0 on replay vs a single ReAct agent (same tools and budget)','About 20 golden conversations (marked synthetic)'],
+  exit:'E1, E2 v0 and the retrieval ablation produced · real shop done with the CLI'},
+ {id:'P3',from:9,to:11,row:0,c:'mem',key:true,title:'Receipts, memory, compaction, caching, E3',gate:'Wed Dec 2',
+  tasks:['Receipt agent: vision → lines → matching → history, prices, preferences; trip closed','Store (tuple namespaces) + SQLite time-series tables','Write policy; memory writer on selected intents + pre-compaction batch','Compaction at the first boundary after 60% of the budget or on trip close','Prompt prefix layout, prompt_cache_key, cached_tokens logged','E3: about 6 × 30-turn sessions on real items and prices (synthetic scripts)'],exit:'Receipt F1 on the gold set · E3 produced · learned preferences checked'},
+ {id:'P4',from:12,to:14,row:0,c:'trust',key:true,title:'Live research layer, fault tolerance, final E2',gate:'Sat Dec 5',
+  tasks:['Live Kroger scout','Walmart browser scout: JSON-LD parse, DOM check, allowlist, 4 h timebox','RetryPolicy, timeouts, circuit breaker, stale-cache fallback, ±50% anomaly flag','make refresh TRIP=id (new run, per-thread lock)','Final E2 on HAR replay + fault-recovery column (replaces E4)','Stretch: offers agent (your confirmation required), discovery research, scheduler, Target/TJ'],exit:'Final E2 · scout accuracy checked against hand values'},
+ {id:'P5',from:14,to:15,row:1,c:'hitl',key:true,title:'Judge, security, final choice · feature freeze',gate:'Sun Dec 6',
+  tasks:['Labelling session (Sat): about 50 items, both labellers, one criterion: faithfulness','Judge with a different model; κ between humans and judge–human, with CI','Security: 10–15 planted injections, attack success rate before/after with CI','λ/μ sweep; final-choice ADR; RESULTS.md with a Decision column'],exit:'Every design-doc metric has a number and a run ID · freeze Sun 11:59 PM PT'},
+ {id:'P6',from:16,to:18,row:0,c:'code',key:true,title:'UI, README, docs, video, submit',gate:'Wed Dec 9 PT',
+  tasks:['Minimal Streamlit chat: upload + plan table','README first screen: problem, GIF, results, diagram generated from code, built/stretch, no-key quickstart','5-page docs (outline in PLAN.md)','3-minute video recorded Tue Dec 8 (script in PLAN.md)','Repo access by Dec 8 · submit Wed Dec 9 PT'],exit:'Submitted with a day to spare'}
+];
+const D=[{d:3,t:'Key decision'},{d:8,t:'E2 v0 go/no-go'},{d:12,t:'Walmart timebox'},{d:15,t:'Feature freeze'},{d:18,t:'Submit'}];
+const tl=document.getElementById('timeline');
+const x0=110,dw=(980-x0-20)/20,days=[];for(let i=0;i<20;i++){const dt=new Date(2026,10,21+i);days.push(dt)}
+function tel(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||tl).appendChild(e);return e}
+days.forEach((dt,i)=>{const x=x0+i*dw;const wk=dt.getDay()===0||dt.getDay()===6;
+  tel('rect',{x,y:30,width:dw,height:200,fill:wk?'var(--soft)':'transparent'});
+  const t=tel('text',{x:x+dw/2,y:22,'text-anchor':'middle','font-size':10,fill:'var(--mute)','font-family':'var(--f-mono)'});t.textContent=dt.getDate();
+  if(i===0||dt.getDate()===1){const m=tel('text',{x:x+2,y:10,'font-size':10,'font-weight':600,fill:'var(--ink)'});m.textContent=dt.getMonth()===10?'Nov':'Dec'}
+});
+const rowY=[60,140],rowL=['Build','You / gates'];
+rowL.forEach((l,i)=>{const t=tel('text',{x:8,y:rowY[i]+24,'font-size':12,'font-weight':600,fill:'var(--mute)'});t.textContent=l});
+const CC={code:['var(--code-bg)','var(--code)'],llm:['var(--llm-bg)','var(--llm)'],mem:['var(--mem-bg)','var(--mem)'],trust:['var(--trust-bg)','var(--trust)'],hitl:['var(--hitl-bg)','var(--hitl)'],ext:['var(--ext-bg)','var(--ext)']};
+P.forEach((p,i)=>{const [bg,st]=CC[p.c];const g=tel('g',{class:'phase-bar',tabindex:0,role:'button','aria-label':p.id});
+  const x=x0+p.from*dw+2,w=(p.to-p.from+1)*dw-4,y=rowY[p.row];
+  tel('rect',{x,y,width:w,height:40,rx:7,fill:bg,stroke:st,'stroke-width':1.4},g);
+  const t=tel('text',{x:x+8,y:y+17,'font-size':12,'font-weight':600,fill:st,'font-family':'var(--f-display)'},g);t.textContent=p.id;
+  const s=tel('text',{x:x+8,y:y+32,'font-size':9.5,fill:'var(--ink)'},g);s.textContent=p.key?'needs OpenAI key':'no key needed';
+  g.addEventListener('click',()=>showPhase(i));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showPhase(i)}});
+});
+D.forEach(m=>{const x=x0+m.d*dw+dw/2;tel('line',{x1:x,y1:30,x2:x,y2:236,stroke:'var(--hitl)','stroke-dasharray':'3 3'});
+  tel('path',{d:`M${x},236 l6,8 l-6,8 l-6,-8z`,fill:'var(--hitl)'});
+  const t=tel('text',{x,y:268,'text-anchor':'middle','font-size':10,fill:'var(--hitl)','font-weight':600});t.textContent=m.t;
+  const t2=tel('text',{x,y:282,'text-anchor':'middle','font-size':9.5,fill:'var(--mute)','font-family':'var(--f-mono)'});t2.textContent=days[m.d].toLocaleDateString('en-US',{month:'short',day:'numeric'});
+});
+function showPhase(i){const p=P[i];document.getElementById('phaseCard').innerHTML=
+ `<div class="k">${p.id} · ${days[p.from].toLocaleDateString('en-US',{month:'short',day:'numeric'})} – ${days[p.to].toLocaleDateString('en-US',{month:'short',day:'numeric'})}</div>
+  <h3 style="margin-top:2px">${p.title}</h3>
+  <span class="tag ${p.key?'t-key':'t-nokey'}">${p.key?'OpenAI key':'no key'}</span><span class="tag t-core">Gate: ${p.gate}</span>
+  <ul>${p.tasks.map(t=>`<li>${t}</li>`).join('')}</ul><p><b>Exit:</b> ${p.exit}</p>`}
+showPhase(0);
+})();
+</script>

@@ -1,4 +1,4 @@
-# CartRoute — High-Level Design (v0.2)
+# CartRoute — High-Level Design (v0.3)
 
 This is the companion to `PLAN.md`. The interactive version is `docs/hld.html`. Tiers are marked as **[Core]** and **[Stretch]**.
 
@@ -7,9 +7,9 @@ This is the companion to `PLAN.md`. The interactive version is `docs/hld.html`. 
 - **External services:**
   - Kroger Products/Locations API [Core]
   - OSM Overpass [Core]
-  - Walmart website through a browser scout [Core, 4 h timebox]
+  - chain websites through browser scouts [Core]: Walmart, Whole Foods, Trader Joe's, Target, Safeway, Costco.com (online prices only)
   - weekly-ad pages and receipts [Core]
-  - card issuer pages, through the offers agent [Stretch]
+  - card issuer pages and web search, through the offers agent [Core]
   - OpenAI API
 - **No logins** to retailer or bank accounts.
 
@@ -21,7 +21,7 @@ This is the companion to `PLAN.md`. The interactive version is `docs/hld.html`. 
 | Intent Router | LLM node (nano, structured output) | Classifies each message as log / plan / receipt / profile / edit / question | Core |
 | Item Resolver | Match cascade | UPC/PLU → alias table → BM25+embeddings (RRF) → history prior → LLM choice from top-k (or abstain) | Core |
 | Trip Planner | LangGraph subgraph (orchestrator) | Confirm list (`interrupt`) → fan out to scouts (`Send`) → merge results → solve → explain → edits (`interrupt`) | Core |
-| Price Scouts | Sub-agents, one per chain | Wrap a `PriceProvider`: Kroger API, snapshot, receipt prices, Walmart browser | Core (Walmart timeboxed) |
+| Price Scouts | Sub-agents, one per chain | Wrap a `PriceProvider`: Kroger API, snapshot/receipt/weekly-ad prices, **website scouts** (Playwright; prices parsed from structured page data and checked against the DOM; every visit saved as a HAR capture) | Core (each site timeboxed with a fallback) |
 | Receipt Agent | Vision LLM + match cascade | Extracts receipt lines, matches products, updates history, prices and preferences, closes the trip | Core |
 | Solver + Rules engine | Deterministic Python | Exact optimum (PLAN §6) and effective price per card and membership | Core |
 | Verifier | Deterministic Python | Brute force over all assignments, plus a PuLP cross-check | Core |
@@ -30,8 +30,8 @@ This is the companion to `PLAN.md`. The interactive version is `docs/hld.html`. 
 | Refresh command | CLI (can run from cron) | Re-plans a trip on a new run of that trip's thread, with a per-thread lock | Core |
 | Discovery (deterministic) | OSM query + chain mapping | Finds stores in the radius and maps each to a chain | Core |
 | Discovery agent (unknown stores) | LLM sub-agent | Researches stores that aren't a known chain | Stretch |
-| Offers Research Agent | LLM sub-agent | Card terms and perks. New rules need user confirmation, and any rate above 10% is rejected | Stretch |
-| Scheduler | APScheduler | Night-before run | Stretch |
+| Offers Research Agent | LLM sub-agent | Card terms, rotating categories, perks and weekly deals. Each rule needs 2 independent sources. New rules need user confirmation, and any rate above 10% is rejected. Runs on a profile change and weekly | Core |
+| Scheduler | APScheduler service | Night-before plan, morning-of refresh with a change summary, weekly offers refresh. Uses a per-thread lock | Core |
 | Eval harness | Python | Datasets → runs → metrics; replays HAR captures | Core |
 
 ## 3. State and memory
@@ -68,8 +68,8 @@ This is the companion to `PLAN.md`. The interactive version is `docs/hld.html`. 
    9. The explanation uses only numbers from the solver.
    10. `interrupt` handles edits, then the plan is re-solved.
 3. **Receipt:** router → receipt agent → line items → match cascade → history and prices written → preferences updated by policy → matching trip closed.
-4. **Profile change:** router → memory writer → confirmation back to the user. The offers lookup is a stretch goal.
-5. **Refresh:** `make refresh TRIP=id` → new run on that trip's thread → live prices → re-solve → diff against the previous plan.
+4. **Profile change:** router → memory writer → confirmation back to the user → offers agent researches the new card → the user confirms the new rules.
+5. **Scheduled or manual refresh:** the scheduler (night before, morning of) or `make refresh TRIP=id` → new run on that trip's thread → live prices → re-solve → diff against the previous plan → notification.
 
 ## 5. Cross-cutting concerns
 

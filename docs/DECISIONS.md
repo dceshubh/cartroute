@@ -21,7 +21,7 @@ Format: `ADR-NNN — Title · Date · Status`, then Context / Decision / Alterna
 - **Decision:** Discovery, the price scouts, offers research and receipt parsing run as sub-agents. Each split has a stated reason: context isolation, parallelism, the trust boundary, or a different schedule. The solver, rules engine and store lookup are plain tools.
 - **Consequences:** E2 (single agent vs orchestrator + sub-agents) decides whether this design is kept. If E2 shows no benefit, the README reports that honestly.
 
-## ADR-004 — Core/Stretch scope split and deviations from the submitted design doc · 2026-11-21 · Proposed
+## ADR-004 — Core/Stretch scope split and deviations from the submitted design doc · 2026-11-21 · Accepted (amended by ADR-006)
 - **Context:** Four review agents assessed feasibility, correctness, compliance and grading. They found that the full design-doc scope does not fit the time available, about 95–100 h of which 35–45 h is work only the owner can do.
 - **Decision:**
   - (a) Split the scope into Core and Stretch. Stretch covers: the offers research agent, discovery of unknown stores, the APScheduler night-before run, the Target and Trader Joe's scouts, the onboarding UI and the map view.
@@ -38,3 +38,16 @@ Format: `ADR-NNN — Title · Date · Status`, then Context / Decision / Alterna
   - fault recovery or p95 latency improves beyond the 95% CI.
 
   Otherwise ship the single agent and log the pivot. Both arms use the same model, tools, budget and replayed pages.
+
+## ADR-006 — Owner restores website scouts, offers agent and scheduler to Core · 2026-11-21 · Accepted
+- **Context:** The owner will be on leave from Nov 26 to Dec 20, which adds a lot of build time. Website price search was part of the agreed design.
+- **Decision:**
+  - Website scouts for every chain are Core: Walmart, Whole Foods, Trader Joe's, Target, Safeway, and Costco.com, whose prices are labelled online-only and are overridden by receipt prices.
+  - The offers research agent is Core, and every rule it proposes needs user confirmation.
+  - The scheduler is Core: night-before plan, morning-of refresh, weekly offers refresh.
+- **Guardrails:**
+  - Each site gets a timebox of about 3 h. If it fails, the scout falls back to receipt and weekly-ad prices, and the failure is logged.
+  - Prices are parsed from structured page data without an LLM and checked against the DOM.
+  - HAR captures make results replayable.
+  - A per-thread lock stops the scheduler from colliding with interrupts.
+- **Consequences:** P4 becomes the largest phase. It runs during the owner's travel week, Dec 1–5, with asynchronous review. Feature freeze moves to Mon Dec 7.

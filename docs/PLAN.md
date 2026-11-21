@@ -1,6 +1,17 @@
-# CartRoute — Phased Implementation Plan (v0.2, revised after 4-agent review)
+# CartRoute — Phased Implementation Plan (v0.3)
 
-**Status:** Draft for owner review · **Current phase:** none (awaiting plan approval)
+**Status:** Owner feedback applied (v0.3, Nov 21) · **Current phase:** P0+P1 (starts on approval)
+
+> **v0.3 owner decisions (Nov 21):**
+> 1. The offers research agent and the scheduler are **Core**.
+> 2. **Website price scouts are Core for every chain** (one adapter per site, each with its own timebox and fallback).
+> 3. The owner is signing up for the Kroger developer account.
+> 4. The owner has a personal OpenAI key. The repo ships only a placeholder (`OPENAI_API_KEY=` in `.env.example`), so there is no longer a key decision date.
+> 5. Availability:
+>    - Nov 21–25: normal (2.5 h on weekdays)
+>    - **Nov 26 – Dec 20: paternity leave** (high availability)
+>    - **Dec 1–5: San Diego trip** (async reviews only, about 1 h/day assumed)
+> 6. Labelling session moves to **Sun Dec 6**.
 **Owner:** Shubham Varshney
 **Hard deadline:** Thu Dec 10 2026, 11:59 PM IST (Thu Dec 10, 10:29 AM PT). **Target submit: Wed Dec 9, evening PT.**
 **Scope source:** `docs/reference/design_doc_submitted.pdf` (deviations logged in `DECISIONS.md`) · **Grading spec:** `docs/reference/capstone_spec.txt`
@@ -41,26 +52,31 @@
 
 ## 1. Time budget and schedule
 
-**Available time:** about 95–100 h in total. Weekends are 8–10 h/day (Nov 21–22, Nov 28–29, Dec 5–6), weekdays about 2.5 h, plus about 10 h over Thanksgiving. Work that only the owner can do (data, labels, reviews, docs, video) is about 35–45 h of that. The schedule is built around this.
+**Owner availability:**
+- Nov 21–25: normal work weeks
+- Nov 26 – Nov 30: leave, full days
+- Dec 1–5: travel, async review only
+- Dec 6–9: leave, full days
 
-| Phase | Dates (2026) | Key? | Theme | Review gate |
+The schedule puts the human-heavy work (data, real shop, labelling, docs, video) on the full days. Agent-heavy build work that can be reviewed asynchronously goes in the travel week.
+
+| Phase | Dates (2026) | Owner mode | Theme | Review gate |
 |---|---|---|---|---|
-| **P0+P1** | Sat Nov 21 – Mon Nov 23 | No | Repo/harness skeleton + data layer + exact solver + E0 | Mon Nov 23 |
-| **Data sprint** (owner) | Nov 21 – Wed Nov 25 | No | Kroger key, receipts, real lists, catalog, W48 snapshot | (feeds P1/P2) |
-| **P2** | Wed Nov 25 – Sun Nov 29 | **Yes** | Single-agent planner + retrieval ablation + E1 + thin multi-agent path + **E2 v0 (replay)** | Sun Nov 29 (after a real shop) |
-| **P3** | Mon Nov 30 – Wed Dec 2 | Yes | Receipt agent, long-term memory, compaction, prompt caching + E3 | Wed Dec 2 |
-| **P4** | Thu Dec 3 – Sat Dec 5 | Yes | Live Kroger scout, Walmart browser scout (4 h timebox), fault tolerance, refresh command, offers (stretch) + final E2 | Sat Dec 5 |
-| **P5** | Sat Dec 5 – Sun Dec 6 | Yes | Labelling session, judge + κ, security suite, final-choice ADR. **Feature freeze Sun Dec 6, 11:59 PM PT** | Sun Dec 6 |
-| **P6** | Mon Dec 7 – Wed Dec 9 | Yes | Minimal Streamlit chat, README, docs (4–5 pp), 3-min video (Tue Dec 8), **submit Wed Dec 9 PT** | Wed Dec 9 |
+| **P0+P1** | Sat Nov 21 – Tue Nov 24 | evenings | Repo/harness skeleton, data layer, exact solver, E0 | Tue Nov 24 |
+| **Data sprint** (owner) | Nov 21 – Wed Nov 25 | evenings | Kroger key, receipts, real lists, catalog, W48 snapshot | feeds P1/P2 |
+| **P2** | Wed Nov 25 – Sat Nov 28 | **full days** | Single-agent planner, retrieval ablation, E1, thin multi-agent path, **E2 v0 (replay)** | Sat Nov 28, after a real shop |
+| **P3** | Sun Nov 29 – Mon Nov 30 | **full days** | Receipt agent, long-term memory, compaction, prompt caching, E3 | Mon Nov 30 |
+| **P4** | Tue Dec 1 – Sat Dec 5 | async (trip) | **Website scouts for every chain**, live Kroger scout, **offers research agent**, **scheduler**, fault tolerance, final E2 | Sat Dec 5 (async) |
+| **P5** | Sun Dec 6 – Mon Dec 7 | **full days** | **Labelling session Sun Dec 6**, judge + κ, security suite, final-choice ADR. **Feature freeze Mon Dec 7, 11:59 PM PT** | Mon Dec 7 |
+| **P6** | Mon Dec 7 – Wed Dec 9 | **full days** | Streamlit chat, README, docs (4–5 pp), 3-min video (Tue Dec 8), **submit Wed Dec 9 PT** | Wed Dec 9 |
 
 **Hard decision dates:**
 
 | Date | Decision |
 |---|---|
-| **Tue Nov 24, evening** | If the cohort OpenAI key hasn't arrived, use a personal key (about $20 covers E1–E3 at mini-tier pricing; check current prices). |
-| **Sun Nov 29** | If E2 v0 shows no benefit, ship the single agent and log the pivot. |
-| **Thu Dec 3, after 4 h** | If Walmart is still blocked, fall back to receipts/weekly ad and log the failure. |
-| **Sun Dec 6** | Feature freeze. |
+| **Sat Nov 28** | E2 v0: if sub-agents show no benefit, keep the single agent and log the pivot. Website scouts still run as tools. |
+| **Per site, during P4** | Each website adapter gets about 3 h. If the site is still blocked, fall back to receipts or weekly ads, add a FAILURE_LOG entry, and move on. |
+| **Mon Dec 7** | Feature freeze. |
 
 ## 2. Phases
 
@@ -88,7 +104,9 @@
    - `KrogerProvider` calls the live API (the `locationId` is required).
    - `ReceiptPriceProvider` uses prices seen on receipts.
    - Weekly-ad rows are entered by hand, each with its source URL or photo.
-   - **Only Kroger is pulled automatically.** Other chains are filled from receipts and weekly ads. A missing price means the item is unavailable at that store; there is no exhaustive hand capture.
+   - **In P1, only Kroger is pulled automatically.** The W48 snapshot fills the other chains from receipts and weekly ads; there is no exhaustive hand capture.
+   - From P4, **website scouts** pull the other chains automatically, and later snapshots are recorded from them.
+   - A missing price means the item is unavailable at that store.
 7. **Store discovery (deterministic).** Query OSM Overpass for supermarkets and groceries, cache the results, use a mirror endpoint plus a timeout, and map each result to a chain.
 8. **Travel.** Haversine distance × road factor, cached per origin. OSRM is an option.
 9. **Rules engine.**
@@ -114,7 +132,7 @@
 | Real shopping lists | about 20–30 | Past lists plus lists reconstructed from receipts. Each one carries its source. |
 | `cards.yaml`, `memberships.yaml`, `profile.yaml` | P1 | Names and reward rules only. |
 | W48 snapshot | Mon Nov 23 – Wed Nov 25 | Kroger API pull plus weekly ads and receipts. |
-| Book the labelling session | Sat Dec 5 | With your wife as the second labeller. |
+| Book the labelling session | **Sun Dec 6** | With your wife as the second labeller. |
 
 ### P2 — Single-agent planner, retrieval, E1, thin multi-agent, E2 v0 (key)
 
@@ -193,34 +211,60 @@
 - E3 is produced.
 - The owner uploads real receipts and checks that the learned preferences are right.
 
-### P4 — Live research layer, fault tolerance, final E2 (key)
+### P4 — Live research layer: website scouts, offers agent, scheduler, final E2 (key)
+
+This phase runs during the travel week. The coding agent builds; the owner reviews asynchronously (about 1 h/day). Website work needs little owner input because the HAR captures and DOM checks make every result inspectable.
 
 **Core tasks:**
 
 1. **Live Kroger scout.** Replaces the snapshot provider for QFC and Fred Meyer.
-2. **Walmart browser scout, timeboxed to 4 h.**
-   - Playwright with a **domain allowlist**.
-   - Prices are parsed **without an LLM** (JSON-LD / `__NEXT_DATA__`). The LLM is used only to navigate the site.
-   - Each price must be found in the DOM next to the product, or it is rejected.
-   - If the scout is blocked → fall back to receipts/weekly ad, and add a FAILURE_LOG entry.
-3. **Fault tolerance.**
-   - `RetryPolicy` on the scout nodes, plus timeouts and a circuit breaker.
+2. **Website scout framework.** One `PriceProvider` per chain website, built on shared Playwright infrastructure:
+   - **domain allowlist**
+   - human-paced navigation
+   - store selection by ZIP code
+   - search, then product-page resolution
+   - prices parsed **without an LLM**, from JSON-LD, `__NEXT_DATA__` or embedded state; the LLM is used only to navigate and choose between product variants
+   - **DOM check**: the price must appear next to the product title, or the row is rejected
+   - every visit saved as a HAR capture, so E2 and debugging can replay it
+3. **Site adapters**, built in order of value and ease, about 3 h timebox each:
+
+   | Order | Site | Prices it gives | Known risk |
+   |---|---|---|---|
+   | 1 | Walmart | store-scoped pickup prices | bot challenge |
+   | 2 | Whole Foods | weekly sales per store, plus Prime-member rule in code | — |
+   | 3 | Trader Joe's | website prices, same in every store | — |
+   | 4 | Target | store-scoped prices | strongest bot protection |
+   | 5 | Safeway | public weekly ad and product pages | club-card prices need login, so they are excluded |
+   | 6 | Costco.com | online prices only | **labelled "online, not in-warehouse"; receipt prices always win** |
+
+   A blocked site falls back to receipt and weekly-ad prices and gets a FAILURE_LOG entry. One site never blocks the phase.
+4. **Offers research agent (Core).**
+   - Researches card terms, rotating categories, membership perks and weekly deals.
+   - Uses web search plus issuer pages, and needs **two independent sources** per rule.
+   - Writes `RewardRule`s with `valid_until`.
+   - **New rules require user confirmation in chat**, and any rate above 10% is rejected.
+   - Triggered by a `profile_change` ("I got a new card") and by a weekly schedule.
+5. **Scheduler (Core).** APScheduler runs in a small service process:
+   - **night-before plan**: a new run on the trip's thread
+   - **morning-of refresh**: re-solve, then show what changed from the previous plan
+   - **weekly offers refresh**
+   - per-thread lock, so a run never collides with a thread waiting at an interrupt
+   - notification in-app or in the CLI
+   - `make refresh TRIP=<id>` triggers the same run by hand
+6. **Fault tolerance.**
+   - `RetryPolicy` on the scout nodes, plus timeouts and a circuit breaker for each site.
    - Fall back to cached prices, shown with a staleness label.
    - Anomaly flag when a price is more than ±50% away from the last observed price.
-4. **Refresh command.** `make refresh TRIP=<id>` (cron-able) re-runs a planned trip on a **new run of the trip's thread**, never by injecting into an interrupted thread. A lock per thread prevents two runs at once.
-5. **Final E2.**
-   - Live or recorded pages: **HAR captures** replayed into both arms.
+7. **Final E2.**
+   - HAR captures of the website scouts are replayed into both arms.
    - Adds a **fault recovery** column: the % of plans that are still valid when 20% of tool calls fail. This column absorbs the old E4.
+   - Website scouts also get a **price accuracy** metric: on a sample of products, the scout's price is compared with a price the owner checked by hand.
 
-**Stretch (in order):**
-- Offers research agent. New `RewardRule`s **require user confirmation**, and any rate above 10% is rejected.
-- Discovery agent for unknown stores.
-- Scheduled night-before run (APScheduler).
-- Target and Trader Joe's scouts.
+**Stretch:** an LLM discovery agent for unknown, non-chain stores.
 
 ### P5 — Judge, security, final choice (key)
 
-1. **LLM-as-judge on one primary criterion: explanation faithfulness** (binary label, balanced sample).
+1. **LLM-as-judge on one primary criterion: explanation faithfulness** (binary label, balanced sample). Labelling session: **Sun Dec 6**.
    - The judge is a different model and must give its reasoning before its score.
    - About 50 items, all labelled by both the owner and his wife.
    - Report human–human κ and judge–human κ, each **with a confidence interval**.
@@ -289,15 +333,17 @@ Each rule is written down before its experiment runs.
 - **E3:** adopt compaction + structured memory if recall is no worse **and** tokens per turn drop by at least 30%.
 - **Retrieval:** choose the simplest arm within 2 points of the best top-1.
 
-## 5. Cut order if behind (with dates)
+## 5. Cut order if behind
 
-1. **Dec 3:** Target/TJ scouts, offers agent, discovery research, scheduler (all stretch already).
-2. **Dec 4:** Walmart live scout (keep HAR/recorded data instead).
-3. **Dec 5:** secondary judge criteria, map/onboarding UI.
-4. **Dec 6:** E3 shrinks to 3 sessions.
+Everything here is Core. This is only an emergency fallback order.
+
+1. **Dec 4:** website adapters not working yet. Order of dropping: Costco.com → Safeway → Target. Each falls back to receipts and weekly ads, with a FAILURE_LOG entry.
+2. **Dec 5:** scheduler drops to the manual `make refresh` command only, with no automatic runs. Offers agent stops checking weekly and runs only on profile changes.
+3. **Dec 7:** secondary judge criteria, map/onboarding UI.
+4. **Dec 7:** E3 shrinks to 3 sessions.
 
 **Minimum viable submission:**
-- W48 snapshot + live Kroger + receipt prices
+- W48 snapshot, live Kroger, at least one website scout, receipt prices
 - router → resolve → confirm → `Send` → solver → explain/edit
 - E0, E1, E2 (replay), retrieval ablation
 - judge κ on one criterion
@@ -340,8 +386,9 @@ Each rule is written down before its experiment runs.
 |---|---|
 | **Today** | Kroger developer sign-up; start gathering receipts and lists. |
 | Nov 22–23 | Fill in `cards.yaml`, `memberships.yaml`, `profile.yaml`; label 10 gold receipts. |
-| Nov 23–25 | Review P0+P1; help capture the W48 weekly-ad rows. |
-| **Nov 24** | Key decision (cohort key or personal key). |
-| Nov 28–29 | Real shop using the CLI; P2 review. |
-| **Dec 5** | Labelling session with your wife (about 2 h). |
+| Nov 24 | Review P0+P1; help capture the W48 weekly-ad rows. Put your personal OpenAI key in `.env`. |
+| Nov 28 | Real shop using the CLI; P2 review. |
+| Nov 30 | P3 review: upload real receipts. |
+| Dec 1–5 | Async P4 reviews from the trip (about 1 h/day). Hand-check about 20 website prices for scout accuracy. |
+| **Sun Dec 6** | Labelling session with your wife (about 2 h). |
 | Dec 7–9 | Docs and video. |

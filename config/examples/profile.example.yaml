@@ -1,0 +1,9 @@
+# Copy to data/private/profile.yaml (git-ignored) and fill in.
+home_lat: 47.0000          # your home latitude  (only stored locally)
+home_lon: -122.0000        # your home longitude
+memberships: [costco, prime]   # membership ids used by chains.yaml / member prices
+default_store_id: null     # store_id of your usual store (from data/stores.yaml), for the E0 baseline
+radius_miles: 10
+max_stops: 3
+stop_penalty_usd: 5.0      # λ: how much an extra stop "costs" you in time/hassle
+mile_cost_usd: 0.67        # μ: per-mile driving cost

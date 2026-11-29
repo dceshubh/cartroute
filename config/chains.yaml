@@ -1,0 +1,24 @@
+# Chain-level policies used by the rules engine and store discovery.
+#
+# `category` is how card issuers commonly code the merchant for bonus categories. Issuers differ:
+# many cards treat superstores (Walmart, Target) and warehouse clubs (Costco) as NOT "grocery".
+# Encode your card's exact terms as RewardRules (chain-specific rules or `exclude_chains`) in
+# data/private/cards.yaml; do not rely on these categories blindly.
+#
+# Facts encoded here (verify periodically):
+#   - Costco requires a membership; US Costco warehouses accept Visa as the only credit-card network.
+chains:
+  - {chain_id: qfc, name: QFC, category: grocery, name_patterns: ["qfc", "quality food centers"]}
+  - {chain_id: fred_meyer, name: Fred Meyer, category: grocery, name_patterns: ["fred meyer"]}
+  - {chain_id: safeway, name: Safeway, category: grocery, name_patterns: ["safeway"]}
+  - {chain_id: trader_joes, name: "Trader Joe's", category: grocery, name_patterns: ["trader joe"]}
+  - {chain_id: whole_foods, name: Whole Foods Market, category: grocery, name_patterns: ["whole foods"]}
+  - {chain_id: target, name: Target, category: superstore, name_patterns: ["target"]}
+  - {chain_id: walmart, name: Walmart, category: superstore, name_patterns: ["walmart"]}
+  - chain_id: costco
+    name: Costco
+    category: warehouse_club
+    membership_required: costco
+    accepted_credit_networks: [visa]
+    name_patterns: ["costco"]
+    exclude_patterns: ["business center"]   # different assortment; add as its own chain if needed

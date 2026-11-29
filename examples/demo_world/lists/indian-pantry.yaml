@@ -1,0 +1,10 @@
+list_id: indian-pantry
+source: synthetic demo list
+captured_at: 2026-11-29
+synthetic: true
+items:
+  - {label: paneer, quantity: 2}
+  - {label: basmati rice}
+  - {label: spinach, quantity: 2}
+  - {label: milk, quantity: 3, bulk_ok: true}
+  - {label: cardamom}

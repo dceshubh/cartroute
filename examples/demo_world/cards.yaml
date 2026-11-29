@@ -1,0 +1,12 @@
+# SYNTHETIC demo cards. Real cards go in data/private/cards.yaml (git-ignored). Metadata only, never numbers.
+cards:
+  - {card_id: demo-warehouse-visa, name: "Demo Warehouse Visa", network: visa}
+  - {card_id: demo-grocery-amex, name: "Demo Grocery Amex", network: amex}
+  - {card_id: demo-prime-visa, name: "Demo Prime Visa", network: visa}
+reward_rules:
+  - {rule_id: wv-costco, card_id: demo-warehouse-visa, chain_id: costco, points_per_dollar: 2, source: synthetic}
+  - {rule_id: wv-base, card_id: demo-warehouse-visa, is_base: true, points_per_dollar: 1, source: synthetic}
+  - {rule_id: ga-grocery, card_id: demo-grocery-amex, merchant_category: grocery, points_per_dollar: 4, source: synthetic}
+  - {rule_id: ga-base, card_id: demo-grocery-amex, is_base: true, points_per_dollar: 1, source: synthetic}
+  - {rule_id: pv-wholefoods, card_id: demo-prime-visa, chain_id: whole_foods, points_per_dollar: 5, source: synthetic}
+  - {rule_id: pv-base, card_id: demo-prime-visa, is_base: true, points_per_dollar: 1, source: synthetic}

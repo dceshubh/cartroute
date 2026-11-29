@@ -51,3 +51,42 @@ Format: `ADR-NNN — Title · Date · Status`, then Context / Decision / Alterna
   - HAR captures make results replayable.
   - A per-thread lock stops the scheduler from colliding with interrupts.
 - **Consequences:** P4 becomes the largest phase. It runs during the owner's travel week, Dec 1–5, with asynchronous review. Feature freeze moves to Mon Dec 7.
+
+## ADR-007 — MILP cross-check uses PuLP 2.9 with the HiGHS backend · 2026-11-29 · Accepted
+- **Context:** The latest PuLP release (4.3) is a rewrite with a new variable API, and it ships with no solver. PuLP 2.9 bundles CBC, but only as an x86 binary, which fails on Apple Silicon with `Bad CPU type in executable`.
+- **Decision:** Pin `pulp>=2.8,<3` for its stable, documented API, and add `highspy`, a native HiGHS wheel, as the solver (`pulp.HiGHS`).
+- **Consequences:**
+  - The MILP is used only as an independent check of the solver, never in the product path.
+  - On Linux CI, HiGHS is installed the same way, through its wheel.
+
+## ADR-008 — Solver semantics for edge cases · 2026-11-29 · Accepted (revised after 4-agent review)
+- **Unavailable items:** an item that no eligible store can supply is reported in `unavailable_item_ids` and excluded before optimisation. No store set could cover it, so failing the whole plan would help nobody.
+- **Pack sizes:** for each item at each store, a min-cost covering knapsack runs over every acceptable product and pack size, so packs can be mixed (a 2-pack plus a single).
+  - Without `bulk_ok`, the solver buys exactly the requested quantity.
+  - With `bulk_ok`, it may buy more, up to quantity + largest pack − 1. Anything beyond that is never optimal.
+  - Quantities count *product units*, so the acceptable products for one item must share size and unit. The solver raises an error otherwise, rather than comparing ½ gal with 1 gal.
+- **Empty trip:** when a skip penalty is set, a trip with no stores, where every item is skipped, is a valid candidate.
+- **Ties:** an item at a store already in the plan is bought when its price equals the skip penalty. Between whole plans, ties break on objective, then fewer stops, then store ids. Output is deterministic.
+- **Request validation:**
+  - `required_store_ids` and `banned_store_ids` are de-duplicated.
+  - A store both banned and required is rejected.
+  - `allowed_chain_ids=()` is rejected; use `None` for no filter.
+- **Radius** is straight-line (haversine) distance from home, which matches what "within 10 miles" means to users. Travel *cost* uses the road estimate, haversine × 1.3, labelled as an estimate. OSRM or Google can replace it behind the same function signature.
+- **Price selection,** applied per (product, store, pack size):
+  - In-store observations beat online-only ones; this is the Costco.com rule.
+  - The newest observation wins. Exact ties break on lower price, then `source_ref`.
+  - Naive timestamps are treated as UTC.
+  - A promo price applies only up to its `promo_valid_until` date.
+- **Cards:**
+  - A credit card is accepted if its network is in the chain's `accepted_credit_networks`, or that field is `None`. A debit card is accepted if the chain accepts debit.
+  - The rate is the best applicable rule: chain, category not excluded, or base. Validity dates are inclusive.
+  - A computed rate above 15 % is rejected as a data-entry error (`ImplausibleRewardRate`).
+- **Money:** the optimiser works on exact values. Displayed money is rounded per line and summed upward (lines → stop subtotal → plan totals; rewards per stop), so every displayed total reconciles to the cent. `Plan.objective` stays the optimiser's exact value.
+- **Scale:** with 25 eligible stores and 30 items, k = 3 solves in about 0.06 s and k = 4 in about 1.2 s (measured during review).
+
+## ADR-009 — Verification strategy: independent checks plus mutation testing · 2026-11-29 · Accepted
+- **Context:** example-based tests passed while the solver still had real bugs: zero-stop plans, duplicate required stores, and single-pack-size lines.
+- **Decision:**
+  - Every non-trivial optimiser change is checked against an independently written verifier. The verifier enumerates item→store assignments × pack-count vectors, and a MILP covers the travel-free case. Both run on 300 randomized instances, with a guard test that keeps those instances non-trivial.
+  - The pure rules and the price-selection policy, which the verifier shares with the solver, get direct boundary tests. The review's mutation run confirmed these catch flipped comparisons, ignored promos and expiry dates, and broken tie-breaks.
+- **Consequences:** about 500 tests run in about 1 s. A rule change must keep the targeted mutants caught.

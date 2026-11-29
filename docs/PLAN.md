@@ -1,6 +1,19 @@
 # CartRoute — Phased Implementation Plan (v0.3)
 
-**Status:** Owner feedback applied (v0.3, Nov 21) · **Current phase:** P0+P1 (starts on approval)
+**Status:** v0.4 (Nov 29) · **Current phase:** P0+P1 built, awaiting owner review (branch `feat/foundation-solver-data-layer`)
+
+> **Re-baseline (Nov 29), proposed, pending owner OK.** P0+P1 started on Nov 29, five days late. Code is built and reviewed. What remains is the real-data part, which is blocked on owner inputs: receipts, lists, cards and the Kroger key.
+>
+> | Phase | Dates | Mode |
+> |---|---|---|
+> | P0+P1 owner review + real data | Nov 30 | owner |
+> | P2 | Nov 30 – Dec 3 | agent-built, async review from the trip |
+> | P3 | Dec 3 – Dec 5 | agent-built, async review from the trip |
+> | P4 | Dec 6 – 7 | owner back, full days |
+> | P5 | Dec 7 – 8 (labelling Dec 6 or 7) | |
+> | P6 | Dec 8 – 9; submit Dec 9 PT | |
+>
+> Feature freeze moves to **Dec 8**. If P4 slips, the cut order in §5 applies.
 
 > **v0.3 owner decisions (Nov 21):**
 > 1. The offers research agent and the scheduler are **Core**.

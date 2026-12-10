@@ -76,7 +76,7 @@ flowchart LR
 | [`FAILURE_LOG.md`](FAILURE_LOG.md) | What failed, why, and what changed |
 | [`STATUS.md`](STATUS.md) | Built, tested and open, per component |
 | [`ROADMAP.md`](ROADMAP.md) | What comes next |
-| [Demo video (YouTube)](https://www.youtube.com/watch?v=FNYP8Mzg_h0) | The 6:30 walkthrough |
+| [Demo video (YouTube)](https://www.youtube.com/watch?v=gqTkOn6Xy30) | The 6:30 walkthrough |
 | [Review guide (hosted)](https://claude.ai/artifact/RMHv854X8NUJkevofS1N9n) | A reading order for the whole project, with time estimates |
 | [Prices, evals and the judge (hosted)](https://claude.ai/artifact/NvWnVGSKmQADuc2nvR2GZD) | How prices are found and checked, store-level accuracy, and why the judge is an LLM |
 | [`DEMO_VIDEO_PLAN.md`](DEMO_VIDEO_PLAN.md) | The demo video, scene by scene, with narration |

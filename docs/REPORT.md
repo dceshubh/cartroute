@@ -91,7 +91,7 @@ Full table: [RESULTS.md](../RESULTS.md) (generated). All gold sets were AI-draft
 | System | validity > 95% at 20% tool faults | Usable plans 100% (multi-agent) vs 57% single agent under 20% faults (E2) | Met |
 | Judge | κ ≥ 0.6 vs two humans on ~50 items | 22/22 perturbations rejected, 24/25 real rows accepted; vs an AI labeller on all 47 items: 46/47 agree, κ 0.96 (CI 0.87–1.00); human κ not computed (no two human labellers) | **Partly**: AI-labeller agreement only |
 | Data | ~30 real lists, ~25–30 receipts, no synthetic prices | Real prices and 13 real receipts; experiment lists are synthetic | Partly |
-| Cost | $0.03–0.05 per plan, < $100 total | A cached plan costs cents; a cold 15-brand scan costs ~$0.72 (web-search fees dominate); the course key's spend limit was reached twice | **Missed**: a cold scan costs ~15–25× the target |
+| Cost | $0.03–0.05 per plan, < $100 total | A cached plan costs cents; a cold 15-brand scan costs ~$0.72 (web-search fees dominate); the API key's spend limit was reached twice | **Missed**: a cold scan costs ~15–25× the target |
 
 **Key decisions** (ADRs in `docs/DECISIONS.md`): LangGraph for orchestration, LangChain for components (ADR-012); per-role models chosen by measurement (ADR-011); card offers as dated, capped, activatable rules (ADR-013); live market with parallel price agents instead of per-site scrapers (ADR-015); Kroger API where available (ADR-020); compaction adopted (ADR-018); final choice table (ADR-022); store ranking and store-level prices (ADR-023/024); monitoring and CI eval gates (ADR-025/026); deploy mode with LLM and MCP gateways (ADR-027, argument-bound single-use tool tokens); strict price-source order enforced in code (ADR-028/029); end-to-end cost per run (ADR-030).
 

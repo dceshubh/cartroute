@@ -34,7 +34,7 @@ It **remembers you**: your cards and memberships, your past purchases from recei
 ## Contents
 
 - [See it](#see-it) · [How it works](#how-it-works) · [Quickstart](#quickstart) · [Commands](#commands) · [Configuration](#configuration)
-- [Architecture](#architecture) · [Evaluation](#evaluation) · [Repository layout](#repository-layout) · [Documentation](#documentation) · [Docs hub](docs/README.md)
+- [Architecture](#architecture) · [Evaluation](#evaluation) · [Failure analysis](#failure-analysis) · [Repository layout](#repository-layout) · [Documentation](#documentation) · [Docs hub](docs/README.md)
 
 ## See it
 
@@ -266,6 +266,34 @@ Each component was kept only when a measurement justified it, under a decision r
 - Synthetic data lives only in `tests/`, `examples/demo_world/` and `evals/datasets/synthetic/`, is flagged `synthetic: true`, and runs on it are written to `runs/synthetic/`.
 - `make check-runs` (in CI) rejects run folders made with fake models or unlabelled synthetic data.
 </details>
+
+## Failure analysis
+
+What was tried, what failed, and what changed. Every entry has a dated write-up in [docs/FAILURE_LOG.md](docs/FAILURE_LOG.md) and, where a design choice followed, an ADR in [docs/DECISIONS.md](docs/DECISIONS.md).
+
+**Approaches tried and the pivots they forced**
+
+| Tried | What happened | Pivot |
+|---|---|---|
+| An LLM plans the trip itself (E1) | The smaller model broke stop or radius rules in 16.7% of plans; the larger one matched the solver but ran ~100× slower | An exact solver does the arithmetic; the LLM only understands requests and explains solver output (ADR-022) |
+| One agent prices every store (E2) | 19.7% item coverage; under 20% injected tool faults only 57% of plans were usable | One price agent per brand, in parallel: 48.3% coverage, 100% usable plans under the same faults |
+| Full chat history in every prompt (E3) | Same recall, but tokens grew with every turn | Compaction plus a memory writer: recall unchanged, −71% tokens per turn (ADR-018) |
+| One hand-built scraper per chain (planned) | Covers only a few chains, slow to build, and fights bot protection and terms of service | Live market: cited, domain-restricted web search per brand, the Kroger API where it exists, a strict source order in code (ADR-015/020/029) |
+| Ranking stores by distance only | A dozen small grocers within 3 mi pushed Walmart and Costco out of a 15-brand scan | Tiered ranking: your chains, known chains, supermarkets and clubs, then small grocers (ADR-023) |
+| Store-selected prices in a real browser | Large chains block or withhold prices from automation; delivery-app prices ran +57% vs shelf on average | Opt-in store-browser agent, store-accuracy eval (13/30 within 5%), delivery prices labelled as estimates (ADR-033) |
+
+**Failures that changed the code**
+
+- **Silent drops.** An item with no price vanished from the itinerary. Unpriced items now stay on the trip as "also pick up".
+- **Wrong card rates from research.** An online-only 3× rate was treated as in-store; a new-account promo became a permanent rule. Channel and eligibility fields now drop them in code, checked by a 33-case gold set.
+- **Fuzzy product search.** "Paneer" at Kroger returned frying pans and a ready meal. Name, prepared-dish and brand-preference filters followed.
+- **Unit mismatch.** "1 tomato $0.29" was compared with "$2.19/lb". Prices are normalised per pound with pack sizes.
+- **Prompt injection.** A cited fake 50% cashback, an inflated point value and a card number inside a card name got past the first validation. Caps, bounds and a card-number guard now sit in code; the suite runs in CI (0/38 survive).
+- **Flaky infrastructure.** Public Overpass servers failed and an API outage plus a spend limit invalidated experiment runs. Longer timeouts, a second endpoint and cached results; infrastructure errors excluded from scores, and no decision taken without data.
+- **A stated preference bypassed.** "Only Amul paneer" held for Kroger prices but not for web and receipt prices. The filter moved to where all sources meet, with a regression test.
+- **Independent reviews.** Review agents found 17 bugs across two rounds (for example a failed scheduler run stranding the chat, stale prices beating fresh ones); each was fixed with a regression test.
+
+**Known limitations.** Only Kroger API and receipt prices are always tied to the exact store; website prices are often chain-wide. Several gold sets are AI-drafted with a maintainer spot-check, not a full human review, and judge agreement was measured against an AI labeller only. A cold 15-brand scan costs about $0.72, mostly web-search fees. Details: [docs/REPORT.md §5](docs/REPORT.md#5-decisions-failure-analysis-limitations-cost).
 
 ## Repository layout
 

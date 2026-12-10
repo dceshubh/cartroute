@@ -27,6 +27,9 @@ labels_review*.csv
 *.jpeg
 *.png
 *.heic
+# documentation screenshots and diagrams (no receipts; receipt data blurred)
+!docs/images/
+!docs/images/*.png
 data/**/*.pdf
 
 # test coverage data

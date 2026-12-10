@@ -63,28 +63,27 @@ a{color:var(--slate)}
 <li><b>Traces:</b> LangSmith, agent <code>cartroute-agent</code>. <b>CI:</b> GitHub Actions on the repository.</li>
 </ul>
 </div>
-<p class="d">Code repository: <a href="https://github.com/dceshubh/cartroute">github.com/dceshubh/cartroute</a> (private until opened for review). Pages on claude.ai open for their owner and for people they are shared with.</p>
+<p class="d">Code repository: <a href="https://github.com/dceshubh/cartroute">github.com/dceshubh/cartroute</a>. All documentation is indexed in <a href="https://github.com/dceshubh/cartroute/blob/main/docs/README.md">docs/README.md</a>.</p>
 </div>
 <script>
 {
 const R='https://github.com/dceshubh/cartroute/blob/main/';
 const items=[
- {t:'Demo video plan',u:R+'docs/DEMO_VIDEO_PLAN.md',k:'Start here',m:5,d:'The recorded 4:47 walkthrough, word for word: the problem, a new and a returning shopper, the architecture, how the eval data was built, monitoring and guardrails, and the trip lifecycle, with the screen and timing of every scene.'},
+ {t:'Demo video plan',u:R+'docs/DEMO_VIDEO_PLAN.md',k:'Start here',m:5,d:'The recorded 6:30 walkthrough, word for word: the problem, a new and a returning shopper, how the multi-agent search works, memory, gateways and evaluation, monitoring and guardrails, and the trip lifecycle, with the screen and timing of every scene.'},
  {t:'README',u:R+'README.md',k:'Overview',m:5,d:'What CartRoute does, headline results, run modes, how to run it, and the failures that shaped it.'},
- {t:'High-level design (interactive)',u:'https://claude.ai/artifact/AwVsGD3cqtNdTh2Zrq6HSY',k:'Design',m:15,d:'Click through the architecture, light up flows (plan a trip, receipts, the gateway path), memory, evaluation results and rubric coverage.'},
+ {t:'High-level design (interactive)',u:'https://htmlpreview.github.io/?https://github.com/dceshubh/cartroute/blob/main/docs/hld.html',k:'Design',m:15,d:'Click through the architecture, light up flows (plan a trip, receipts, the gateway path), memory, evaluation results and rubric coverage.'},
  {t:'HLD document',u:R+'docs/HLD.md',k:'Design',m:15,d:'The same design in prose: components, state and memory, key flows, price sources, evaluation, scalability, alternatives considered.'},
  {t:'Capstone report',u:R+'docs/REPORT.md',k:'Results',m:15,d:'Problem, scope, architecture, each experiment with its decision, monitoring, cost and limitations, in four to five pages.'},
- {t:'Prices, evals and the judge',u:'https://claude.ai/artifact/NvWnVGSKmQADuc2nvR2GZD',k:'Deep dive',m:12,d:'How prices are found, which store each price is for, why runs differ, every eval layer, and why the judge is an LLM rather than an encoder.'},
- {t:'Features and how they work',u:'https://claude.ai/artifact/YD3KLD1SiHNZzaQ7scNdnf',k:'Deep dive',m:15,d:'Every feature end to end with a worked example, the live sessions that verified it, and current limitations.'},
- {t:'Results table',u:R+'RESULTS.md',k:'Evidence',m:5,d:'One row per experiment, generated from run folders, each marked real or synthetic.'},
- {t:'Review answers and gap check',u:'https://claude.ai/artifact/QqE5ECyatTKBeuboqnGTBH',k:'Rubric fit',m:12,d:'Events, tracing, memory, prices, and the course checklist area by area, plus the three human reviews still open.'},
- {t:'User guide',u:R+'docs/USER_GUIDE.md',k:'Reference',m:10,d:'Every flow as a user sees it: onboarding, cards and offers, planning, receipts, preferences.'},
+ {t:'Architecture, component by component',u:R+'docs/architecture/README.md',k:'Deep dive',m:20,d:'One page per component (planner, price agents, solver, memory, receipts, card research, gateways, observability, security, evaluation) with diagrams, files, failure modes and how to verify.'},
+ {t:'Low-level design',u:R+'docs/LLD.md',k:'Deep dive',m:15,d:'Domain models, planner state, database schemas, gateway and MCP interfaces, monitoring records and configuration.'},
+  {t:'Results table',u:R+'RESULTS.md',k:'Evidence',m:5,d:'One row per experiment, generated from run folders, each marked real or synthetic.'},
+  {t:'User guide',u:R+'docs/USER_GUIDE.md',k:'Reference',m:10,d:'Every flow as a user sees it: onboarding, cards and offers, planning, receipts, preferences.'},
  {t:'Status',u:R+'docs/STATUS.md',k:'Reference',m:8,d:'What is built, how it is tested, what was verified live, results, and open items.'},
  {t:'Decisions (ADRs)',u:R+'docs/DECISIONS.md',k:'Reference',m:15,d:'Architecture decision records. A log by design: each records what was chosen, the alternatives and the evidence.'},
  {t:'Failure log',u:R+'docs/FAILURE_LOG.md',k:'Reference',m:8,d:'What was tried, what failed and what changed. A log by design, kept in order.'},
  {t:'Roadmap',u:R+'docs/ROADMAP.md',k:'Reference',m:3,d:'What could come next, and why.'}
 ];
-const C={'Start here':'#e3120b','Overview':'#b0413e','Design':'#2e6f8e','Results':'#1f5a46','Deep dive':'#6a4c93','Evidence':'#8a6d1f','Rubric fit':'#a0522d','Reference':'#6b7780'};
+const C={'Start here':'#e3120b','Overview':'#b0413e','Design':'#2e6f8e','Results':'#1f5a46','Deep dive':'#6a4c93','Evidence':'#8a6d1f','Reference':'#6b7780'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const total=items.reduce((a,b)=>a+b.m,0);
 document.getElementById('list').innerHTML=items.map(i=>`<li><div><div class="k">${esc(i.k)}</div><div class="t"><a href="${esc(i.u)}">${esc(i.t)}</a></div><div class="d">${esc(i.d)}</div></div><div class="min">${i.m} min</div></li>`).join('');

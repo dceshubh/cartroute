@@ -1,6 +1,6 @@
 # CartRoute architecture
 
-This folder documents every component of CartRoute: what it does, which files implement it, how it fails, and how to check it. Start with the top-level design in [`../HLD.md`](../HLD.md), or the interactive version in [`../hld.html`](../hld.html). Decisions and their evidence are in [`../DECISIONS.md`](../DECISIONS.md) (ADR-n).
+This folder documents every component of CartRoute: what it does, which files implement it, how it fails, and how to check it. Start with the top-level design in [`../HLD.md`](../HLD.md), or the interactive version in [`../hld.html`](../hld.html). Decisions and their evidence are in [`../DECISIONS.md`](../DECISIONS.md) (ADR-n). Below this level, the low-level design (models, graph state, database schemas, interfaces) is in [`../LLD.md`](../LLD.md); all docs are indexed in [`../README.md`](../README.md).
 
 | Page | Component | One line |
 |---|---|---|

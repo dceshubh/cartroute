@@ -1,37 +1,55 @@
 # AGENTS.md
 
-Guidance for AI coding agents (Claude Code, Codex, Cursor, and others) and human contributors working in this repository. This file is the harness-neutral source of truth. `CLAUDE.md` imports it.
+Guidance for AI coding agents (Claude Code, Codex, Cursor and others) and human contributors. This file is the harness-neutral source of truth; `CLAUDE.md` imports it.
 
 ## What this repo is
-**CartRoute** is a chat-first, card-aware grocery planning agent, built as an individual capstone for the AI System Design cohort (Nov 2026).
+**CartRoute** is a chat-first, card-aware grocery trip planner.
 
-- The user logs grocery items in a single chat and asks for a trip ("shopping Saturday, ≤3 stores, 15 mi").
-- The system returns an itinerary: which store to buy each item at, and which card to pay with.
-- It learns from receipts the user uploads.
-- Stack: LangGraph (Python 3.12) with OpenAI models. A deterministic solver does the optimization.
+- The shopper says what they want (items, quantities, the day, how many stores, how far) in one chat, typed or spoken.
+- OpenStreetMap finds the grocery stores in the radius; one price agent per store brand prices the list in parallel, each price cited to its source.
+- An exact solver (not the LLM) returns the itinerary: which stores in which order, what to buy at each, and which card to pay with, minimising total cost including travel.
+- It remembers the shopper: preferences (stated and learned from receipts), purchase history, cards and memberships.
+- Stack: Python 3.12, LangGraph, OpenAI models, Streamlit, SQLite; optional deploy mode with an LLM gateway and an MCP gateway.
+
+The project is feature-complete and maintained. Start with [`docs/README.md`](docs/README.md), the documentation hub.
 
 **Read first:**
-- `docs/PLAN.md`: the phased plan. **Work only on the current phase.**
-- `docs/HLD.md` and `docs/hld.html`: the architecture.
-- `docs/reference/capstone_spec.txt`: the grading spec.
-- `docs/reference/design_doc_submitted.pdf`: the approved scope.
+- [`docs/HLD.md`](docs/HLD.md): the high-level design; [`docs/architecture/`](docs/architecture/README.md): one page per component.
+- [`docs/LLD.md`](docs/LLD.md): the low-level design (models, state, schemas, interfaces).
+- [`docs/DECISIONS.md`](docs/DECISIONS.md): why things are the way they are (ADR-n). Don't reverse an ADR without a new one.
+- [`docs/FAILURE_LOG.md`](docs/FAILURE_LOG.md): what already went wrong, so you don't repeat it.
 
-## Working agreement (phase-gated)
-1. **One phase at a time.** Don't start phase N+1 work until the phase N PR is reviewed and merged by the maintainer.
-2. **Every phase PR includes:**
-   - code
-   - tests
-   - a `make` demo target that shows the new functionality, named after what it does (e.g. `demo-plan`)
-   - updated `docs/FAILURE_LOG.md`, recording what was tried, what failed, and what changed
-   - ADRs in `docs/DECISIONS.md` for non-obvious choices
-3. **Baseline before complexity.** Deterministic version first, then single agent, then multi-agent. Each added component must be justified by a measured result or a stated reason in an ADR.
-4. **Branches and commits describe functionality, not the plan's phase numbers.**
-   - Branch names: `feat/<capability>`, `fix/<problem>`, `docs/<topic>`.
-   - Commit messages use conventional style and say what the system can now do, e.g. `feat(solver): exact multi-store planner with card rewards`, not `phase 1`.
-   - Larger changes land through a PR that uses the template in `.github/`; small, verified fixes (lint, tests and CI green) may go straight to `main`.
-5. **Verification before review.**
-   - Run `make lint test`, plus the relevant `make demo-*` command, locally.
-   - For non-trivial logic, add an *independent* check, such as the solver's brute-force and MILP verifiers, rather than only example-based tests.
+## Working conventions
+1. **Small, verified changes.** Larger changes land through a PR that uses the template in `.github/`; small, verified fixes (lint, tests and CI green) may go straight to `main`.
+2. **Branches and commits describe functionality.** Branch names `feat/<capability>`, `fix/<problem>`, `docs/<topic>`. Conventional commit messages that say what the system can now do, e.g. `feat(solver): exact multi-store planner with card rewards`.
+3. **Baseline before complexity.** A new component must beat a simpler one on a measurement, or carry a stated reason in an ADR.
+4. **Verification before review.** Run `make lint test` and the relevant `make demo-*` or eval command. For non-trivial logic add an *independent* check (as the solver has brute-force and MILP verifiers), not only example-based tests.
+5. **Record what you learn.** Behaviour changes update the docs that describe them; failures go in `docs/FAILURE_LOG.md`; non-obvious choices get an ADR.
+
+## Codebase map for agents
+| Concern | Code | Explained in | Guarded by |
+|---|---|---|---|
+| Planner graph (understand → confirm → plan), trip lifecycle | `src/cartroute/agents/shopping.py` | `docs/architecture/planner.md` | `tests/test_shopping_planner.py`, `test_research_and_multiturn.py` |
+| Store discovery, brand ranking, price agents, source order, cache | `src/cartroute/data/discovery.py`, `agents/market.py`, `agents/store_browser.py` | `docs/architecture/price-agents.md` | `test_market.py`, `test_market_location.py`, `test_price_sources.py`, `test_store_browser.py` |
+| Solver, rules engine, travel, verifiers | `src/cartroute/solver/` | `docs/architecture/solver.md` | `test_solver.py`, `test_rules_and_travel.py`, `make verify` |
+| Memory: thread, compaction, preferences, purchase history | `memory/compaction.py`, `memory/history.py`, `graph/chat_graph.py`, `ui/state.py` | `docs/architecture/memory.md` | `test_compaction_e3.py`, `test_receipts_memory.py` |
+| Receipts and retrieval | `agents/receipts.py`, `agents/retrieval.py` | `docs/architecture/receipts.md` | `test_receipts_memory.py`, `test_retrieval.py` |
+| Onboarding and card research | `agents/onboarding.py`, `agents/offers.py` | `docs/architecture/card-research.md` | `test_accounts_onboarding.py`, `test_offers_and_profile_data.py` |
+| Gateways and MCP | `src/cartroute/gateways/`, `deploy/` | `docs/architecture/gateways.md` | `test_gateways.py`, `cartroute mcp-pin --check` in CI |
+| Monitoring, tracing, scheduler | `monitoring.py`, `observability.py`, `scheduler.py` | `docs/architecture/observability.md` | `test_monitoring.py`, `test_voice_and_tracing.py`, `test_scheduler.py` |
+| Security: trust boundary, PII, injection | `security.py`, validation in `agents/market.py` | `docs/architecture/security.md` | `test_security.py`, `test_injection_fixes.py`, `test_guards_and_factories.py` |
+| Evaluations and run folders | `src/cartroute/evals/` | `docs/architecture/evaluation.md` | `test_evals.py`, `test_e1_e2.py`, `test_judge.py`, `make check-runs` |
+| Web app | `src/cartroute/ui/` | `docs/USER_GUIDE.md` | `test_ui_pages.py` |
+| Models and config | `llm.py`, `config.py`, `config/` | `docs/LLD.md` | `test_model_bakeoff.py`, `test_cli.py` |
+
+## How to make a change
+1. Find the concern in the map above; read its architecture page and the relevant ADRs.
+2. Write or update the test first; keep offline tests offline (the fake model is the default).
+3. Make the change. Keep business rules and arithmetic in code, never in a prompt.
+4. Run `make lint test`; for the solver also `make verify`; for evals `make check-runs`.
+5. If behaviour changed: update the architecture page, `docs/LLD.md`, `docs/USER_GUIDE.md` and `README.md` where they describe it.
+6. If a run produced reported numbers: commit the run folder and regenerate `RESULTS.md` with `uv run cartroute results`.
+7. Commit with a conventional message; open a PR for anything larger than a fix.
 
 ## Hard rules
 - **Never fabricate evaluation data.**
@@ -76,7 +94,7 @@ examples/     demo_world/ — SYNTHETIC end-to-end fixture
 data/         real, dated data (see data/README.md); data/private/ and raw receipts are git-ignored
 runs/         experiment outputs (meta.json, results.jsonl, summary.md)
 tests/        pytest; fixtures/recorded/ holds real third-party responses, with attribution
-docs/         PLAN, HLD (+ hld.html), DECISIONS (ADRs), FAILURE_LOG, reference/
+docs/         README (hub), HLD (+ hld.html), LLD + lld/, architecture/, DECISIONS (ADRs), FAILURE_LOG, REPORT, USER_GUIDE, reference/
 ```
 
 ## Commands
@@ -122,4 +140,4 @@ The CLI itself: `uv run cartroute --help`.
 - Tests pass locally and in CI.
 - No new lint errors.
 - Docs are updated where behaviour changed.
-- The phase checklist in the PR template is ticked.
+- The checklist in the PR template is ticked.

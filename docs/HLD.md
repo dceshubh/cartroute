@@ -2,7 +2,7 @@
 
 CartRoute is a chat-first grocery planner. A shopper lists groceries in one chat and asks for a trip ("Saturday, at most 2 stores, within 10 miles"). CartRoute returns an itinerary: which store to buy each item at, which card to pay with at each stop, and the order to visit them. The optimum accounts for live prices, card rewards and offers, memberships, employer and store discounts, and the cost of each extra stop and mile.
 
-This page is the top-level design. Each component has its own page in [`architecture/`](architecture/README.md) with diagrams, files, failure modes and how to verify it. Interactive version: [`hld.html`](hld.html). Graphs generated from the code: [`diagrams/planner_graph.mmd`](diagrams/planner_graph.mmd), [`diagrams/market_graph.mmd`](diagrams/market_graph.mmd). Decisions and evidence: [`DECISIONS.md`](DECISIONS.md) (ADR-n).
+This page is the top-level design. Each component has its own page in [`architecture/`](architecture/README.md) with diagrams, files, failure modes and how to verify it. Interactive version: [`hld.html`](hld.html). Graphs generated from the code: [`diagrams/planner_graph.mmd`](diagrams/planner_graph.mmd), [`diagrams/market_graph.mmd`](diagrams/market_graph.mmd). Decisions and evidence: [`DECISIONS.md`](DECISIONS.md) (ADR-n). Low-level design (models, state, schemas, interfaces): [`LLD.md`](LLD.md). All docs: [`README.md`](README.md).
 
 ## 1. System context
 
@@ -118,7 +118,7 @@ flowchart TB
 | LLM usage (aws) | `llm_gateway.sqlite` | per request: caller, hashed user, model, tokens, searches, cost, decision |
 | Tool audit (aws) | `mcp_audit.jsonl` | per tool call: caller, hashed user, tool, decision, latency (never arguments) |
 
-Explicit preferences are stored immediately, win, and filter results from every price source, receipts included. Inferred ones need 3+ purchases and only rank. See [memory.md](architecture/memory.md).
+**Short-term memory** is the planner thread (LangGraph `SqliteSaver`, one thread per user). Past 60% of a 4,000-token budget, a memory writer first saves durable facts to long-term memory, then older turns become a running summary; the model sees the summary plus the last 6 turns, and the full transcript is kept. **Long-term memory** is preferences (LangGraph `SqliteStore`), purchase history (one row per receipt line) and the profile (card metadata only). Explicit preferences are stored immediately, win, and filter results from every price source, receipts included. Inferred ones need 3+ purchases and only rank. See [memory.md](architecture/memory.md).
 
 ## 4. Key flows
 

@@ -16,16 +16,25 @@
 
 ## What it does
 
-US grocery prices are not fixed: the same gallon of milk costs different amounts at Costco, Walmart, Safeway and Whole Foods, and offers, memberships, employer discounts and store-specific card rewards change what you actually pay.
-CartRoute prices your list at every grocery store nearby in parallel, each price cited to its source, and an **exact solver** (not the LLM) picks the stores, the card to tap at each stop, and the driving order.
-It remembers your products from your receipts and stated preferences, and you change the plan in plain words: *"skip Walmart"*, *"add paneer"*, *"at most 2 stores"*.
+**The problem.** In the US there is no fixed grocery price. The same gallon of milk costs different amounts at Costco, Walmart, Safeway and Whole Foods, and three things keep moving:
+
+- **Shelf prices** change week to week, store by store.
+- **Store offers** change: weekly ads, member prices, warehouse-club pricing, employer discounts.
+- **Card offers** change: rotating categories, limited-time issuer offers, store-specific rewards, and Costco takes only Visa.
+
+Add the gas and time of every extra stop, and nobody can work out the best trip by hand each week.
+
+**The solution.** CartRoute is an agentic trip planner. You say what you want to buy, the quantities, which day, and how many stores you're willing to visit. It finds every grocery store within your radius on OpenStreetMap, launches one price agent per store brand **in parallel**, and an **exact solver** (not the LLM) returns the itinerary: *go to this store first, buy these items, pay with this card, then the next stop*. It minimises your total cost, travel included, within the stop limit you set.
+
+It **remembers you**: your cards and memberships, your past purchases from receipts, and your preferences. Your usual products are learned from receipts (3+ purchases) and rank the results; a stated preference ("my milk is organic A2", "only Amul paneer") is kept and applied to every later list, so plain "milk" means organic A2 and paneer is never substituted. Change the plan in plain words: *"skip Walmart"*, *"add paneer"*, *"at most 2 stores"*.
 
 > **Context:** built as a capstone for an AI System Design course. Every number below comes from a run folder committed in `runs/`.
+> **Docs:** start at the [documentation hub](docs/README.md) · [HLD](docs/HLD.md) · [interactive HLD](https://claude.ai/artifact/AwVsGD3cqtNdTh2Zrq6HSY#overview) · [architecture](docs/architecture/README.md) · [LLD](docs/LLD.md).
 
 ## Contents
 
 - [See it](#see-it) · [How it works](#how-it-works) · [Quickstart](#quickstart) · [Commands](#commands) · [Configuration](#configuration)
-- [Architecture](#architecture) · [Evaluation](#evaluation) · [Repository layout](#repository-layout) · [Documentation](#documentation)
+- [Architecture](#architecture) · [Evaluation](#evaluation) · [Repository layout](#repository-layout) · [Documentation](#documentation) · [Docs hub](docs/README.md)
 
 ## See it
 
@@ -41,6 +50,10 @@ It remembers your products from your receipts and stated preferences, and you ch
   <tr>
     <td><img src="docs/images/replan.png" alt="Re-plan"><br><sub><b>Edit in plain words.</b> "Skip Fred Meyer" re-plans from cached prices in seconds.</sub></td>
     <td><img src="docs/images/preference-honoured.png" alt="Preference honoured"><br><sub><b>Preferences are rules.</b> "Only Amul paneer" is never substituted; with no listing nearby, the item is flagged, not guessed.</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/brands-checked.png" alt="Brands checked"><br><sub><b>Parallel price agents.</b> 15 grocery brands (123 stores found on OpenStreetMap) checked at once; prices found per item.</sub></td>
+    <td><img src="docs/images/preferences.png" alt="What I remember"><br><sub><b>Long-term memory.</b> Stated preferences (explicit) and habits learned from receipts (inferred), each removable with Forget.</sub></td>
   </tr>
   <tr>
     <td><img src="docs/images/monitoring.png" alt="Monitoring"><br><sub><b>Monitoring.</b> Every run recorded with latency, tokens and end-to-end cost (web searches included), online evals and alarms.</sub></td>
@@ -62,7 +75,8 @@ flowchart LR
         P4 --> P5[Reply<br/>cites solver numbers only]
     end
 
-    P3 --> A1 & A2 & A3
+    P3 --> DS[OpenStreetMap discovery<br/>every store in the radius<br/>grouped into brands, ranked, top 15]
+    DS --> A1 & A2 & A3
 
     subgraph A[One price agent per store brand · parallel]
         direction TB
@@ -71,13 +85,14 @@ flowchart LR
 
     subgraph S[Source order, fixed in code]
         direction TB
-        S1[1. Kroger API<br/>QFC, Fred Meyer] --> S2[2. Store website<br/>domain-restricted web search]
+        S0[Fresh cache hit<br/>3 days] --> S1[1. Kroger API<br/>QFC, Fred Meyer]
+        S1 --> S2[2. Store website / weekly ad<br/>domain-restricted web search]
         S2 --> S3[3. Delivery apps] --> S4[4. Your receipts] --> S5[5. Last price seen<br/>labelled stale]
     end
 
     A --> S
     S -->|validated rows only| P4
-    M[(Memory<br/>preferences · history<br/>price cache 3 days)] <--> P
+    M[(Memory<br/>short-term: thread, compaction<br/>long-term: preferences, history, profile)] <--> P
 ```
 
 A planning turn, end to end:
@@ -215,7 +230,7 @@ Personal data lives in `data/private/` (git-ignored); card data is **metadata on
 | Planner | LangGraph graph: understand → confirm (interrupt) → fan-out → solve → reply | [planner.md](docs/architecture/planner.md) |
 | Price agents | One per store brand via `Send`; fixed source order; cited, validated rows; 3-day cache, circuit breaker | [price-agents.md](docs/architecture/price-agents.md) |
 | Solver | Exact optimum over store subsets, packs, card per stop and route; verified independently | [solver.md](docs/architecture/solver.md) |
-| Memory | Thread state, compaction with a memory writer, preferences in a LangGraph Store | [memory.md](docs/architecture/memory.md) |
+| Memory | Short-term: one SQLite-checkpointed thread per user, compacted past 60% of 4k tokens. Long-term: preferences (LangGraph Store), purchase history, profile | [memory.md](docs/architecture/memory.md) |
 | Receipts | Photo / PDF → validated lines → purchase history and learned habits | [receipts.md](docs/architecture/receipts.md) |
 | Card research | One agent per card, cited issuer pages, channel and eligibility rules | [card-research.md](docs/architecture/card-research.md) |
 | Gateways | nginx edge, LLM gateway (pinned models, budgets), MCP gateway (allow-list, pinned tools, signed tokens) | [gateways.md](docs/architecture/gateways.md) |
@@ -223,7 +238,7 @@ Personal data lives in `data/private/` (git-ignored); card data is **metadata on
 | Security | Trust boundary, rules in code, card-number guard, PII masking, injection suite | [security.md](docs/architecture/security.md) |
 | Evaluation | Experiments, gold sets, judge, CI gates | [evaluation.md](docs/architecture/evaluation.md) |
 
-Overview: [docs/architecture/README.md](docs/architecture/README.md) · interactive HLD: [docs/hld.html](docs/hld.html) · decisions: [docs/DECISIONS.md](docs/DECISIONS.md).
+Overview: [docs/architecture/README.md](docs/architecture/README.md) · HLD: [docs/HLD.md](docs/HLD.md) (interactive: [hld.html](https://htmlpreview.github.io/?https://github.com/dceshubh/cartroute/blob/main/docs/hld.html)) · LLD: [docs/LLD.md](docs/LLD.md) · decisions: [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Evaluation
 
@@ -268,7 +283,7 @@ config/          chain policies · model prices · pinned MCP tool definitions
 deploy/          Dockerfile · compose (six services) · nginx · AWS Lightsail runbook
 evals/datasets/  real/ (snapshots, gold sets, labels) · synthetic/ (labelled)
 runs/            run folders behind every reported number
-docs/            architecture/ · REPORT · USER_GUIDE · DECISIONS · FAILURE_LOG · STATUS · ROADMAP · hld.html
+docs/            README (hub) · HLD · LLD + lld/ · architecture/ · REPORT · USER_GUIDE · DECISIONS · FAILURE_LOG · images/
 tests/           845 tests, offline
 ```
 
@@ -276,10 +291,14 @@ tests/           845 tests, offline
 
 | Doc | For |
 |---|---|
+| [docs/README.md](docs/README.md) | **Documentation hub**: reading paths and the full index |
+| [docs/HLD.md](docs/HLD.md) | High-level design |
+| [docs/LLD.md](docs/LLD.md) | Low-level design: models, graph state, schemas, interfaces |
 | [docs/REPORT.md](docs/REPORT.md) | The write-up: problem, design, evaluation, decisions, failures |
 | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | Every flow in the app and every command |
 | [docs/architecture/](docs/architecture/README.md) | One page per component, with diagrams |
-| [docs/hld.html](docs/hld.html) | Interactive high-level design |
+| [Interactive HLD (hosted)](https://claude.ai/artifact/AwVsGD3cqtNdTh2Zrq6HSY#overview) | Interactive high-level design: clickable flows, components, memory, evaluation, rubric fit |
+| [docs/hld.html](https://htmlpreview.github.io/?https://github.com/dceshubh/cartroute/blob/main/docs/hld.html) | The same page as source in the repo (opens via htmlpreview) |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Architecture decision records, each tied to a measurement |
 | [docs/FAILURE_LOG.md](docs/FAILURE_LOG.md) | What was tried, what failed, what changed |
 | [docs/STATUS.md](docs/STATUS.md) | Built, tested and open, per component |

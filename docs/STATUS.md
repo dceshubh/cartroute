@@ -97,5 +97,5 @@ Every number here comes from a test, a run folder (see [RESULTS.md](../RESULTS.m
 | `OPENAI_API_KEY` repository secret for the `live-evals` workflow | 2 min in GitHub settings | Maintainer |
 | Before making the repository public: rewrite author metadata in git history if desired; redact non-grocery receipt lines | Maintainer's decision | Maintainer |
 | Voice in the app | A key with the audio scope | Maintainer |
-| Demo video | Recorded Dec 9 (4:47, 2560×1440). Script and timings in [DEMO_VIDEO_PLAN.md](DEMO_VIDEO_PLAN.md) | Maintainer publishes |
+| Demo video | Recorded Dec 9 (6:30, 2560×1440). Script and timings in [DEMO_VIDEO_PLAN.md](DEMO_VIDEO_PLAN.md) | Maintainer publishes |
 | Not planned: browser prices on by default (opt-in, ADR-033), map view, delivery-app markup correction, per-store prices for every store of a chain, one container per session | — | — |

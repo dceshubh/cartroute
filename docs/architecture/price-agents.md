@@ -2,7 +2,7 @@
 
 [← Architecture index](README.md)
 
-The live market prices the shopping list at every grocery brand within the trip radius. It discovers stores on OpenStreetMap, groups them into brands (at most 15), and fans out one price agent per brand with LangGraph `Send`. All agents run in the same superstep, so latency is the slowest brand rather than the sum. Each agent prices for the brand's store nearest home and tries sources in a fixed order enforced in code (ADR-029). Only validated rows leave an agent. The result is a `MarketView`: a `ShoppingContext` for the solver plus the products that can satisfy each list item.
+The live market prices the shopping list at every grocery brand within the trip radius. It discovers every grocery store in the radius on OpenStreetMap (123 stores near ZIP 98004 in the demo) and groups them into brands. Brands are ranked in four tiers: the shopper's own chains (memberships and chains on their receipts), the known chains in `config/chains.yaml`, independent supermarkets and warehouse clubs, then small grocers, nearest first within each tier. The top 15 (`CARTROUTE_MAX_BRANDS`) are priced, one price agent per brand, fanned out with LangGraph `Send`; a main planner agent orchestrates them and hands the merged result to the solver. All agents run in the same superstep, so latency is the slowest brand rather than the sum. Each agent prices for the brand's store nearest home and tries sources in a fixed order enforced in code (ADR-029). Only validated rows leave an agent. The result is a `MarketView`: a `ShoppingContext` for the solver plus the products that can satisfy each list item.
 
 ## Fan-out
 
@@ -11,7 +11,7 @@ Generated from the compiled graph: [`../diagrams/market_graph.mmd`](../diagrams/
 ```mermaid
 flowchart LR
     V["MarketService.view<br/>items, home, radius, hints"] --> D["discover stores<br/>OSM Overpass"]
-    D --> G["group_brands<br/>shopper's chains → known chains<br/>→ independents · max 15"]
+    D --> G["group_brands · rank<br/>your chains → known chains<br/>→ supermarkets → small grocers<br/>nearest first · top 15"]
     G --> F{{"fan_out<br/>Send per brand"}}
     F --> A1[price_agent · QFC]
     F --> A2[price_agent · Safeway]

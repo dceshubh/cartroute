@@ -4,6 +4,8 @@ A walkthrough in seven parts: the problem, onboarding a new user, shopping and h
 
 **Length:** 6 min 30 s, 1008 words. The capstone spec asks for a concise walkthrough; this cut gives more time to the problem, the search design and memory.
 
+**Watch:** https://www.youtube.com/watch?v=FNYP8Mzg_h0
+
 ## The narrative
 
 1. **Problem.** No fixed retail price in the US; shelf prices, store offers (weekly ads, member prices, coupons) and card offers (store-dependent rewards, rotating categories, Visa-only Costco) all change, and every stop costs gas and time.

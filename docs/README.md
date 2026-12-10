@@ -76,6 +76,7 @@ flowchart LR
 | [`FAILURE_LOG.md`](FAILURE_LOG.md) | What failed, why, and what changed |
 | [`STATUS.md`](STATUS.md) | Built, tested and open, per component |
 | [`ROADMAP.md`](ROADMAP.md) | What comes next |
+| [Demo video (YouTube)](https://www.youtube.com/watch?v=FNYP8Mzg_h0) | The 6:30 walkthrough |
 | [`DEMO_VIDEO_PLAN.md`](DEMO_VIDEO_PLAN.md) | The demo video, scene by scene, with narration |
 | [`PLAN.md`](PLAN.md) | The original phased build plan (historical) |
 | [`review_index.html`](review_index.html) | A reviewer's guide to the repository (open locally) |

@@ -10,7 +10,9 @@
 [![CI](https://github.com/dceshubh/cartroute/actions/workflows/ci.yml/badge.svg)](https://github.com/dceshubh/cartroute/actions/workflows/ci.yml) [![live-evals](https://github.com/dceshubh/cartroute/actions/workflows/live-evals.yml/badge.svg)](https://github.com/dceshubh/cartroute/actions/workflows/live-evals.yml)
 ![Solver](https://img.shields.io/badge/solver-exact%20·%20verified-0B6E4F)
 
-<img src="docs/images/itinerary.png" alt="A planned trip: each item with its product, price, source and the card to pay with" width="860">
+**[▶ Watch the 6-minute demo](https://www.youtube.com/watch?v=FNYP8Mzg_h0)** · [Interactive design](https://claude.ai/artifact/AwVsGD3cqtNdTh2Zrq6HSY#overview) · [Docs](docs/README.md)
+
+<a href="https://www.youtube.com/watch?v=FNYP8Mzg_h0"><img src="docs/images/itinerary.png" alt="A planned trip: each item with its product, price, source and the card to pay with. Click to watch the demo." width="860"></a>
 
 </div>
 

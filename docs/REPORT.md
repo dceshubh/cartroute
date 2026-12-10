@@ -1,4 +1,4 @@
-# CartRoute — capstone report
+# CartRoute — project report
 
 *AI System Design cohort · individual project · repo: `dceshubh/cartroute`*
 

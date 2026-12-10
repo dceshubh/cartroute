@@ -4,15 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CartRoute review guide</title>
-<meta name="claude:search" content="A reading guide for reviewing the CartRoute grocery-planning agent capstone. It lists every document and page in the order to read them, what each covers and roughly how long it takes, with a bar showing the reading time. A table of contents, review checklist or reading list.">
+<meta name="claude:search" content="A reading guide for reviewing the CartRoute grocery-planning agent. It lists every document and page in the order to read them, what each covers and roughly how long it takes, with a bar showing the reading time. A table of contents, review checklist or reading list.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a calm newspaper reading list, clear and factual.
-   IDEA: a printed reading order, like a course packet's contents page.
-   PICTURE: a timeline bar of reading minutes, one segment per document.
-   COLOUR and TYPE: white, ink, one red accent, slate panels; Source Serif 4 + Inter.
-   LAYOUT: one column, red tab, numbered rows divided by rules. */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9edef);--mute:light-dark(#5b6670,#9aa7b0);--rule:light-dark(#d9dee2,#2a3740);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb6cf);--panel:light-dark(#e3ecf0,#172630)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -71,9 +66,9 @@ const R='https://github.com/dceshubh/cartroute/blob/main/';
 const items=[
  {t:'Demo video plan',u:R+'docs/DEMO_VIDEO_PLAN.md',k:'Start here',m:5,d:'The recorded 6:30 walkthrough, word for word: the problem, a new and a returning shopper, how the multi-agent search works, memory, gateways and evaluation, monitoring and guardrails, and the trip lifecycle, with the screen and timing of every scene.'},
  {t:'README',u:R+'README.md',k:'Overview',m:5,d:'What CartRoute does, headline results, run modes, how to run it, and the failures that shaped it.'},
- {t:'High-level design (interactive)',u:'https://htmlpreview.github.io/?https://github.com/dceshubh/cartroute/blob/main/docs/hld.html',k:'Design',m:15,d:'Click through the architecture, light up flows (plan a trip, receipts, the gateway path), memory, evaluation results and rubric coverage.'},
+ {t:'High-level design (interactive)',u:'https://htmlpreview.github.io/?https://github.com/dceshubh/cartroute/blob/main/docs/hld.html',k:'Design',m:15,d:'Click through the architecture, light up flows (plan a trip, receipts, the gateway path), memory, evaluation results and requirements coverage.'},
  {t:'HLD document',u:R+'docs/HLD.md',k:'Design',m:15,d:'The same design in prose: components, state and memory, key flows, price sources, evaluation, scalability, alternatives considered.'},
- {t:'Capstone report',u:R+'docs/REPORT.md',k:'Results',m:15,d:'Problem, scope, architecture, each experiment with its decision, monitoring, cost and limitations, in four to five pages.'},
+ {t:'Project report',u:R+'docs/REPORT.md',k:'Results',m:15,d:'Problem, scope, architecture, each experiment with its decision, monitoring, cost and limitations, in four to five pages.'},
  {t:'Architecture, component by component',u:R+'docs/architecture/README.md',k:'Deep dive',m:20,d:'One page per component (planner, price agents, solver, memory, receipts, card research, gateways, observability, security, evaluation) with diagrams, files, failure modes and how to verify.'},
  {t:'Low-level design',u:R+'docs/LLD.md',k:'Deep dive',m:15,d:'Domain models, planner state, database schemas, gateway and MCP interfaces, monitoring records and configuration.'},
   {t:'Results table',u:R+'RESULTS.md',k:'Evidence',m:5,d:'One row per experiment, generated from run folders, each marked real or synthetic.'},

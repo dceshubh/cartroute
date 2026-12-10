@@ -2,7 +2,7 @@
 <meta charset="utf-8">
 <title>CartRoute HLD</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="claude:search" content="Interactive high-level design for a grocery trip planning agent. Click components of the architecture diagram for details and light up flows such as planning a trip, uploading a receipt, or the deploy-mode gateway path. Dark technical style with tabs for overview, architecture, memory, evaluation and rubric fit.">
+<meta name="claude:search" content="Interactive high-level design for a grocery trip planning agent. Click components of the architecture diagram for details and light up flows such as planning a trip, uploading a receipt, or the deploy-mode gateway path. Dark technical style with tabs for overview, architecture, memory, evaluation and requirements coverage.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -227,11 +227,11 @@ footer{margin-top:28px;color:var(--mute);font-size:13px}
   </table></div>
 </section>
 
-<!-- RUBRIC -->
-<section data-view="rubric" hidden>
-  <h2>Spec &amp; rubric coverage</h2>
+<!-- REQUIREMENTS -->
+<section data-view="requirements" hidden>
+  <h2>Requirements coverage</h2>
   <div class="tw"><table>
-    <tr><th>Requirement</th><th>Where</th><th>Evidence at submission</th></tr>
+    <tr><th>Requirement</th><th>Where</th><th>Evidence</th></tr>
     <tr><td>Problem specificity</td><td>Design doc §1; README line 1</td><td>“Multi-store, card-aware plan for a 10–30 item list”</td></tr>
     <tr><td>Data processing</td><td>providers + provenance; receipts; live-market price agents in a strict source order (ADR-015/029)</td><td>Source, store tie and capture time on every price; receipts reconciled to the subtotal</td></tr>
     <tr><td>Retrieval design</td><td>Receipt-line retrieval ablation; domain-restricted web search</td><td>Ablation table (top-1, abstention) in RESULTS.md</td></tr>
@@ -257,7 +257,7 @@ footer{margin-top:28px;color:var(--mute);font-size:13px}
 
 <script>
 (function(){
-const VIEWS=[["overview","Overview"],["architecture","Architecture"],["memory","Memory"],["evals","Evaluation"],["rubric","Rubric fit"]];
+const VIEWS=[["overview","Overview"],["architecture","Architecture"],["memory","Memory"],["evals","Evaluation"],["requirements","Requirements"]];
 const tabs=document.getElementById('tabs');
 tabs.innerHTML=VIEWS.map(([id,l])=>`<a href="#${id}" data-tab="${id}">${l}</a>`).join('');
 function route(){

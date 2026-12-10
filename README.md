@@ -297,7 +297,7 @@ tests/           845 tests, offline
 | [docs/REPORT.md](docs/REPORT.md) | The write-up: problem, design, evaluation, decisions, failures |
 | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | Every flow in the app and every command |
 | [docs/architecture/](docs/architecture/README.md) | One page per component, with diagrams |
-| [Interactive HLD (hosted)](https://claude.ai/artifact/AwVsGD3cqtNdTh2Zrq6HSY#overview) | Interactive high-level design: clickable flows, components, memory, evaluation, rubric fit |
+| [Interactive HLD (hosted)](https://claude.ai/artifact/AwVsGD3cqtNdTh2Zrq6HSY#overview) | Interactive high-level design: clickable flows, components, memory, evaluation, requirements coverage |
 | [docs/hld.html](https://htmlpreview.github.io/?https://github.com/dceshubh/cartroute/blob/main/docs/hld.html) | The same page as source in the repo (opens via htmlpreview) |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Architecture decision records, each tied to a measurement |
 | [docs/FAILURE_LOG.md](docs/FAILURE_LOG.md) | What was tried, what failed, what changed |

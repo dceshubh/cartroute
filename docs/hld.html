@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>CartRoute HLD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:search" content="Interactive high-level design for a grocery trip planning agent. Click components of the architecture diagram for details and light up flows such as planning a trip, uploading a receipt, or the deploy-mode gateway path. Dark technical style with tabs for overview, architecture, memory, evaluation and rubric fit.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky tab bar over a single 1100px column; each tab is a "view" routed by #hash. Receipt-mono used for data. */
+:root{
+  --bg:#f6f7f5; --panel:#ffffff; --ink:#18211d; --mute:#5d6a63; --line:#d9dfdb; --soft:#eef2ef;
+  --accent:#0f7b5f; --accent-soft:#e2f2ec;
+  --llm:#2d64c8; --llm-bg:#e8effc; --code:#0f7b5f; --code-bg:#e2f2ec; --hitl:#b06d12; --hitl-bg:#fbf0de;
+  --mem:#6650c8; --mem-bg:#eeebfa; --trust:#c03b33; --trust-bg:#fdf1f0; --ext:#5d6a63; --ext-bg:#f1f3f2;
+  --hi:#f2b705;
+  --f-display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Inter",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111614; --panel:#18201c; --ink:#e6ece8; --mute:#9aa8a0; --line:#2c3732; --soft:#1e2723;
+  --accent:#3fc69a; --accent-soft:#163329;
+  --llm:#7fa6f2; --llm-bg:#1a2640; --code:#3fc69a; --code-bg:#163329; --hitl:#e7a64a; --hitl-bg:#33260f;
+  --mem:#a898f0; --mem-bg:#252040; --trust:#f07a72; --trust-bg:#341a18; --ext:#9aa8a0; --ext-bg:#222a26; --hi:#f2c94c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111614; --panel:#18201c; --ink:#e6ece8; --mute:#9aa8a0; --line:#2c3732; --soft:#1e2723;
+  --accent:#3fc69a; --accent-soft:#163329;
+  --llm:#7fa6f2; --llm-bg:#1a2640; --code:#3fc69a; --code-bg:#163329; --hitl:#e7a64a; --hitl-bg:#33260f;
+  --mem:#a898f0; --mem-bg:#252040; --trust:#f07a72; --trust-bg:#341a18; --ext:#9aa8a0; --ext-bg:#222a26; --hi:#f2c94c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+header.top{padding-block:28px 14px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--f-display);font-size:clamp(28px,4vw,40px);line-height:1.1;margin:6px 0 8px;text-wrap:balance}
+.lede{color:var(--mute);max-width:70ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{font-family:var(--f-mono);font-size:12px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 10px;color:var(--mute)}
+.pill b{color:var(--ink);font-weight:500}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-bottom:22px}
+nav.tabs .inner{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.tabs a{font-family:var(--f-display);font-weight:500;font-size:14px;color:var(--mute);text-decoration:none;padding:12px 12px 10px;border-bottom:2px solid transparent;white-space:nowrap}
+nav.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+nav.tabs a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h2{font-family:var(--f-display);font-size:22px;margin:0 0 6px;text-wrap:balance}
+h3{font-family:var(--f-display);font-size:16px;margin:18px 0 6px}
+p{margin:6px 0 10px;max-width:75ch}
+.muted{color:var(--mute)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.k{font-family:var(--f-mono);font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.big{font-family:var(--f-display);font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+code,.mono{font-family:var(--f-mono);font-size:.88em}
+.formula{font-family:var(--f-mono);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:nowrap;font-size:13px}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:11px;border-radius:4px;padding:1px 6px;margin-right:4px;vertical-align:1px}
+.t-core{background:var(--code-bg);color:var(--code)}
+.t-stretch{background:var(--hitl-bg);color:var(--hitl)}
+.t-key{background:var(--llm-bg);color:var(--llm)}
+.t-nokey{background:var(--ext-bg);color:var(--ext)}
+.t-syn{background:var(--trust-bg);color:var(--trust)}
+/* Architecture */
+.arch{display:grid;grid-template-columns:1fr;gap:14px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.btn{font-family:var(--f-body);font-size:13px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:6px 10px;cursor:pointer}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{border-color:var(--mute)}
+.diagram{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px}
+.diagram svg{display:block;min-width:820px;width:100%;height:auto}
+.node{cursor:pointer}
+.node rect{transition:opacity .2s,stroke-width .2s}
+.node:hover rect{stroke-width:2.4}
+.node.sel rect{stroke-width:3}
+.dim{opacity:.18}
+.edge{transition:opacity .2s}
+.edge.hl path{stroke:var(--hi);stroke-width:3}
+.stretch-off .stretch{display:none}
+@media (prefers-reduced-motion:reduce){.node rect,.edge{transition:none}}
+.detail h3{margin-top:0}
+.detail dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0;font-size:14px}
+.detail dt{color:var(--mute);font-family:var(--f-mono);font-size:12px;padding-top:2px}
+.detail dd{margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mute);margin-top:8px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;border:1.5px solid}
+ol.steps{margin:8px 0 0;padding-left:20px}
+ol.steps li{margin:3px 0}
+ol.steps li.on{font-weight:600}
+/* Timeline */
+.tl{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.tl svg{display:block;min-width:820px;width:100%;height:auto}
+.phase-bar{cursor:pointer}
+.phase-bar:hover rect{filter:brightness(.95)}
+.phase-card ul{margin:6px 0;padding-left:18px}
+.phase-card li{margin:2px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+tr.head td{background:var(--accent-soft)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.qa{counter-reset:q}
+.qa li{margin:6px 0}
+.chg{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;font-size:14px}
+.chg .who{font-family:var(--f-mono);font-size:12px;color:var(--accent)}
+footer{margin-top:28px;color:var(--mute);font-size:13px}
+</style>
+
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow">High-level design</div>
+  <h1>CartRoute</h1>
+  <p class="lede">A chat-first grocery planner. You log items as you think of them and say “shopping Saturday, at most 3 stores, within 15 miles.” CartRoute works out where to buy each item and which card to pay with, then learns from your receipts.</p>
+  <div class="meta">
+    <span class="pill">Framework <b>LangGraph · Python 3.12</b></span>
+    <span class="pill">Models <b>gpt-6.2-sol · gpt-6-luna · gpt-5.5 judge</b></span>
+    <span class="pill">Run modes <b>local · aws (gateways)</b></span>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections"><div class="inner" id="tabs"></div></nav>
+
+<!-- OVERVIEW -->
+<section data-view="overview">
+  <div class="grid g3">
+    <div class="panel"><div class="k">Problem</div><p>US stores have no fixed retail price like India's MRP. The same item costs different amounts at different chains and in different weeks. Promotions, memberships and card rewards change the price again. Nobody combines your usual products, your cards and a route across several stores.</p></div>
+    <div class="panel"><div class="k">What the LLM does</div><p>It works out what you mean, resolves vague items (“milk” means your usual A2 milk), reads messy receipts and web pages, and handles the conversation.</p></div>
+    <div class="panel"><div class="k">What code does</div><p>Every number. An exact solver picks at most <i>k</i> stores, decides which item goes where and which card to use at each stop, and accounts for the travel between them. The LLM never does arithmetic.</p></div>
+  </div>
+  <h3>Objective</h3>
+  <div class="formula">min over T ⊆ S′, |T| ≤ k :  Σᵢ min_{s∈T} g(i,s)  +  λ·|T|  +  μ·TSP(home, T)     ·  g(i,s) = best pack price × (1 − best card reward at s)  ·  λ $/stop · μ $/mile</div>
+  <p class="muted">S′ is the stores that are inside your radius, not banned, and where you hold any required membership (Costco). If any item is unavailable at every store in T, that combination of stores is infeasible. The travel cost brute-forces the visiting order, which is at most 6 orders for 3 stops.</p>
+  <h3>Baseline first: each step was kept only if a measurement justified it</h3>
+  <div class="tw"><table>
+    <tr><th>Rung</th><th>System</th><th>Experiment</th><th>Result</th></tr>
+    <tr><td class="num">0</td><td>Deterministic solver, no LLM</td><td>E0: baselines (best single store, nearest store, greedy per-item cheapest) vs exact solver</td><td>Greedy pays 31% more; no baseline beats the solver</td></tr>
+    <tr><td class="num">1</td><td>LLM-only planner</td><td>E1: cost gap and rule violations vs the solver</td><td>Smaller model broke trip rules in 16.7% of plans → the solver plans</td></tr>
+    <tr><td class="num">2</td><td>LLM + solver, single agent</td><td>Retrieval ablation for receipt lines</td><td>Hybrid + LLM pick-or-abstain: 86.3% top-1</td></tr>
+    <tr class="head"><td class="num">3</td><td>Orchestrator + one price agent per store</td><td>E2: coverage, p95 latency, fault recovery</td><td>Coverage 48.3% vs 19.7%; p95 109 s vs 233 s → multi-agent</td></tr>
+    <tr><td class="num">4</td><td>+ memory &amp; compaction</td><td>E3: recall, tokens per turn</td><td>Recall unchanged; −71% tokens per turn</td></tr>
+  </table></div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section data-view="architecture" hidden>
+  <h2>Architecture</h2>
+  <p class="muted">Click any component for details; pick a flow to light up its path. The gateway column runs in deploy mode (<code>CARTROUTE_DEPLOY_MODE=aws</code>); in local mode the agents call OpenAI and the data APIs directly. Stretch = considered, not built.</p>
+  <div class="toolbar">
+    <span class="k">Flow</span>
+    <span id="flowBtns"></span>
+    <span style="flex:1"></span>
+    <button class="btn" id="stretchBtn" aria-pressed="true">Stretch: shown</button>
+  </div>
+  <div class="arch">
+    <div>
+      <div class="diagram" id="diagramWrap"><svg id="diagram" viewBox="0 0 984 560" role="img" aria-label="CartRoute architecture diagram"></svg></div>
+      <div class="legend">
+        <span><span class="sw" style="background:var(--llm-bg);border-color:var(--llm)"></span>LLM agent or step</span>
+        <span><span class="sw" style="background:var(--code-bg);border-color:var(--code)"></span>Deterministic code</span>
+        <span><span class="sw" style="background:var(--hitl-bg);border-color:var(--hitl)"></span>You confirm (interrupt) / trigger</span>
+        <span><span class="sw" style="background:var(--mem-bg);border-color:var(--mem)"></span>Memory &amp; state</span>
+        <span><span class="sw" style="background:var(--trust-bg);border-color:var(--trust);border-style:dashed"></span>Trust boundary</span>
+        <span><span class="sw" style="background:transparent;border-color:var(--mute);border-style:dashed"></span>Stretch</span>
+      </div>
+    </div>
+    <aside class="panel detail" id="detail" aria-live="polite"></aside>
+  </div>
+  <div class="panel" style="margin-top:14px" id="flowPanel"></div>
+</section>
+
+
+
+<!-- MEMORY -->
+<section data-view="memory" hidden>
+  <h2>Memory &amp; harness</h2>
+  <div class="grid g3">
+    <div class="panel"><div class="k">Working memory</div><h3>Thread state</h3><p>One thread per user (LangGraph SQLite checkpointer): the running list, trip constraints with the resolved date, the current plan, unpriced items and a market summary. Price-agent results are merged with a reducer (<code>operator.add</code>).</p><p><b>Compaction</b> summarises older turns when the context grows, after a memory writer saves anything worth keeping. E3: recall unchanged, −71% tokens per turn.</p></div>
+    <div class="panel"><div class="k">Trip memory</div><h3>Trip lifecycle on the user's thread</h3><p>A trip is planned, then closed when its receipt is uploaded (within 3 days) or archived as a past trip. Scheduled re-pricing re-enters the same thread through its own entry, never while it waits at an interrupt.</p></div>
+    <div class="panel"><div class="k">Long-term memory</div><h3>Store + SQLite</h3><p><b>LangGraph Store</b> (<code>("user", uid, "prefs")</code>): product preferences, explicit or learned from receipts. <b>SQLite</b>: the profile (validated JSON with an audit trail), purchase history from receipts, the price cache and run records.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="panel"><div class="k">Write policy</div><ul>
+      <li>Explicit statements (“I got a new Amex Gold”) are written immediately and confirmed back to you.</li>
+      <li>An inferred preference needs 3 or more purchases.</li>
+      <li>The latest explicit statement always wins.</li>
+      <li>Every record carries <code>source · updated_at · confidence</code>.</li>
+      <li>Explicit preferences filter results from every price source, receipts included; inferred ones only rank.</li>
+    </ul></div>
+    <div class="panel"><div class="k">Prompt caching</div><ul>
+      <li>Fixed instructions first, changing context after, a stable <code>prompt_cache_key</code> per role.</li>
+      <li>Measured cached share: 0%, because the prompts are under 1,024 tokens, the provider's minimum for caching.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- EVALS -->
+<section data-view="evals" hidden>
+  <h2>Evaluation</h2>
+  <p class="muted">Every reported number comes from a run folder (git SHA, config, model IDs, raw JSONL), listed in <code>RESULTS.md</code>. Each row says whether the data is real or synthetic.</p>
+  <div class="tw"><table>
+    <tr><th>#</th><th>Comparison</th><th>Result</th><th>Data</th></tr>
+    <tr><td>E0</td><td>Best single store, nearest store, greedy per-item cheapest vs the exact solver</td><td>Greedy +31% and breaks the stop limit on 2 of 3 lists; no baseline beats the solver</td><td><span class="tag t-core">real prices</span> hand-written lists</td></tr>
+    <tr><td>E1</td><td>LLM-only planner (two models) vs LLM + solver, same inputs</td><td>Smaller model: 16.7% of plans break trip rules; larger model matches the solver but is about 100× slower → solver</td><td><span class="tag t-core">real prices</span> hand-written lists</td></tr>
+    <tr class="head"><td>E2</td><td>One agent for all stores vs orchestrator + one agent per store (<code>Send</code>)</td><td>Coverage 48.3% vs 19.7% (+28.6 pts, CI 21.8–34.3); p95 109 s vs 233 s; usable plans 100% vs 57% under 20% injected faults</td><td><span class="tag t-core">real prices</span> hand-written lists</td></tr>
+    <tr><td>E3</td><td>Full history vs compaction + structured memory</td><td>Recall 100% vs 100%; tokens per turn −71%</td><td><span class="tag t-syn">synthetic</span> sessions</td></tr>
+    <tr><td>R</td><td>Receipt line → item: exact, BM25, embeddings, hybrid RRF, + LLM pick-or-abstain</td><td>Hybrid + LLM 86.3% top-1 (CI 79.5–92.3) vs hybrid 81.2%; correct abstention 92.9%</td><td><span class="tag t-core">real</span> 119 lines, 13 receipts; labels AI-drafted, maintainer spot-checked, full pass by a second agent</td></tr>
+    <tr><td>λ μ</td><td>Sweep of the per-stop and per-mile penalties</td><td>λ $0 → $40 cuts stops 3.0 → 1.33; μ barely matters below $3/mile</td><td><span class="tag t-core">real prices</span></td></tr>
+  </table></div>
+  <h3>Component checks</h3>
+  <div class="tw"><table>
+    <tr><th>Component</th><th>Metric</th><th>Result</th></tr>
+    <tr><td>Solver</td><td>Agreement with brute force and MILP on real prices</td><td class="num">45/45 · 63/63</td></tr>
+    <tr><td>Card research</td><td>Effective in-store rates vs an issuer-page gold set</td><td class="num">33/33</td></tr>
+    <tr><td>Security</td><td>Prompt-injection attacks that survive code validation</td><td class="num">0/38 (12/38 before)</td></tr>
+    <tr><td>Price judge (LLM)</td><td>Corrupted rows rejected · real rows accepted · agreement with a labeller</td><td class="num">22/22 · 24/25 · κ 0.96 vs an AI labeller (human κ not done)</td></tr>
+    <tr><td>Store-browser agent (opt-in)</td><td>Chain's own site, store selected, robots.txt honoured, no evasion; captures offers and coupons</td><td class="num">large chains withhold prices from automation · ADR-033</td></tr>
+    <tr><td>Golden set (requests)</td><td>24 drafted requests × 3 repeats → intent, items, trip fields; binary check per field</td><td class="num">69/72; 24/24 after one label fix · maintainer spot-check + agent full pass</td></tr>
+    <tr><td>Store accuracy</td><td>Agent price within 5% of the store's own website price (store selected)</td><td class="num">13/30 · websites 5/8, delivery apps 8/22</td></tr>
+    <tr><td>Price stability</td><td>Store-item pairs priced in all 5 identical scans</td><td class="num">19/42 · price within 5%: 26/29</td></tr>
+    <tr><td>Online</td><td>Code checks on every run; judge on 1 in 10 fresh prices; 6 alarm rules</td><td class="num">Monitoring page</td></tr>
+    <tr><td>System</td><td>Cost per run, end to end (tokens, web searches, judge, speech) · latency</td><td class="num">Monitoring page</td></tr>
+  </table></div>
+</section>
+
+<!-- RUBRIC -->
+<section data-view="rubric" hidden>
+  <h2>Spec &amp; rubric coverage</h2>
+  <div class="tw"><table>
+    <tr><th>Requirement</th><th>Where</th><th>Evidence at submission</th></tr>
+    <tr><td>Problem specificity</td><td>Design doc §1; README line 1</td><td>“Multi-store, card-aware plan for a 10–30 item list”</td></tr>
+    <tr><td>Data processing</td><td>providers + provenance; receipts; live-market price agents in a strict source order (ADR-015/029)</td><td>Source, store tie and capture time on every price; receipts reconciled to the subtotal</td></tr>
+    <tr><td>Retrieval design</td><td>Receipt-line retrieval ablation; domain-restricted web search</td><td>Ablation table (top-1, abstention) in RESULTS.md</td></tr>
+    <tr><td>Orchestration</td><td>understand node, interrupts, <code>Send</code>, memory, compaction, trust boundary</td><td>Graph diagrams generated from code; E2; E3</td></tr>
+    <tr><td>Evaluations</td><td>E0–E3, retrieval ablation, judge + κ, security</td><td>RESULTS.md with CIs and run IDs</td></tr>
+    <tr><td>Decision reasoning</td><td>ADRs linked to run IDs; baseline-first ladder</td><td>DECISIONS.md (ADR-022: final choice)</td></tr>
+    <tr><td>≥ 2 approaches + justified final choice</td><td>E1, E2 with decision rules set in advance</td><td>ADR-022</td></tr>
+    <tr><td>Failure analysis in README</td><td>docs/FAILURE_LOG.md</td><td>README section</td></tr>
+    <tr><td>Production monitoring (tracing + traces stored in a DB)</td><td><code>observability.py</code>, <code>monitoring.py</code>, Monitoring page</td><td>LangSmith traces (agent <code>cartroute-agent</code>) with online-eval feedback; run records, online evals, metrics and 6 alarms in <code>monitoring.sqlite</code> (ADR-025)</td></tr>
+    <tr><td>Guardrails &amp; PII</td><td>Validation after every LLM step; trust boundary; redaction</td><td>Security suite 0/38; PII-masked traces; hashed user ids in run records; receipt images reach the vision model before redaction (stated)</td></tr>
+    <tr><td>CI/CD</td><td>GitHub Actions</td><td>lint → tests → solver verification → offline eval gates (ADR-026) → MCP pin check → six-container stack check; live-evals workflow (injection suite as a gate); deployment runbook ready (AWS Lightsail)</td></tr>
+    <tr><td>Deliverables</td><td>Repository</td><td>Design doc · code · docs · demo video</td></tr>
+    <tr><td>No reuse · no fabrication</td><td>Fresh code; data integrity rules</td><td>Git history; source tags; synthetic flags; CI blocks <code>model=fake</code></td></tr>
+  </table></div>
+</section>
+
+
+
+
+
+<footer>CartRoute high-level design · source: <code>docs/HLD.md</code>, per-component pages in <code>docs/architecture/</code>, <code>docs/DECISIONS.md</code>, <code>RESULTS.md</code></footer>
+</div>
+
+<script>
+(function(){
+const VIEWS=[["overview","Overview"],["architecture","Architecture"],["memory","Memory"],["evals","Evaluation"],["rubric","Rubric fit"]];
+const tabs=document.getElementById('tabs');
+tabs.innerHTML=VIEWS.map(([id,l])=>`<a href="#${id}" data-tab="${id}">${l}</a>`).join('');
+function route(){
+  const h=(location.hash||'#overview').slice(1);
+  const id=VIEWS.some(v=>v[0]===h)?h:'overview';
+  document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==id);
+  tabs.querySelectorAll('a').forEach(a=>a.setAttribute('aria-current',a.dataset.tab===id?'page':'false'));
+}
+addEventListener('hashchange',route);route();
+
+/* ---------- Architecture ---------- */
+const K={llm:['var(--llm-bg)','var(--llm)'],code:['var(--code-bg)','var(--code)'],hitl:['var(--hitl-bg)','var(--hitl)'],mem:['var(--mem-bg)','var(--mem)'],ext:['var(--ext-bg)','var(--ext)']};
+const N=[
+ {id:'user',x:20,y:40,w:170,h:50,t:'You',s:'chat · voice · receipts',k:'ext',tier:'Core',ph:'UI',what:'Sign in, then chat: describe cards and memberships (Assistant), log items and ask for a trip (Shop), upload receipts. Typed or spoken (gpt-4o-transcribe).',why:'One conversation instead of forms.',ev:'Live browser tests; UI page tests (AppTest)'},
+ {id:'edge',x:20,y:118,w:170,h:50,t:'Edge · API gateway',s:'nginx · rate limit · TLS',k:'code',tier:'Core',ph:'aws mode',what:'The only public port in the container stack: per-IP request and connection limits, 15 MB body cap, websocket proxy for Streamlit, security headers; TLS here or at a Lightsail load balancer. Behind it the Streamlit app does sign-in (salted PBKDF2). In local mode the app is served directly on localhost.',why:'The API gateway protects the app from incoming traffic.',ev:'CI container job: /healthz and the app through the edge'},
+ {id:'onboard',x:20,y:196,w:170,h:50,t:'Onboarding agent',s:'gpt-6.2-sol + gpt-6-luna',k:'llm',tier:'Core',ph:'Assistant',what:'Structured extraction of profile changes (cards, memberships, discounts, home, offers) with gpt-6.2-sol, a completeness pass with gpt-6-luna, validation in code, then you confirm each change. Home is geocoded (Nominatim; via the MCP tool in aws mode).',why:'Profile facts drive every plan; nothing is saved without your OK.',ev:'Onboarding extraction set; security suite (chat vectors)'},
+ {id:'receipt',x:20,y:274,w:170,h:50,t:'Receipt agent',s:'vision / PDF · gpt-6.2-sol',k:'llm',tier:'Core',ph:'Shop',what:'Photo → vision model, PDF → text layer. Lines must reconcile with the printed subtotal (±$0.05); card digits redacted; each line mapped to your item name; preferences learned (3+ purchases).',why:'Receipts are your real prices (Costco warehouse prices are not online) and show what you buy.',ev:'Retrieval ablation (receipt line → item); 3 live receipts reconciled exactly'},
+ {id:'sched',x:20,y:352,w:170,h:50,t:'Scheduler',s:'daily re-price · weekly cards',k:'hitl',tier:'Core',ph:'container',what:'Morning re-pricing of trips dated today/tomorrow (posts what changed in chat); weekly card re-research parked for your review; checks the alarms. Its own container and gateway keys in aws mode.',why:'Prices change between planning and the trip.',ev:'Scheduler tests; run records (kind scheduler.replan)'},
+ {id:'understand',x:220,y:58,w:300,h:48,t:'① Understand the turn',s:'planner · gpt-6.2-sol · structured output',k:'llm',tier:'Core',ph:'Planner',what:'One structured call per turn: intent, items to add/remove, trip date and limits, explicit preferences. Long chats are compacted (gpt-6-luna) after the memory writer saves lasting facts.',why:'One call replaced a separate router with the same accuracy (ADR-011/012); compaction cut tokens/turn 71% (E3).',ev:'E3; router intent set'},
+ {id:'confirm',x:220,y:116,w:300,h:44,t:'② ⏸ Confirm the list',s:'LangGraph interrupt() · Command(resume)',k:'hitl',tier:'Core',ph:'Planner',what:'The planner pauses before spending money on a price scan; you confirm or edit. Edits to an already planned trip re-plan without asking again.',why:'Cheapest guard against a wrong list.',ev:'Planner conversation tests'},
+ {id:'market',x:220,y:170,w:300,h:48,t:'③ Live market · Send fan-out',s:'one price agent per brand · ≤ 15 brands',k:'llm',tier:'Core',ph:'Planner',what:'OSM discovery → brands ranked (your chains, known chains, independents) → LangGraph Send runs one agent per brand in parallel → validated rows → $/lb normalisation → 3-day cache per target store → receipt prices fill gaps.',why:'E2: coverage 48% vs 20% and p95 109 s vs 233 s against one agent.',ev:'E2; live scans; market tests'},
+ {id:'solver',x:220,y:228,w:300,h:48,t:'④ Exact solver + rules engine',s:'deterministic · stores · cards · travel',k:'code',tier:'Core',ph:'Solver',what:'Exact optimum over store subsets (≤ k), pack sizes, card per stop (acceptance, caps, conditions), perks, round-trip travel. Never an LLM. Does not use price confidence; in-store beats online-only for the same product and store.',why:'E1: LLM-only plans broke rules in 17% of cases; the solver is exact in < 0.1 s.',ev:'45/45 vs brute force, 63/63 vs MILP; E0 gate in CI'},
+ {id:'reply',x:220,y:286,w:300,h:48,t:'⑤ Reply + ⏸ edits',s:'cites solver numbers only',k:'llm',tier:'Core',ph:'Planner',what:'The reply explains the plan with numbers taken from the solver output; an online check fails any $ amount not in the plan. Edits in plain words re-plan. "Done shopping" archives the trip.',why:'The LLM never does arithmetic.',ev:'Online eval reply_amounts_grounded; planner tests'},
+ {id:'disc',x:556,y:58,w:210,h:44,t:'Store discovery',s:'OpenStreetMap Overpass',k:'code',tier:'Core',ph:'tool',what:'Grocery stores within the radius, mapped to known chains; endpoint and smaller-radius fallbacks; 7-day cache. MCP tool discover_stores in aws mode.',why:'Every store near you, not a fixed list.',ev:'Recorded Overpass fixture; live discovery'},
+ {id:'kroger',x:556,y:110,w:210,h:44,t:'Kroger price agents',s:'QFC · Fred Meyer · official API',k:'code',tier:'Core',ph:'tool',what:'Exact shelf and promo prices at your nearest QFC / Fred Meyer, with relevance, prepared-dish and brand-preference filters. MCP tools kroger_* in aws mode.',why:'The one official, store-level price API.',ev:'Recorded API fixtures; live prices'},
+ {id:'web',x:556,y:162,w:210,h:48,t:'Web price agents ×13',s:'gpt-6-luna web search → gpt-6.2-sol',k:'llm',tier:'Core',ph:'sub-agent',what:'Hosted web search (cited) for the brand’s store nearest you: strict order enforced in code: (1) the store’s own website / weekly ad, search restricted to its domains; (2) Instacart / DoorDash / Uber Eats; then receipts, then the last cached price. Within a pass: store, city, radius. Code keeps only product pages with the price quoted in the notes.',why:'Covers every chain and independent grocer without per-site code; accuracy first (ADR-015, ADR-029).',ev:'Price judge; security suite (web vectors); live scans'},
+ {id:'cards',x:556,y:218,w:210,h:44,t:'Card research agents',s:'web search + extraction',k:'llm',tier:'Core',ph:'sub-agent',what:'One agent per card in parallel: cited issuer pages → rates, channels (in-store vs online), eligibility, offers; checked in code, then you review.',why:'Card terms change; a wrong rate misleads every plan.',ev:'33/33 rates vs issuer gold set'},
+ {id:'judge',x:556,y:270,w:210,h:44,t:'Price judge (sampled)',s:'gpt-5.5 · 1 in 10 fresh rows',k:'llm',tier:'Core',ph:'online eval',what:'A different model checks that the cited page supports the price for the claimed location; runs in the background, scores go to the run record and LangSmith.',why:'Catches extraction errors that code checks cannot.',ev:'22/22 perturbations rejected; κ 0.96 vs an AI labeller (human κ not done)'},
+ {id:'scouts',x:556,y:322,w:210,h:44,t:'Browser scouts',s:'Playwright · per chain',k:'llm',tier:'Stretch',ph:'roadmap',what:'Built, opt-in (ADR-033): one generic agent selects your store on the chain site and reads prices and offers, robots.txt honoured. Safeway, Target and Whole Foods serve no prices to an automated browser, Walmart shows a human check, Costco pages load blank.',why:'The most accurate in-store price where search finds only delivery apps.',ev:'—'},
+ {id:'llmgw',x:796,y:58,w:170,h:50,t:'LLM gateway',s:'allow-list · budgets · guard',k:'code',tier:'Core',ph:'aws mode',what:'Every model call in aws mode: pinned-model allow-list, no streaming, per-user rate limit, daily budgets (service + per user), card-number guardrail, one retry, usage ledger incl. web-search fees. Holds the only OpenAI key.',why:'Org guardrails, permissions and spend control in one place.',ev:'Gateway tests; live run through it (26 calls, $0.72)'},
+ {id:'openai',x:796,y:130,w:170,h:44,t:'OpenAI',s:'chat · search · vision · audio',k:'ext',tier:'Core',ph:'provider',what:'gpt-6.2-sol (planner, extractor), gpt-6-luna (search, compaction, completeness), gpt-5.5 (judge), gpt-4o-transcribe (voice); hosted web_search tool.',why:'Model per role chosen by the bake-off (ADR-011).',ev:'Model bake-off'},
+ {id:'mcpgw',x:796,y:196,w:170,h:50,t:'MCP gateway',s:'pins · allow-list · tokens',k:'code',tier:'Core',ph:'aws mode',what:'Caller tokens, per-caller tool allow-list, pinned tool definitions (rug-pull defence), per-user rate limit, argument guardrail, a 60-s signed token per call, bound to the exact arguments and single-use, audit log.',why:'Tools only through an allow-listed, audited gateway.',ev:'Gateway tests; HTTP end-to-end test (direct, swapped-argument and replayed calls refused); pin check in CI'},
+ {id:'tools',x:796,y:268,w:170,h:44,t:'MCP tool server',s:'cartroute-tools · 5 tools',k:'code',tier:'Core',ph:'aws mode',what:'geocode, discover_stores, kroger_locations, kroger_search_products, kroger_product. Holds the Kroger keys; refuses calls without a gateway token.',why:'Secrets and egress in one small container.',ev:'Tool server tests'},
+ {id:'extdata',x:796,y:334,w:170,h:44,t:'Kroger · OSM APIs',s:'+ Nominatim geocoding',k:'ext',tier:'Core',ph:'provider',what:'Kroger Products/Locations API, OpenStreetMap Overpass, Nominatim geocoding.',why:'Official or open data only; no logins.',ev:'—'},
+ {id:'threads',x:20,y:476,w:178,h:60,t:'Planner threads',s:'planner.sqlite · checkpointer',k:'mem',tier:'Core',ph:'state',what:'One LangGraph thread per user: list, limits, plan, unpriced items, compaction summary, past trips. Survives restarts; resumes interrupts.',why:'Short-term memory that lasts.',ev:'Persistence tests'},
+ {id:'accounts',x:210,y:476,w:178,h:60,t:'Accounts & profiles',s:'accounts.sqlite · audit log',k:'mem',tier:'Core',ph:'state',what:'Users, validated profiles (cards as metadata only), chat transcripts, research waiting for review, audit events.',why:'Long-term facts with an audit trail.',ev:'Account tests'},
+ {id:'history',x:400,y:476,w:178,h:60,t:'History & preferences',s:'history.sqlite · LangGraph Store',k:'mem',tier:'Core',ph:'state',what:'Receipts and purchase lines (time series); preferences in the Store ("user", uid, "prefs"): explicit ones filter, learned ones rank.',why:'Your brands and real prices steer the price agents.',ev:'E3 recall 100%'},
+ {id:'cache',x:590,y:476,w:178,h:60,t:'Price cache',s:'market.sqlite · 3 days',k:'mem',tier:'Core',ph:'state',what:'(brand, item, target store, preferences) → validated row or "not found"; failure log for the circuit breaker; stale rows as labelled fallback.',why:'Re-planning is instant; outages degrade gracefully.',ev:'Fault-injection (E2)'},
+ {id:'monitor',x:780,y:476,w:186,h:60,t:'Monitoring + LangSmith',s:'monitoring.sqlite · traces',k:'mem',tier:'Core',ph:'observability',what:'Run record per agent run, incl. onboarding, card research, receipts, voice and compaction (status, outcome, stop reason, latency, tokens, end-to-end cost: tokens + web searches + judge + speech, coverage, trace id), online evals, 6 alarms; LangSmith traces (PII-masked) with eval scores as feedback.',why:'Traces stored in a DB, online evals, alarms.',ev:'Monitoring tests; live trace of 103 spans'}
+];
+const E=[
+ ['user','edge','b','',''],['edge','understand','r','chat',''],['edge','onboard','b','',''],
+ ['understand','confirm','b','',''],['confirm','market','b','',''],['market','solver','b','',''],['solver','reply','b','',''],
+ ['market','disc','r','',''],['market','kroger','r','',''],['market','web','r','',''],['market','judge','r','sample',''],['market','scouts','r','','stretch'],
+ ['onboard','cards','r','new card',''],['sched','market','r','re-price',''],
+ ['web','llmgw','r','',''],['cards','llmgw','r','',''],['llmgw','openai','b','',''],
+ ['disc','mcpgw','r','',''],['kroger','mcpgw','r','',''],['mcpgw','tools','b','',''],['tools','extdata','b','',''],
+ ['reply','threads','x','',''],['onboard','accounts','x','',''],['receipt','history','x','',''],['market','cache','x','',''],['judge','monitor','x','','']
+];
+const F={
+ plan:{l:'Plan a trip',n:['user','edge','understand','confirm','market','disc','kroger','web','judge','llmgw','openai','mcpgw','tools','extdata','solver','reply','threads','cache','monitor'],steps:['“Eggs, bananas, onions — Saturday, ≤ 2 stores.” The planner understands the turn (gpt-6.2-sol).','⏸ You confirm the list (interrupt).','Discovery finds stores near home; brands are ranked (your chains first).','Send runs one price agent per brand in parallel: Kroger API for QFC / Fred Meyer, cited web search for the rest.','Code validates every row; 1 in 10 fresh rows goes to the gpt-5.5 judge in the background.','The exact solver picks stores, cards and order; the reply cites only solver numbers.','The run record, online-eval results and LangSmith trace are written.']},
+ onboard:{l:'Add a card',n:['user','edge','onboard','accounts','cards','llmgw','openai'],steps:['“I got an Apple Card; Citi shows 10% at Safeway until Dec 31.”','Extraction + completeness pass; validation in code (card numbers refused).','You confirm; the profile is saved with an audit event.','A card-research agent finds cited in-store rates; you review and save them.']},
+ receipt:{l:'Upload a receipt',n:['user','edge','receipt','history','llmgw','openai'],steps:['You upload a photo or PDF in Shop.','Lines are extracted and must reconcile with the printed subtotal.','Card digits are redacted; lines become purchase history; preferences update after 3+ purchases.','A receipt within 3 days of a planned trip closes it.']},
+ scheduled:{l:'Scheduled re-price',n:['sched','market','disc','kroger','web','solver','reply','threads','monitor'],steps:['Each morning the scheduler re-prices trips dated today or tomorrow.','Fresh prices → solver → a note in your chat saying what changed.','Failures stay per user; alarms are checked.']},
+ gateways:{l:'Deploy mode: gateways',n:['edge','web','cards','llmgw','openai','disc','kroger','mcpgw','tools','extdata'],steps:['Only the edge has a public port.','Every model call goes app → LLM gateway (allow-list, budgets, guardrail, usage ledger) → OpenAI.','Every tool call goes app → MCP gateway (token, allow-list, pins, signed per-call token, audit) → MCP tool server → Kroger / OSM / Nominatim.','The app holds no provider or Kroger keys; the gateway and tool networks have no internet except where needed.']}
+};
+const svg=document.getElementById('diagram');const NS='http://www.w3.org/2000/svg';
+const byId=Object.fromEntries(N.map(n=>[n.id,n]));
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e}
+function anchor(n,side){return side==='r'?[n.x+n.w,n.y+n.h/2]:side==='l'?[n.x,n.y+n.h/2]:side==='t'?[n.x+n.w/2,n.y]:[n.x+n.w/2,n.y+n.h]}
+function build(){
+  svg.innerHTML='';
+  const defs=el('defs',{});const m=el('marker',{id:'ar',viewBox:'0 0 10 10',refX:'9',refY:'5',markerWidth:'6',markerHeight:'6',orient:'auto-start-reverse'},defs);
+  el('path',{d:'M0,0L10,5L0,10z',fill:'var(--mute)'},m);
+  // group frames
+  el('rect',{x:208,y:18,width:324,height:330,rx:12,fill:'var(--panel)',stroke:'var(--ink)','stroke-width':1.4});
+  el('text',{x:370,y:40,'text-anchor':'middle','font-family':'var(--f-display)','font-size':14,'font-weight':600,fill:'var(--ink)'}).textContent='Planner · LangGraph StateGraph';
+  el('rect',{x:546,y:18,width:230,height:360,rx:12,fill:'var(--trust-bg)',stroke:'var(--trust)','stroke-dasharray':'6 5'});
+  el('text',{x:661,y:40,'text-anchor':'middle','font-size':11.5,'font-weight':600,fill:'var(--trust)'}).textContent='Sub-agents · untrusted input';
+  el('rect',{x:786,y:18,width:188,height:372,rx:12,fill:'none',stroke:'var(--code)','stroke-dasharray':'3 4'});
+  el('text',{x:880,y:40,'text-anchor':'middle','font-size':11.5,'font-weight':600,fill:'var(--code)'}).textContent='Gateways · aws mode';
+  el('rect',{x:10,y:452,width:964,height:96,rx:12,fill:'var(--mem-bg)',stroke:'var(--mem)'});
+  el('text',{x:22,y:468,'font-size':12,'font-weight':600,fill:'var(--mem)'}).textContent='Memory & state (SQLite; one volume in aws mode)';
+  // edges
+  const eg=el('g',{id:'edges'});
+  E.forEach(([a,b,mode,label,cls],i)=>{
+    const A=byId[a],B=byId[b];let p1,p2;
+    if(mode==='r'){p1=anchor(A,'r');p2=anchor(B,'l')}
+    else if(mode==='l'){p1=anchor(A,'l');p2=anchor(B,'r')}
+    else if(mode==='u'){p1=anchor(A,'t');p2=anchor(B,'b')}
+    else if(mode==='x'){p1=anchor(A,'b');p2=anchor(B,'t')}
+    else {p1=anchor(A,'b');p2=anchor(B,'t')}
+    let d;
+    if(mode==='r'||mode==='l'){const mx=(p1[0]+p2[0])/2;d=`M${p1[0]},${p1[1]} C${mx},${p1[1]} ${mx},${p2[1]} ${p2[0]},${p2[1]}`}
+    else{const my=(p1[1]+p2[1])/2;d=`M${p1[0]},${p1[1]} C${p1[0]},${my} ${p2[0]},${my} ${p2[0]},${p2[1]}`}
+    const g=el('g',{class:'edge'+(cls?' '+cls:''),'data-a':a,'data-b':b},eg);
+    el('path',{d,fill:'none',stroke:'var(--mute)','stroke-width':1.3,'marker-end':'url(#ar)',opacity:.75},g);
+    if(label){const t=el('text',{x:(p1[0]+p2[0])/2,y:(p1[1]+p2[1])/2-4,'text-anchor':'middle','font-size':10,fill:'var(--code)'},g);t.textContent=label}
+  });
+  // nodes
+  N.forEach(n=>{
+    const [bg,st]=K[n.k];const g=el('g',{class:'node'+(n.tier==='Stretch'?' stretch':''),'data-id':n.id,tabindex:0,role:'button','aria-label':n.t});
+    el('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:8,fill:bg,stroke:st,'stroke-width':1.4,'stroke-dasharray':n.tier==='Stretch'?'5 4':'none'},g);
+    const tx=el('text',{x:n.x+10,y:n.y+20,'font-size':13,'font-weight':600,fill:st,'font-family':'var(--f-display)'},g);tx.textContent=n.t;
+    const s=el('text',{x:n.x+10,y:n.y+37,'font-size':10.5,fill:'var(--ink)'},g);s.textContent=n.s;
+    if(n.tier==='Stretch'){const b=el('text',{x:n.x+n.w-8,y:n.y+16,'text-anchor':'end','font-size':9.5,'font-weight':600,fill:'var(--hitl)'},g);b.textContent='STRETCH'}
+    g.addEventListener('click',()=>select(n.id));
+    g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(n.id)}});
+  });
+}
+const detail=document.getElementById('detail');
+let selected='market',flow=null;
+function select(id){selected=id;const n=byId[id];
+  svg.querySelectorAll('.node').forEach(g=>g.classList.toggle('sel',g.dataset.id===id));
+  const kind={llm:'LLM agent / step',code:'Deterministic code',hitl:'Human-in-the-loop / trigger',mem:'Memory & state',ext:'User surface'}[n.k];
+  detail.innerHTML=`<div class="k">${kind}</div><h3>${n.t}</h3>
+  <span class="tag ${n.tier==='Core'?'t-core':'t-stretch'}">${n.tier}</span><span class="tag t-nokey">${n.ph}</span>
+  <dl><dt>What</dt><dd>${n.what}</dd><dt>Why</dt><dd>${n.why}</dd><dt>Measured by</dt><dd>${n.ev}</dd></dl>`;
+}
+function setFlow(f){flow=flow===f?null:f;
+  document.querySelectorAll('#flowBtns .btn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===flow));
+  const on=flow?new Set(F[flow].n):null;
+  svg.querySelectorAll('.node').forEach(g=>g.classList.toggle('dim',!!on&&!on.has(g.dataset.id)));
+  svg.querySelectorAll('.edge').forEach(g=>{const hit=on&&on.has(g.dataset.a)&&on.has(g.dataset.b);g.classList.toggle('hl',!!hit);g.classList.toggle('dim',!!on&&!hit)});
+  const fp=document.getElementById('flowPanel');
+  if(!flow){fp.innerHTML='<div class="k">Flows</div><p class="muted">Pick a flow above to see its steps and light up its path.</p>';return}
+  fp.innerHTML=`<div class="k">Flow</div><h3 style="margin-top:2px">${F[flow].l}</h3><ol class="steps">${F[flow].steps.map(s=>`<li>${s}</li>`).join('')}</ol>`;
+}
+document.getElementById('flowBtns').innerHTML=Object.entries(F).map(([k,v])=>`<button class="btn" data-f="${k}" aria-pressed="false">${v.l}</button>`).join(' ');
+document.querySelectorAll('#flowBtns .btn').forEach(b=>b.addEventListener('click',()=>setFlow(b.dataset.f)));
+const sb=document.getElementById('stretchBtn');
+sb.addEventListener('click',()=>{const on=sb.getAttribute('aria-pressed')!=='true';sb.setAttribute('aria-pressed',on);sb.textContent=on?'Stretch: shown':'Stretch: hidden';document.getElementById('diagramWrap').classList.toggle('stretch-off',!on)});
+build();select('solver');setFlow('plan');
+
+
+})();
+</script>

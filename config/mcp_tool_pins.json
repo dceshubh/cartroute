@@ -1,0 +1,30 @@
+{
+  "pinned_on": "2026-12-08",
+  "tools": {
+    "geocode": {
+      "server": "cartroute-tools",
+      "fingerprint": "f094de9d570c81d051f6e6d82d669d101f29fe966dc721c8c7dab3a28c95535b",
+      "description": "Coordinates for a US ZIP code or street address (OpenStreetMap Nominatim); null if not found."
+    },
+    "discover_stores": {
+      "server": "cartroute-tools",
+      "fingerprint": "f5802499430a4b97c0379eef36016ba7afa2b07a7d03cbdc7c161c041b403627",
+      "description": "Grocery stores within radius_miles of a point (OpenStreetMap), with their chain when known."
+    },
+    "kroger_locations": {
+      "server": "cartroute-tools",
+      "fingerprint": "c665418f6f3e9139ca1c9c088a0da7d49df332b7da455bcad79a7826e0622a84",
+      "description": "Kroger-family stores (QFC, Fred Meyer, ...) nearest a point, optionally of one chain."
+    },
+    "kroger_search_products": {
+      "server": "cartroute-tools",
+      "fingerprint": "9c4821270f38f1573611cc2480a69c9c9edfc7fc36e7a5d66266eafb14a0a0c4",
+      "description": "Products matching a search term at one Kroger-family store, with that store's prices."
+    },
+    "kroger_product": {
+      "server": "cartroute-tools",
+      "fingerprint": "9e86938c557b115d26c816c6c35b4084d445e2134201e21d7ba7a781f8b4f0c1",
+      "description": "One product's details and price at one Kroger-family store, or null if not sold there."
+    }
+  }
+}

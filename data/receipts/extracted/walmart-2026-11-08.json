@@ -1,0 +1,24 @@
+{
+  "receipt_id": "walmart-2026-11-08",
+  "store_id": "walmart-bellevue-3098",
+  "purchased_at": "2026-11-08T10:53:00-08:00",
+  "source": "transcribed by an AI coding agent from a receipt photo; NOT human-verified",
+  "labelled_by": null,
+  "lines": [
+    {
+      "raw_text": "GV PLNYOG5. 007874214741",
+      "packs": 1,
+      "line_total": 0.82
+    },
+    {
+      "raw_text": "POTATOES 003338353010",
+      "packs": 1,
+      "line_total": 2.47
+    },
+    {
+      "raw_text": "TOMATO ROMA 000000004087 5.75 lb @ 1.27/lb",
+      "packs": 1,
+      "line_total": 7.3
+    }
+  ]
+}

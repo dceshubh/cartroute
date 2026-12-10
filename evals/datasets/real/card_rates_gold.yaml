@@ -1,0 +1,30 @@
+# Gold set for the card-research agent: what each card really earns on an IN-STORE grocery purchase.
+#
+# REAL public facts, not synthetic. Compiled on 2026-11-30 by an AI research agent from the issuers' own pages
+# (sources below) and cross-checked against config/chains.yaml (card networks, Apple Pay acceptance).
+# Spot-checked by the maintainer and fully re-checked by a second coding agent (2026-12-09). NOT a full human review.
+#
+# `x` = points (or % cash back) per $1, as CartRoute should count it. null = card not accepted at that chain.
+# Context: the shopper holds Costco and Prime memberships unless `memberships` says otherwise.
+# Apple Card 2% needs Apple Pay, counted only where chains.yaml confirms Apple Pay (Trader Joe's is unconfirmed).
+dataset_id: card_rates_gold_2026-11-30
+synthetic: false
+checked_on: 2026-11-30
+sources:
+  amazon-prime-visa: [https://creditcards.chase.com/cash-back-credit-cards/amazon-prime-rewards]
+  costco-anywhere-visa: [https://www.citi.com/credit-cards/citi-costco-anywhere-visa-credit-card]
+  apple-card: [https://www.apple.com/apple-card/]
+  chase-sapphire-preferred: [https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred]
+cards:
+  - {card_id: amazon-prime-visa, name: Amazon Prime Visa, network: visa}
+  - {card_id: costco-anywhere-visa, name: Costco Anywhere Visa, network: visa}
+  - {card_id: apple-card, name: Apple Card, network: mastercard}
+  - {card_id: chase-sapphire-preferred, name: Chase Sapphire Preferred, network: visa}
+expected:
+  amazon-prime-visa:   {whole_foods: 5, costco: 1, walmart: 1, target: 1, safeway: 1, qfc: 1, fred_meyer: 1, trader_joes: 1}
+  costco-anywhere-visa: {whole_foods: 1, costco: 2, walmart: 1, target: 1, safeway: 1, qfc: 1, fred_meyer: 1, trader_joes: 1}
+  apple-card:          {whole_foods: 2, costco: null, walmart: 1, target: 2, safeway: 2, qfc: 2, fred_meyer: 2, trader_joes: 1}
+  chase-sapphire-preferred: {whole_foods: 1, costco: 1, walmart: 1, target: 1, safeway: 1, qfc: 1, fred_meyer: 1, trader_joes: 1}
+variants:
+  # Without Prime, the Prime Visa earns 3% at Whole Foods (issuer page, "without an eligible Prime membership").
+  - {card_id: amazon-prime-visa, chain_id: whole_foods, memberships: [costco], x: 3}

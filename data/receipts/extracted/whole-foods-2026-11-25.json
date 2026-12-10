@@ -1,0 +1,29 @@
+{
+  "receipt_id": "whole-foods-2026-11-25",
+  "store_id": "whole-foods-bellevue",
+  "purchased_at": "2026-11-25T12:00:00-08:00",
+  "source": "transcribed by an AI coding agent from a app order screenshot; NOT human-verified",
+  "labelled_by": null,
+  "lines": [
+    {
+      "raw_text": "siggi's Coconut Icelandic-Style Lowfat Yogurt 5.3 oz, 1.99 - 0.40 promotions",
+      "packs": 1,
+      "line_total": 1.59
+    },
+    {
+      "raw_text": "365 Brownie Batter Ice Cream 1 PT, 3.19 - 0.64 promotions",
+      "packs": 1,
+      "line_total": 2.55
+    },
+    {
+      "raw_text": "Dave's Killer Bread White Bread Done Right 24 oz, 7.19 - 1.43 promotions",
+      "packs": 1,
+      "line_total": 5.76
+    },
+    {
+      "raw_text": "siggi's Peach Icelandic-Style Nonfat Yogurt 5.3 oz, 1.99 - 0.40 promotions",
+      "packs": 1,
+      "line_total": 1.59
+    }
+  ]
+}

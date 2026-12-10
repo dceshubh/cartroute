@@ -1,0 +1,8 @@
+{"product_id": "milk-a2-whole-half-gal", "name": "A2 Milk Whole 0.5 gal", "brand": "a2 Milk", "category": "milk", "size": 0.5, "unit": "gal", "aliases": ["milk", "a2 milk"]}
+{"product_id": "eggs-large-dozen", "name": "Large Eggs, 12 ct", "category": "eggs", "size": 12, "unit": "count", "aliases": ["eggs", "dozen eggs"]}
+{"product_id": "bread-dkb-21grain", "name": "Dave's Killer Bread 21 Whole Grains", "brand": "Dave's Killer Bread", "category": "bread", "size": 27, "unit": "oz", "aliases": ["bread", "daves bread"]}
+{"product_id": "bananas-lb", "name": "Bananas (per lb)", "category": "produce", "size": 1, "unit": "lb", "aliases": ["bananas", "banana"]}
+{"product_id": "yogurt-greek-32oz", "name": "Plain Greek Yogurt 32 oz", "category": "yogurt", "size": 32, "unit": "oz", "aliases": ["greek yogurt", "yogurt"]}
+{"product_id": "paneer-14oz", "name": "Paneer 14 oz", "category": "paneer", "size": 14, "unit": "oz", "aliases": ["paneer"]}
+{"product_id": "rice-basmati-10lb", "name": "Basmati Rice 10 lb", "category": "rice", "size": 10, "unit": "lb", "aliases": ["basmati rice", "rice"]}
+{"product_id": "spinach-baby-5oz", "name": "Baby Spinach 5 oz", "category": "produce", "size": 5, "unit": "oz", "aliases": ["spinach"]}

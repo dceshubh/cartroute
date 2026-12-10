@@ -1,0 +1,16 @@
+{"synthetic": true, "author": "hand-written for model selection, 2026-11-29", "text": "milk, eggs and some bananas", "intent": "log_items"}
+{"synthetic": true, "author": "hand-written", "text": "add paneer to my list", "intent": "log_items"}
+{"synthetic": true, "author": "hand-written", "text": "we're out of basmati rice", "intent": "log_items"}
+{"synthetic": true, "author": "hand-written", "text": "I'll shop on Saturday, plan it with at most 2 stores", "intent": "plan_trip"}
+{"synthetic": true, "author": "hand-written", "text": "where should I go this weekend for my groceries?", "intent": "plan_trip"}
+{"synthetic": true, "author": "hand-written", "text": "here's my Costco receipt from today", "intent": "receipt"}
+{"synthetic": true, "author": "hand-written", "text": "I just bought everything, uploading the bill", "intent": "receipt"}
+{"synthetic": true, "author": "hand-written", "text": "I got a new Amex Gold card", "intent": "profile_change"}
+{"synthetic": true, "author": "hand-written", "text": "I cancelled my Costco membership", "intent": "profile_change"}
+{"synthetic": true, "author": "hand-written", "text": "we moved to Redmond last week", "intent": "profile_change"}
+{"synthetic": true, "author": "hand-written", "text": "actually skip Walmart this time", "intent": "edit"}
+{"synthetic": true, "author": "hand-written", "text": "can you swap Trader Joe's for Safeway in that plan", "intent": "edit"}
+{"synthetic": true, "author": "hand-written", "text": "does Costco take Mastercard?", "intent": "question"}
+{"synthetic": true, "author": "hand-written", "text": "how much did I spend on groceries last month?", "intent": "question"}
+{"synthetic": true, "author": "hand-written", "text": "thanks!", "intent": "question"}
+{"synthetic": true, "author": "hand-written", "text": "remove eggs, I already have them", "intent": "edit"}

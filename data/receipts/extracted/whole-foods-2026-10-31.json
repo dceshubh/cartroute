@@ -1,0 +1,29 @@
+{
+  "receipt_id": "whole-foods-2026-10-31",
+  "store_id": "whole-foods-bellevue",
+  "purchased_at": "2026-10-31T12:00:00-07:00",
+  "source": "transcribed by an AI coding agent from a app order screenshot; NOT human-verified",
+  "labelled_by": null,
+  "lines": [
+    {
+      "raw_text": "Dave's Killer Bread White Bread Done Right 24 oz, 7.39 - 1.47 promotions",
+      "packs": 1,
+      "line_total": 5.92
+    },
+    {
+      "raw_text": "Organic Sweet Potatoes 0.67 lb @ 2.99/lb, -0.40 promotions",
+      "packs": 1,
+      "line_total": 1.6
+    },
+    {
+      "raw_text": "Banana Conventional 2.52 lb @ 0.69/lb, -0.35 promotions",
+      "packs": 1,
+      "line_total": 1.39
+    },
+    {
+      "raw_text": "Taylor Farms Mexican Style Street Corn Chopped Salad Kit 11.62oz 2 @ 5.69, -2.28 promotions",
+      "packs": 2,
+      "line_total": 9.1
+    }
+  ]
+}

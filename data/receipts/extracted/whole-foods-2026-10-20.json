@@ -1,0 +1,59 @@
+{
+  "receipt_id": "whole-foods-2026-10-20",
+  "store_id": "whole-foods-foggy-bottom-dc",
+  "purchased_at": "2026-10-20T12:00:00-04:00",
+  "source": "transcribed by an AI coding agent from a app order screenshot (PARTIAL: lines after A2 milk are cut off); NOT human-verified",
+  "labelled_by": null,
+  "lines": [
+    {
+      "raw_text": "365 Organic White Basmati Indian Rice 32 oz, 7.09 - 1.42 promotions",
+      "packs": 1,
+      "line_total": 5.67
+    },
+    {
+      "raw_text": "siggi's Icelandic Skyr Nonfat Yogurt Plain 24 oz, 7.49 - 1.50 promotions",
+      "packs": 1,
+      "line_total": 5.99
+    },
+    {
+      "raw_text": "365 Spring Water 1 GL 2 @ 1.39, -0.55 promotions",
+      "packs": 2,
+      "line_total": 2.23
+    },
+    {
+      "raw_text": "365 Dry Roasted Unsalted Peanuts 16 oz, 3.69 - 0.74 promotions",
+      "packs": 1,
+      "line_total": 2.95
+    },
+    {
+      "raw_text": "Taylor Farms Mexican Style Street Corn Chopped Salad Kit 11.62oz, 5.69 - 1.14 promotions",
+      "packs": 1,
+      "line_total": 4.55
+    },
+    {
+      "raw_text": "Koia Protein Beverage Horchata 12 oz, 4.59 - 1.79 promotions",
+      "packs": 1,
+      "line_total": 2.8
+    },
+    {
+      "raw_text": "Koia Almond Coconut Protein Beverage 12 oz, 4.59 - 1.79 promotions",
+      "packs": 1,
+      "line_total": 2.8
+    },
+    {
+      "raw_text": "365 Organic Cashews 10 oz, 8.49 - 1.70 promotions",
+      "packs": 1,
+      "line_total": 6.79
+    },
+    {
+      "raw_text": "Banana Conventional 1.04 lb @ 0.59/lb, -0.12 promotions",
+      "packs": 1,
+      "line_total": 0.49
+    },
+    {
+      "raw_text": "A2 Milk 2% Reduced Fat 59 fl oz, 5.29 list (promotion line cut off)",
+      "packs": 1,
+      "line_total": 4.23
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "receipt_id": "costco-2026-10-30",
+  "store_id": "costco-redmond-1225",
+  "purchased_at": "2026-10-30T18:24:00-07:00",
+  "source": "transcribed by an AI coding agent from a receipt PDF; NOT human-verified",
+  "labelled_by": null,
+  "lines": [
+    {
+      "raw_text": "1129578 AVOCADO OIL 2 @ 25.99 = 51.98, coupon 397049 -12.00",
+      "packs": 2,
+      "line_total": 39.98
+    },
+    {
+      "raw_text": "1623479 KOALA 4PCSET",
+      "packs": 1,
+      "line_total": 14.99
+    },
+    {
+      "raw_text": "1659031 KS ORG A2 4C",
+      "packs": 1,
+      "line_total": 17.49
+    },
+    {
+      "raw_text": "1001368 KS QUINOA",
+      "packs": 1,
+      "line_total": 11.99
+    },
+    {
+      "raw_text": "1987113 KSDIAPER SZ3 39.99, coupon 396984 -10.00",
+      "packs": 1,
+      "line_total": 29.99
+    },
+    {
+      "raw_text": "1178969 ALMOND FLOUR",
+      "packs": 1,
+      "line_total": 16.49
+    },
+    {
+      "raw_text": "1027618 ORG TOOR DAL 18.49, coupon 395085 -3.70",
+      "packs": 1,
+      "line_total": 14.79
+    },
+    {
+      "raw_text": "1977785 KSGENTLE 31.99, coupon 396974 -6.00",
+      "packs": 1,
+      "line_total": 25.99
+    }
+  ]
+}

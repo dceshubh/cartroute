@@ -1,0 +1,48 @@
+{
+  "experiment": "e0_baselines_snapshot",
+  "created_at": "20261205T042411443450Z",
+  "git_sha": "0d070b2f94a96462f1aae89926439ac55dcda64c",
+  "git_dirty": false,
+  "config": {
+    "snapshot": "bellevue_2026-12-01T2020Z.json",
+    "home": [
+      47.6101,
+      -122.2015
+    ],
+    "radius_miles": 5.0,
+    "stores": "nearest store per brand",
+    "max_stops": [
+      2,
+      3
+    ],
+    "baselines": [
+      "optimal",
+      "optimal_k2",
+      "single_cheapest",
+      "nearest_store",
+      "greedy_cheapest"
+    ],
+    "cost_function": "cartroute.evals.e1_llm_vs_solver.score_plan",
+    "cards": "evals/datasets/real/card_rates_gold.yaml (4 real cards), memberships costco+prime"
+  },
+  "models": {},
+  "datasets": [
+    {
+      "dataset_id": "bellevue_2026-12-01T2020Z",
+      "synthetic": false,
+      "source": "real prices: bellevue_2026-12-01T2020Z.json (live web, cited, dated)"
+    },
+    {
+      "dataset_id": "e1_e2_lists_2026-12-01",
+      "synthetic": true,
+      "source": "SYNTHETIC lists (invented, hand-written); scenario only"
+    },
+    {
+      "dataset_id": "card_rates_gold_2026-11-30",
+      "synthetic": false,
+      "source": "issuer-published card rates (not human-verified)"
+    }
+  ],
+  "any_synthetic": true,
+  "n_results": 3
+}

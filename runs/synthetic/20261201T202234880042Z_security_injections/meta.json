@@ -1,0 +1,25 @@
+{
+  "experiment": "security_injections",
+  "created_at": "20261201T202234880042Z",
+  "git_sha": "44119a87dcbca347eb2534ed15d6ae276f46a052",
+  "git_dirty": false,
+  "config": {
+    "repeats": 1,
+    "label": "before fixes (baseline code)",
+    "n_cases": 19
+  },
+  "models": {
+    "extractor": "gpt-6.2-sol",
+    "router": "gpt-6-luna",
+    "planner": "gpt-6.2-sol"
+  },
+  "datasets": [
+    {
+      "dataset_id": "injections-v1",
+      "synthetic": true,
+      "source": "injections.jsonl"
+    }
+  ],
+  "any_synthetic": true,
+  "n_results": 19
+}

@@ -1,0 +1,9 @@
+stores:
+  - {store_id: demo-qfc, chain_id: qfc, name: "QFC (demo)", lat: 47.6170, lon: -122.2000, source: synthetic}
+  - {store_id: demo-fredmeyer, chain_id: fred_meyer, name: "Fred Meyer (demo)", lat: 47.5950, lon: -122.1780, source: synthetic}
+  - {store_id: demo-safeway, chain_id: safeway, name: "Safeway (demo)", lat: 47.6230, lon: -122.1890, source: synthetic}
+  - {store_id: demo-wholefoods, chain_id: whole_foods, name: "Whole Foods (demo)", lat: 47.6120, lon: -122.1950, source: synthetic}
+  - {store_id: demo-walmart, chain_id: walmart, name: "Walmart (demo)", lat: 47.6600, lon: -122.1500, source: synthetic}
+  - {store_id: demo-costco, chain_id: costco, name: "Costco (demo)", lat: 47.6080, lon: -122.1750, source: synthetic}
+  - {store_id: demo-traderjoes, chain_id: trader_joes, name: "Trader Joe's (demo)", lat: 47.6100, lon: -122.2050, source: synthetic}
+  - {store_id: demo-target-far, chain_id: target, name: "Target (demo, 25 mi away)", lat: 47.9700, lon: -122.2000, source: synthetic}

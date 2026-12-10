@@ -1,0 +1,30 @@
+{
+  "experiment": "price_quality",
+  "created_at": "20261209T074459143170Z",
+  "git_sha": "73c60571220b3ee5344a9963969b9240a5cc2e3a",
+  "git_dirty": true,
+  "config": {
+    "runs": [
+      "20261209T064541915428Z_price_sources",
+      "20261209T064748648034Z_price_sources",
+      "20261209T073614007568Z_price_sources",
+      "20261209T073756652642Z_price_sources",
+      "20261209T074009893941Z_price_sources"
+    ]
+  },
+  "models": {},
+  "datasets": [
+    {
+      "dataset_id": "staples_5",
+      "synthetic": true,
+      "source": "price_sources run folders; prices are live"
+    },
+    {
+      "dataset_id": "store_prices_verified",
+      "synthetic": false,
+      "source": "chain websites, store selected, read in a browser"
+    }
+  ],
+  "any_synthetic": true,
+  "n_results": 127
+}

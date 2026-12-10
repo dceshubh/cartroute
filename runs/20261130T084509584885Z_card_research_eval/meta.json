@@ -1,0 +1,23 @@
+{
+  "experiment": "card_research_eval",
+  "created_at": "20261130T084509584885Z",
+  "git_sha": "b2dc1ad5ceb9eec925f156ed6af92741aee236a2",
+  "git_dirty": false,
+  "config": {
+    "plan_date": "2026-11-30",
+    "gold": "card_rates_gold_2026-11-30"
+  },
+  "models": {
+    "research_search": "gpt-6-luna",
+    "research_extract": "gpt-6.2-sol"
+  },
+  "datasets": [
+    {
+      "dataset_id": "card_rates_gold_2026-11-30",
+      "synthetic": false,
+      "source": "evals/datasets/real/card_rates_gold.yaml"
+    }
+  ],
+  "any_synthetic": false,
+  "n_results": 37
+}

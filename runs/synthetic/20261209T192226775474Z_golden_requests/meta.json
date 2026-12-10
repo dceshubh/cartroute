@@ -1,0 +1,23 @@
+{
+  "experiment": "golden_requests",
+  "created_at": "20261209T192226775474Z",
+  "git_sha": "5e4b5adbafea022ffc7874ec5938a5c5a65001f3",
+  "git_dirty": false,
+  "config": {
+    "repeats": 1,
+    "cases": 24,
+    "reviewed_by": "maintainer (spot-check) + coding agent (full pass)"
+  },
+  "models": {
+    "planner": "gpt-6.2-sol"
+  },
+  "datasets": [
+    {
+      "dataset_id": "golden_requests",
+      "synthetic": true,
+      "source": "evals/datasets/synthetic/golden_requests.yaml (drafted by the coding agent)"
+    }
+  ],
+  "any_synthetic": true,
+  "n_results": 24
+}

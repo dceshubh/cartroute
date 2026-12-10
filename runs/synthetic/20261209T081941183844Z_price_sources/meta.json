@@ -1,0 +1,31 @@
+{
+  "experiment": "price_sources",
+  "created_at": "20261209T081941183844Z",
+  "git_sha": "6b04fe046be32398b9a30a8c3bf8d29d49275e03",
+  "git_dirty": true,
+  "config": {
+    "items": [
+      "milk",
+      "eggs",
+      "bananas",
+      "paneer",
+      "basmati rice"
+    ],
+    "area": "98004, Bellevue, King County",
+    "radius_miles": 5.0,
+    "cache": "empty"
+  },
+  "models": {
+    "research_search": "gpt-6-luna",
+    "extractor": "gpt-6.2-sol"
+  },
+  "datasets": [
+    {
+      "dataset_id": "staples_5",
+      "synthetic": true,
+      "source": "fixed staple list; prices are live"
+    }
+  ],
+  "any_synthetic": true,
+  "n_results": 41
+}

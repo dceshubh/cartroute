@@ -1,0 +1,49 @@
+{
+  "receipt_id": "walmart-2026-11-21",
+  "store_id": "walmart-bellevue-3098",
+  "purchased_at": "2026-11-21T11:08:00-08:00",
+  "source": "transcribed by an AI coding agent from a receipt photo; NOT human-verified",
+  "labelled_by": null,
+  "lines": [
+    {
+      "raw_text": "PKG SALAD 068113132946",
+      "packs": 1,
+      "line_total": 1.97
+    },
+    {
+      "raw_text": "DKB RW ORG 001376402722",
+      "packs": 1,
+      "line_total": 6.42
+    },
+    {
+      "raw_text": "AVOCADO 750304483009",
+      "packs": 1,
+      "line_total": 0.73
+    },
+    {
+      "raw_text": "TOMATO ROMA 000000004087 3.55 lb @ 1.27/lb",
+      "packs": 1,
+      "line_total": 4.51
+    },
+    {
+      "raw_text": "SALAD KIT 003022304185",
+      "packs": 1,
+      "line_total": 3.97
+    },
+    {
+      "raw_text": "SALAD KIT 003022306099",
+      "packs": 1,
+      "line_total": 3.97
+    },
+    {
+      "raw_text": "COTT CHS 2 007342052420",
+      "packs": 1,
+      "line_total": 4.97
+    },
+    {
+      "raw_text": "CC PEACH 007342053124",
+      "packs": 1,
+      "line_total": 1.96
+    }
+  ]
+}

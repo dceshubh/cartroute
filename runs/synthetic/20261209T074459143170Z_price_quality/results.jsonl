@@ -1,0 +1,127 @@
+{"kind": "error_code", "code": "search.no_result", "pairs": 151}
+{"kind": "error_code", "code": "source.home_page", "pairs": 16}
+{"kind": "error_code", "code": "source.category_page", "pairs": 15}
+{"kind": "error_code", "code": "source.non_product_page_accepted_then", "pairs": 11}
+{"kind": "error_code", "code": "source.other_non_product_page", "pairs": 5}
+{"kind": "error_code", "code": "source.store_page", "pairs": 2}
+{"kind": "stability", "brand": "costco", "item": "bananas", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "costco", "item": "basmati rice", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "costco", "item": "eggs", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "costco", "item": "milk", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "costco", "item": "paneer", "priced": 4, "runs": 5, "min": 10.45, "max": 10.45, "spread": 0.0, "kinds": ["delivery_app"], "products": 1}
+{"kind": "stability", "brand": "fred_meyer", "item": "bananas", "priced": 5, "runs": 5, "min": 0.55, "max": 0.55, "spread": 0.0, "kinds": ["kroger_api"], "products": 1}
+{"kind": "stability", "brand": "fred_meyer", "item": "basmati rice", "priced": 5, "runs": 5, "min": 3.99, "max": 3.99, "spread": 0.0, "kinds": ["kroger_api"], "products": 1}
+{"kind": "stability", "brand": "fred_meyer", "item": "eggs", "priced": 5, "runs": 5, "min": 2.65, "max": 2.65, "spread": 0.0, "kinds": ["kroger_api"], "products": 1}
+{"kind": "stability", "brand": "fred_meyer", "item": "milk", "priced": 5, "runs": 5, "min": 3.59, "max": 3.59, "spread": 0.0, "kinds": ["kroger_api"], "products": 1}
+{"kind": "stability", "brand": "fred_meyer", "item": "paneer", "priced": 5, "runs": 5, "min": 6.49, "max": 6.49, "spread": 0.0, "kinds": ["kroger_api"], "products": 1}
+{"kind": "stability", "brand": "india_metro", "item": "bananas", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "india_metro", "item": "basmati rice", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "india_metro", "item": "eggs", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "india_metro", "item": "milk", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "india_metro", "item": "paneer", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "local-chef-store", "item": "bananas", "priced": 1, "runs": 5, "min": 2.29, "max": 2.29, "spread": 0.0, "kinds": ["delivery_app"], "products": 1}
+{"kind": "stability", "brand": "local-chef-store", "item": "basmati rice", "priced": 1, "runs": 5, "min": 22.49, "max": 22.49, "spread": 0.0, "kinds": ["delivery_app"], "products": 1}
+{"kind": "stability", "brand": "local-chef-store", "item": "eggs", "priced": 1, "runs": 5, "min": 3.39, "max": 3.39, "spread": 0.0, "kinds": ["delivery_app"], "products": 1}
+{"kind": "stability", "brand": "local-chef-store", "item": "milk", "priced": 1, "runs": 5, "min": 9.02, "max": 9.02, "spread": 0.0, "kinds": ["delivery_app"], "products": 1}
+{"kind": "stability", "brand": "local-chef-store", "item": "paneer", "priced": 1, "runs": 5, "min": 30.81, "max": 30.81, "spread": 0.0, "kinds": ["delivery_app"], "products": 1}
+{"kind": "stability", "brand": "local-h-mart", "item": "bananas", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "local-h-mart", "item": "basmati rice", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "local-h-mart", "item": "eggs", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "local-h-mart", "item": "milk", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "local-h-mart", "item": "paneer", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "local-kitchen-market", "item": "bananas", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "local-kitchen-market", "item": "basmati rice", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "local-kitchen-market", "item": "eggs", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "local-kitchen-market", "item": "milk", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "local-kitchen-market", "item": "paneer", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "local-metropolitan-market", "item": "bananas", "priced": 1, "runs": 5, "min": 0.89, "max": 0.89, "spread": 0.0, "kinds": ["delivery_app"], "products": 1}
+{"kind": "stability", "brand": "local-metropolitan-market", "item": "basmati rice", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "local-metropolitan-market", "item": "eggs", "priced": 1, "runs": 5, "min": 3.99, "max": 3.99, "spread": 0.0, "kinds": ["delivery_app"], "products": 1}
+{"kind": "stability", "brand": "local-metropolitan-market", "item": "milk", "priced": 1, "runs": 5, "min": 5.89, "max": 5.89, "spread": 0.0, "kinds": ["delivery_app"], "products": 1}
+{"kind": "stability", "brand": "local-metropolitan-market", "item": "paneer", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "local-pcc-community-markets", "item": "bananas", "priced": 5, "runs": 5, "min": 0.44, "max": 1.09, "spread": 1.477, "kinds": ["delivery_app"], "products": 2}
+{"kind": "stability", "brand": "local-pcc-community-markets", "item": "basmati rice", "priced": 1, "runs": 5, "min": 4.49, "max": 4.49, "spread": 0.0, "kinds": ["delivery_app"], "products": 1}
+{"kind": "stability", "brand": "local-pcc-community-markets", "item": "eggs", "priced": 5, "runs": 5, "min": 6.99, "max": 6.99, "spread": 0.0, "kinds": ["delivery_app"], "products": 1}
+{"kind": "stability", "brand": "local-pcc-community-markets", "item": "milk", "priced": 5, "runs": 5, "min": 6.99, "max": 6.99, "spread": 0.0, "kinds": ["delivery_app"], "products": 2}
+{"kind": "stability", "brand": "local-pcc-community-markets", "item": "paneer", "priced": 1, "runs": 5, "min": 8.99, "max": 8.99, "spread": 0.0, "kinds": ["delivery_app"], "products": 1}
+{"kind": "stability", "brand": "local-rose-market", "item": "bananas", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "local-rose-market", "item": "basmati rice", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "local-rose-market", "item": "eggs", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "local-rose-market", "item": "milk", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "local-rose-market", "item": "paneer", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "local-uwajimaya", "item": "bananas", "priced": 4, "runs": 5, "min": 1.19, "max": 1.19, "spread": 0.0, "kinds": ["delivery_app"], "products": 1}
+{"kind": "stability", "brand": "local-uwajimaya", "item": "basmati rice", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "local-uwajimaya", "item": "eggs", "priced": 4, "runs": 5, "min": 4.39, "max": 4.39, "spread": 0.0, "kinds": ["delivery_app"], "products": 1}
+{"kind": "stability", "brand": "local-uwajimaya", "item": "milk", "priced": 4, "runs": 5, "min": 3.59, "max": 3.59, "spread": 0.0, "kinds": ["delivery_app"], "products": 2}
+{"kind": "stability", "brand": "local-uwajimaya", "item": "paneer", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "mayuri", "item": "bananas", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "mayuri", "item": "basmati rice", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "mayuri", "item": "eggs", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "mayuri", "item": "milk", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "mayuri", "item": "paneer", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "qfc", "item": "bananas", "priced": 5, "runs": 5, "min": 0.75, "max": 0.75, "spread": 0.0, "kinds": ["kroger_api"], "products": 1}
+{"kind": "stability", "brand": "qfc", "item": "basmati rice", "priced": 5, "runs": 5, "min": 3.99, "max": 3.99, "spread": 0.0, "kinds": ["kroger_api"], "products": 1}
+{"kind": "stability", "brand": "qfc", "item": "eggs", "priced": 5, "runs": 5, "min": 4.79, "max": 4.79, "spread": 0.0, "kinds": ["kroger_api"], "products": 1}
+{"kind": "stability", "brand": "qfc", "item": "milk", "priced": 5, "runs": 5, "min": 4.99, "max": 4.99, "spread": 0.0, "kinds": ["kroger_api"], "products": 1}
+{"kind": "stability", "brand": "qfc", "item": "paneer", "priced": 5, "runs": 5, "min": 7.99, "max": 7.99, "spread": 0.0, "kinds": ["kroger_api"], "products": 1}
+{"kind": "stability", "brand": "safeway", "item": "bananas", "priced": 5, "runs": 5, "min": 0.32, "max": 0.89, "spread": 1.781, "kinds": ["delivery_app"], "products": 4}
+{"kind": "stability", "brand": "safeway", "item": "basmati rice", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "safeway", "item": "eggs", "priced": 5, "runs": 5, "min": 1.99, "max": 2.29, "spread": 0.151, "kinds": ["delivery_app"], "products": 1}
+{"kind": "stability", "brand": "safeway", "item": "milk", "priced": 5, "runs": 5, "min": 4.69, "max": 4.69, "spread": 0.0, "kinds": ["delivery_app"], "products": 1}
+{"kind": "stability", "brand": "safeway", "item": "paneer", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "target", "item": "bananas", "priced": 5, "runs": 5, "min": 0.29, "max": 0.29, "spread": 0.0, "kinds": ["delivery_app", "store_website"], "products": 3}
+{"kind": "stability", "brand": "target", "item": "basmati rice", "priced": 2, "runs": 5, "min": 3.89, "max": 3.89, "spread": 0.0, "kinds": ["store_website"], "products": 1}
+{"kind": "stability", "brand": "target", "item": "eggs", "priced": 4, "runs": 5, "min": 1.49, "max": 1.49, "spread": 0.0, "kinds": ["store_website"], "products": 2}
+{"kind": "stability", "brand": "target", "item": "milk", "priced": 3, "runs": 5, "min": 2.99, "max": 2.99, "spread": 0.0, "kinds": ["store_website"], "products": 2}
+{"kind": "stability", "brand": "target", "item": "paneer", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "trader_joes", "item": "bananas", "priced": 5, "runs": 5, "min": 0.23, "max": 0.23, "spread": 0.0, "kinds": ["store_website"], "products": 4}
+{"kind": "stability", "brand": "trader_joes", "item": "basmati rice", "priced": 5, "runs": 5, "min": 2.99, "max": 2.99, "spread": 0.0, "kinds": ["store_website"], "products": 2}
+{"kind": "stability", "brand": "trader_joes", "item": "eggs", "priced": 3, "runs": 5, "min": 5.99, "max": 5.99, "spread": 0.0, "kinds": ["store_website"], "products": 2}
+{"kind": "stability", "brand": "trader_joes", "item": "milk", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "trader_joes", "item": "paneer", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "walmart", "item": "bananas", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "walmart", "item": "basmati rice", "priced": 2, "runs": 5, "min": 8.93, "max": 8.93, "spread": 0.0, "kinds": ["delivery_app"], "products": 1}
+{"kind": "stability", "brand": "walmart", "item": "eggs", "priced": 1, "runs": 5, "min": 1.67, "max": 1.67, "spread": 0.0, "kinds": ["delivery_app"], "products": 1}
+{"kind": "stability", "brand": "walmart", "item": "milk", "priced": 2, "runs": 5, "min": 3.68, "max": 3.68, "spread": 0.0, "kinds": ["delivery_app"], "products": 1}
+{"kind": "stability", "brand": "walmart", "item": "paneer", "priced": 1, "runs": 5, "min": 5.0, "max": 5.0, "spread": 0.0, "kinds": ["delivery_app"], "products": 1}
+{"kind": "stability", "brand": "whole_foods", "item": "bananas", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "whole_foods", "item": "basmati rice", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "whole_foods", "item": "eggs", "priced": 1, "runs": 5, "min": 3.99, "max": 3.99, "spread": 0.0, "kinds": ["store_website"], "products": 1}
+{"kind": "stability", "brand": "whole_foods", "item": "milk", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "stability", "brand": "whole_foods", "item": "paneer", "priced": 0, "runs": 5, "min": null, "max": null, "spread": 0.0, "kinds": [], "products": 0}
+{"kind": "totals", "runs": 5, "pairs": 85, "priced_per_run": [21, 28, 31, 33, 27], "ever_priced": 42, "always_priced": 19, "consistency": 0.4523809523809524, "consistency_ci": [0.3122316381863852, 0.6005113725287732], "multi": 29, "price_within_5pct": 26, "same_source_kind": 28}
+{"kind": "store_accuracy", "run": "20261209T064541915428Z_price_sources", "brand": "safeway", "item": "milk", "agent": 4.69, "store": 4.29, "error": 0.093, "source_kind": "delivery_app", "agent_says_store": true, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T064541915428Z_price_sources", "brand": "safeway", "item": "eggs", "agent": 1.99, "store": 1.99, "error": 0.0, "source_kind": "delivery_app", "agent_says_store": true, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T064541915428Z_price_sources", "brand": "safeway", "item": "bananas", "agent": 0.75, "store": 0.18, "error": 3.167, "source_kind": "delivery_app", "agent_says_store": true, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T064541915428Z_price_sources", "brand": "target", "item": "milk", "agent": 2.99, "store": 3.59, "error": -0.167, "source_kind": "store_website", "agent_says_store": false, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T064541915428Z_price_sources", "brand": "target", "item": "bananas", "agent": 0.29, "store": 0.29, "error": 0.0, "source_kind": "delivery_app", "agent_says_store": true, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T064748648034Z_price_sources", "brand": "safeway", "item": "milk", "agent": 4.69, "store": 4.29, "error": 0.093, "source_kind": "delivery_app", "agent_says_store": true, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T064748648034Z_price_sources", "brand": "safeway", "item": "eggs", "agent": 2.29, "store": 1.99, "error": 0.151, "source_kind": "delivery_app", "agent_says_store": true, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T064748648034Z_price_sources", "brand": "safeway", "item": "bananas", "agent": 0.32, "store": 0.18, "error": 0.778, "source_kind": "delivery_app", "agent_says_store": true, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T064748648034Z_price_sources", "brand": "target", "item": "eggs", "agent": 1.49, "store": 1.69, "error": -0.118, "source_kind": "store_website", "agent_says_store": false, "comparable": false, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T064748648034Z_price_sources", "brand": "target", "item": "bananas", "agent": 0.29, "store": 0.29, "error": 0.0, "source_kind": "store_website", "agent_says_store": false, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T064748648034Z_price_sources", "brand": "walmart", "item": "milk", "agent": 3.68, "store": 3.72, "error": -0.011, "source_kind": "delivery_app", "agent_says_store": false, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T064748648034Z_price_sources", "brand": "walmart", "item": "basmati rice", "agent": 8.93, "store": 8.93, "error": 0.0, "source_kind": "delivery_app", "agent_says_store": false, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T064748648034Z_price_sources", "brand": "whole_foods", "item": "eggs", "agent": 3.99, "store": 2.99, "error": 0.334, "source_kind": "store_website", "agent_says_store": false, "comparable": false, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T073614007568Z_price_sources", "brand": "safeway", "item": "milk", "agent": 4.69, "store": 4.29, "error": 0.093, "source_kind": "delivery_app", "agent_says_store": true, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T073614007568Z_price_sources", "brand": "safeway", "item": "eggs", "agent": 1.99, "store": 1.99, "error": 0.0, "source_kind": "delivery_app", "agent_says_store": true, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T073614007568Z_price_sources", "brand": "safeway", "item": "bananas", "agent": 0.89, "store": 0.18, "error": 3.944, "source_kind": "delivery_app", "agent_says_store": true, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T073614007568Z_price_sources", "brand": "target", "item": "eggs", "agent": 1.49, "store": 1.69, "error": -0.118, "source_kind": "store_website", "agent_says_store": false, "comparable": false, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T073614007568Z_price_sources", "brand": "target", "item": "bananas", "agent": 0.29, "store": 0.29, "error": 0.0, "source_kind": "store_website", "agent_says_store": false, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T073614007568Z_price_sources", "brand": "walmart", "item": "milk", "agent": 3.68, "store": 3.72, "error": -0.011, "source_kind": "delivery_app", "agent_says_store": false, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T073614007568Z_price_sources", "brand": "walmart", "item": "eggs", "agent": 1.67, "store": 1.97, "error": -0.152, "source_kind": "delivery_app", "agent_says_store": false, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T073614007568Z_price_sources", "brand": "walmart", "item": "basmati rice", "agent": 8.93, "store": 8.93, "error": 0.0, "source_kind": "delivery_app", "agent_says_store": false, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T073756652642Z_price_sources", "brand": "safeway", "item": "milk", "agent": 4.69, "store": 4.29, "error": 0.093, "source_kind": "delivery_app", "agent_says_store": true, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T073756652642Z_price_sources", "brand": "safeway", "item": "eggs", "agent": 2.29, "store": 1.99, "error": 0.151, "source_kind": "delivery_app", "agent_says_store": true, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T073756652642Z_price_sources", "brand": "safeway", "item": "bananas", "agent": 0.75, "store": 0.18, "error": 3.167, "source_kind": "delivery_app", "agent_says_store": true, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T073756652642Z_price_sources", "brand": "target", "item": "milk", "agent": 2.99, "store": 3.59, "error": -0.167, "source_kind": "store_website", "agent_says_store": false, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T073756652642Z_price_sources", "brand": "target", "item": "eggs", "agent": 1.49, "store": 1.69, "error": -0.118, "source_kind": "store_website", "agent_says_store": false, "comparable": false, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T073756652642Z_price_sources", "brand": "target", "item": "bananas", "agent": 0.29, "store": 0.29, "error": 0.0, "source_kind": "delivery_app", "agent_says_store": true, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T073756652642Z_price_sources", "brand": "target", "item": "basmati rice", "agent": 3.89, "store": 3.89, "error": 0.0, "source_kind": "store_website", "agent_says_store": false, "comparable": true, "in_store": false}
+{"kind": "store_accuracy", "run": "20261209T074009893941Z_price_sources", "brand": "safeway", "item": "milk", "agent": 4.69, "store": 4.29, "error": 0.093, "source_kind": "delivery_app", "agent_says_store": true, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T074009893941Z_price_sources", "brand": "safeway", "item": "eggs", "agent": 2.29, "store": 1.99, "error": 0.151, "source_kind": "delivery_app", "agent_says_store": true, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T074009893941Z_price_sources", "brand": "safeway", "item": "bananas", "agent": 0.32, "store": 0.18, "error": 0.778, "source_kind": "delivery_app", "agent_says_store": true, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T074009893941Z_price_sources", "brand": "target", "item": "milk", "agent": 2.99, "store": 3.59, "error": -0.167, "source_kind": "store_website", "agent_says_store": false, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T074009893941Z_price_sources", "brand": "target", "item": "eggs", "agent": 1.49, "store": 1.69, "error": -0.118, "source_kind": "store_website", "agent_says_store": false, "comparable": false, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T074009893941Z_price_sources", "brand": "target", "item": "bananas", "agent": 0.29, "store": 0.29, "error": 0.0, "source_kind": "store_website", "agent_says_store": false, "comparable": true, "in_store": true}
+{"kind": "store_accuracy", "run": "20261209T074009893941Z_price_sources", "brand": "target", "item": "basmati rice", "agent": 3.89, "store": 3.89, "error": 0.0, "source_kind": "store_website", "agent_says_store": false, "comparable": true, "in_store": false}

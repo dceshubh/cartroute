@@ -1,0 +1,52 @@
+{
+  "experiment": "e2_multi_agent",
+  "created_at": "20261205T070227243244Z",
+  "git_sha": "e096897071e32e53f3e2f1a2f0abe553ed7c9d45",
+  "git_dirty": false,
+  "config": {
+    "snapshot": "bellevue_2026-12-01T2020Z.json",
+    "brands": [
+      "safeway",
+      "local-h-mart",
+      "qfc",
+      "target",
+      "local-pcc-community-markets",
+      "trader_joes",
+      "whole_foods",
+      "local-uwajimaya",
+      "local-rose-market",
+      "local-kitchen-market"
+    ],
+    "repeats": 3,
+    "fault_rate": 0.2,
+    "seed": 7,
+    "budget_s": 600.0,
+    "usable_min_item_share": 0.75,
+    "area": "Bellevue, WA",
+    "cache": null,
+    "kroger_api": false
+  },
+  "models": {
+    "search": "gpt-6-luna",
+    "extract": "gpt-6.2-sol"
+  },
+  "datasets": [
+    {
+      "dataset_id": "bellevue_2026-12-01T2020Z",
+      "synthetic": false,
+      "source": "brands/stores from bellevue_2026-12-01T2020Z.json (OpenStreetMap)"
+    },
+    {
+      "dataset_id": "e1_e2_lists_2026-12-01",
+      "synthetic": true,
+      "source": "SYNTHETIC lists (invented, hand-written); scenario only"
+    },
+    {
+      "dataset_id": "live-web-prices",
+      "synthetic": false,
+      "source": "prices fetched live in this run from cited web pages"
+    }
+  ],
+  "any_synthetic": true,
+  "n_results": 36
+}

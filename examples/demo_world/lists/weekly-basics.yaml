@@ -1,0 +1,10 @@
+list_id: weekly-basics
+source: synthetic demo list
+captured_at: 2026-11-29
+synthetic: true
+items:
+  - {label: milk, quantity: 2}
+  - {label: eggs}
+  - {label: bread}
+  - {label: bananas, quantity: 3}
+  - {label: greek yogurt}

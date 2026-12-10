@@ -1,0 +1,84 @@
+{
+  "receipt_id": "costco-2026-11-28",
+  "store_id": "costco-redmond-1225",
+  "purchased_at": "2026-11-28T14:44:00-08:00",
+  "source": "transcribed by an AI coding agent from a receipt PDF; NOT human-verified",
+  "labelled_by": null,
+  "lines": [
+    {
+      "raw_text": "1912042 WPV FLCE PNT 15.99, coupon 404058 -3.00",
+      "packs": 1,
+      "line_total": 12.99
+    },
+    {
+      "raw_text": "1919326 BOUNTY 28.49, coupon 397691 -5.60",
+      "packs": 1,
+      "line_total": 22.89
+    },
+    {
+      "raw_text": "2093935 BHEL MIX",
+      "packs": 1,
+      "line_total": 8.79
+    },
+    {
+      "raw_text": "2086825 PHOOLMAKHANA 2 @ 9.99",
+      "packs": 2,
+      "line_total": 19.98
+    },
+    {
+      "raw_text": "1881065 ORG GRN PEA",
+      "packs": 1,
+      "line_total": 8.99
+    },
+    {
+      "raw_text": "2078135 GHIR RED VTY 16.99, coupon 397634 -4.20",
+      "packs": 1,
+      "line_total": 12.79
+    },
+    {
+      "raw_text": "1659031 KS ORG A2 4C",
+      "packs": 1,
+      "line_total": 17.69
+    },
+    {
+      "raw_text": "1908061 GAP2PKPJPANT",
+      "packs": 1,
+      "line_total": 14.97
+    },
+    {
+      "raw_text": "2073867 MAIDA KAJU",
+      "packs": 1,
+      "line_total": 6.99
+    },
+    {
+      "raw_text": "1032422 PALMOLIVE 8.99, coupon 398946 -2.50",
+      "packs": 1,
+      "line_total": 6.49
+    },
+    {
+      "raw_text": "2012111 BUFFALO CREW 13.99, coupon 397705 -3.00",
+      "packs": 1,
+      "line_total": 10.99
+    },
+    {
+      "raw_text": "2067881 ASST BISCUIT",
+      "packs": 1,
+      "line_total": 13.69
+    },
+    {
+      "raw_text": "1824296 MGNM MINI 12.79, coupon 399108 -3.50",
+      "packs": 1,
+      "line_total": 9.29
+    },
+    {
+      "raw_text": "9977772 KS PANEER 2 @ 6.99",
+      "packs": 2,
+      "line_total": 13.98
+    },
+    {
+      "raw_text": "2007301 32D FZ JKT 2 @ 16.99 = 33.98, coupon 396565 -8.00",
+      "packs": 2,
+      "line_total": 25.98
+    }
+  ]
+}

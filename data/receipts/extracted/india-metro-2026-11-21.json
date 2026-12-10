@@ -1,0 +1,59 @@
+{
+  "receipt_id": "india-metro-2026-11-21",
+  "store_id": "india-metro-bellevue",
+  "purchased_at": "2026-11-21T11:42:00-08:00",
+  "source": "transcribed by an AI coding agent from a receipt photo; NOT human-verified",
+  "labelled_by": null,
+  "lines": [
+    {
+      "raw_text": "FS LAXMI POHA THICK 4LB",
+      "packs": 1,
+      "line_total": 8.69
+    },
+    {
+      "raw_text": "FS CILANTRO -PC 2 @ 2 FOR 1.49 (1.98 - 0.49)",
+      "packs": 2,
+      "line_total": 1.49
+    },
+    {
+      "raw_text": "SCL FS DRUMSTICKS LB 0.23 lb @ 8.49/lb (sale)",
+      "packs": 1,
+      "line_total": 1.95
+    },
+    {
+      "raw_text": "FS DEEP SESAME SEEDS NATU",
+      "packs": 1,
+      "line_total": 4.99
+    },
+    {
+      "raw_text": "FS LEAVES-METHI PC",
+      "packs": 1,
+      "line_total": 2.89
+    },
+    {
+      "raw_text": "SCL FS OPO-AMERICAN LB 1.25 lb @ 1.19/lb (sale)",
+      "packs": 1,
+      "line_total": 1.49
+    },
+    {
+      "raw_text": "FS EVEREST KITCHEN KING M",
+      "packs": 1,
+      "line_total": 10.49
+    },
+    {
+      "raw_text": "SCL FS CHILI-THAI LB 0.10 lb @ 4.99/lb",
+      "packs": 1,
+      "line_total": 0.5
+    },
+    {
+      "raw_text": "FS LEAVES-CURRY",
+      "packs": 1,
+      "line_total": 0.99
+    },
+    {
+      "raw_text": "SCL FS TUMERIC YELLOW - LB 0.07 lb @ 7.99/lb",
+      "packs": 1,
+      "line_total": 0.56
+    }
+  ]
+}

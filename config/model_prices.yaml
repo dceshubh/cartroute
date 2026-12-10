@@ -1,0 +1,15 @@
+# USD per 1M tokens, OpenAI Standard tier, short context. Used by monitoring to turn measured token usage into
+# cost. A model missing here is counted in tokens only (its cost shows as unknown, never as $0).
+# Web-search tool calls are billed on top ($10 per 1k calls; search-content tokens are already in the model's
+# input tokens): both the app's run records and the LLM gateway add $0.01 per call to the cost.
+source: https://developers.openai.com/api/docs/pricing
+captured_at: "2026-12-08"
+models:
+  gpt-6.2-sol: {input: 2.00, cached_input: 0.10, output: 10.00}
+  gpt-6-luna: {input: 0.10, cached_input: 0.01, output: 0.50}
+  gpt-5.5: {input: 5.00, cached_input: 0.50, output: 30.00}
+  # Transcription: audio input tokens use audio_input (pricing page lists $2.50/1M for gpt-4o-transcribe, est.
+  # $0.006/min); whisper-1 is billed by duration.
+  gpt-4o-transcribe: {input: 2.50, audio_input: 2.50, output: 10.00}
+  gpt-4o-mini-transcribe: {input: 1.25, audio_input: 1.25, output: 5.00}
+  whisper-1: {per_minute: 0.006}

@@ -1,0 +1,69 @@
+{
+  "receipt_id": "costco-2026-11-20",
+  "store_id": "costco-redmond-1225",
+  "purchased_at": "2026-11-20T18:06:00-08:00",
+  "source": "transcribed by an AI coding agent from a receipt PDF; NOT human-verified",
+  "labelled_by": null,
+  "lines": [
+    {
+      "raw_text": "9977772 KS PANEER",
+      "packs": 1,
+      "line_total": 6.99
+    },
+    {
+      "raw_text": "9218 RED ONIONS",
+      "packs": 1,
+      "line_total": 4.99
+    },
+    {
+      "raw_text": "2067881 ASST BISCUIT",
+      "packs": 1,
+      "line_total": 13.69
+    },
+    {
+      "raw_text": "1014484 CANTALOUPE",
+      "packs": 1,
+      "line_total": 6.99
+    },
+    {
+      "raw_text": "1217608 KS ORG BROCI",
+      "packs": 1,
+      "line_total": 10.49
+    },
+    {
+      "raw_text": "519638 ORG BLUES",
+      "packs": 1,
+      "line_total": 12.49
+    },
+    {
+      "raw_text": "2076512 IPACK TOTE",
+      "packs": 1,
+      "line_total": 29.99
+    },
+    {
+      "raw_text": "2619 ORG BANANAS",
+      "packs": 1,
+      "line_total": 2.49
+    },
+    {
+      "raw_text": "1973589 BASMATI RICE",
+      "packs": 1,
+      "line_total": 19.99
+    },
+    {
+      "raw_text": "1519778 CF ORG BLBRY",
+      "packs": 1,
+      "line_total": 14.29
+    },
+    {
+      "raw_text": "1925043 BHUJIA MIX",
+      "packs": 1,
+      "line_total": 7.99
+    },
+    {
+      "raw_text": "1659031 KS ORG A2 4C",
+      "packs": 1,
+      "line_total": 17.69
+    }
+  ]
+}

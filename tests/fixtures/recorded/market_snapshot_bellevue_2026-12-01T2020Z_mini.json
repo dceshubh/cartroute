@@ -1,0 +1,397 @@
+{
+ "prices_synthetic": false,
+ "lists_synthetic": true,
+ "captured_at": "2026-12-01T20:20:40.900372+00:00",
+ "home": [
+  47.6101,
+  -122.2015
+ ],
+ "area": "Bellevue, WA",
+ "radius_miles": 5.0,
+ "snapshot_id": "bellevue_2026-12-01T2020Z_mini",
+ "note": "SUBSET of the real snapshot bellevue_2026-12-01T2020Z.json for tests: brands ['safeway', 'qfc', 'target'], lists cut to 3 items each. Prices, URLs, stores and captured_at are copied unchanged. Prices are REAL: recorded live from pages cited by OpenAI hosted web search, validated by cartroute.agents.market.validate_prices (cited URL, listed item, plausible price). The lists are SYNTHETIC (invented, see lists_dataset). Store locations are from OpenStreetMap.",
+ "lists_dataset": "e1_e2_lists_2026-12-01",
+ "lists": [
+  {
+   "list_id": "weekly-staples",
+   "items": [
+    "milk",
+    "eggs",
+    "bread"
+   ],
+   "synthetic": true
+  },
+  {
+   "list_id": "family-mixed",
+   "items": [
+    "eggs",
+    "apples",
+    "cheddar cheese"
+   ],
+   "synthetic": true
+  }
+ ],
+ "brands": [
+  {
+   "key": "safeway",
+   "name": "Safeway",
+   "distance_mi": 0.2037,
+   "chain": {
+    "chain_id": "safeway",
+    "name": "Safeway",
+    "category": "grocery",
+    "membership_required": null,
+    "name_patterns": [
+     "safeway"
+    ],
+    "exclude_patterns": [],
+    "accepted_credit_networks": null,
+    "accepts_debit": true,
+    "accepts_apple_pay": true
+   },
+   "stores": [
+    {
+     "store_id": "osm-node-4358042489",
+     "chain_id": "safeway",
+     "name": "Safeway",
+     "lat": 47.6130141,
+     "lon": -122.200834,
+     "address": "300 Bellevue Way Northeast Bellevue",
+     "source": "osm:node/4358042489",
+     "external_ids": []
+    }
+   ]
+  },
+  {
+   "key": "qfc",
+   "name": "QFC",
+   "distance_mi": 0.6116,
+   "chain": {
+    "chain_id": "qfc",
+    "name": "QFC",
+    "category": "grocery",
+    "membership_required": null,
+    "name_patterns": [
+     "qfc",
+     "quality food centers"
+    ],
+    "exclude_patterns": [],
+    "accepted_credit_networks": null,
+    "accepts_debit": true,
+    "accepts_apple_pay": true
+   },
+   "stores": [
+    {
+     "store_id": "osm-way-30758766",
+     "chain_id": "qfc",
+     "name": "QFC",
+     "lat": 47.6185586,
+     "lon": -122.2053674,
+     "address": "10116 Northeast 8th Street Bellevue",
+     "source": "osm:way/30758766",
+     "external_ids": []
+    }
+   ]
+  },
+  {
+   "key": "target",
+   "name": "Target",
+   "distance_mi": 0.7823,
+   "chain": {
+    "chain_id": "target",
+    "name": "Target",
+    "category": "superstore",
+    "membership_required": null,
+    "name_patterns": [
+     "target"
+    ],
+    "exclude_patterns": [],
+    "accepted_credit_networks": null,
+    "accepts_debit": true,
+    "accepts_apple_pay": true
+   },
+   "stores": [
+    {
+     "store_id": "osm-node-9072804589",
+     "chain_id": "target",
+     "name": "Target",
+     "lat": 47.6124647,
+     "lon": -122.1850746,
+     "address": "272 116th Avenue Northeast Bellevue",
+     "source": "osm:node/9072804589",
+     "external_ids": []
+    }
+   ]
+  }
+ ],
+ "scans": {
+  "weekly-staples": [
+   {
+    "brand_key": "qfc",
+    "prices": [
+     {
+      "item": "milk",
+      "product_name": "QFC Vitamin D Whole Milk, 1 gal",
+      "price": 3.99,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "gal",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/qfc-bellevue-35802450/?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "eggs",
+      "product_name": "QFC Cage Free Large White Eggs, 12 ct",
+      "price": 2.39,
+      "per": "each",
+      "amount": 12.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/qfc-bellevue-35802450/?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "bread",
+      "product_name": "Kroger Enriched White Sandwich Bread, 20 oz",
+      "price": 2.49,
+      "per": "each",
+      "amount": 20.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/35802450?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 59.26623433397617,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:22:10.866067+00:00"
+   },
+   {
+    "brand_key": "safeway",
+    "prices": [
+     {
+      "item": "milk",
+      "product_name": "Lucerne Vitamin D Milk, 128 fl oz (1 gal)",
+      "price": 4.39,
+      "per": "each",
+      "amount": 128.0,
+      "amount_unit": "fl_oz",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://airbnb.failover.uber.com/store/safeway-1645-140th-ave-nes/PRsLAVd-VmGQ8zHVE29hLw?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "eggs",
+      "product_name": "Lucerne Cage Free Grade A Eggs, large, 18 ct",
+      "price": 3.09,
+      "per": "each",
+      "amount": 18.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://airbnb.failover.uber.com/store/safeway-1645-140th-ave-nes/PRsLAVd-VmGQ8zHVE29hLw?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "bread",
+      "product_name": "Oven Joy Enriched White Bread, 22 oz",
+      "price": 2.59,
+      "per": "each",
+      "amount": 22.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://airbnb.failover.uber.com/store/safeway-1645-140th-ave-nes/PRsLAVd-VmGQ8zHVE29hLw?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 50.74141125002643,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:22:10.866067+00:00"
+   },
+   {
+    "brand_key": "target",
+    "prices": [
+     {
+      "item": "milk",
+      "product_name": "Good & Gather Vitamin D Whole Milk, 1 gal",
+      "price": 2.99,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "gal",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/s/gallon%2Bof%2Bmilk?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "eggs",
+      "product_name": "Good & Gather Grade A Large Eggs, 12 ct",
+      "price": 1.49,
+      "per": "each",
+      "amount": 12.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/p/-/A-14713534?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "bread",
+      "product_name": "Market Pantry White Sandwich Bread, 20 oz",
+      "price": 1.69,
+      "per": "each",
+      "amount": 20.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/c/breads-bakery-bread-grocery/market-pantry/-/N-5xt18Z85ceg?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 72.64633541699732,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:22:10.866067+00:00"
+   }
+  ],
+  "family-mixed": [
+   {
+    "brand_key": "qfc",
+    "prices": [
+     {
+      "item": "eggs",
+      "product_name": "QFC Cage Free Large White Eggs, 12 ct",
+      "price": 2.39,
+      "per": "each",
+      "amount": 12.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/35802450/?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "apples",
+      "product_name": "Cosmic Crisp Large Apple",
+      "price": 1.72,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/35802450/?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "cheddar cheese",
+      "product_name": "Tillamook Sharp Cheddar Cheese, 1 lb",
+      "price": 8.99,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://airbnb.failover.uber.com/store/quality-food-center-bellevue-east/VFudM6hTVtGRVRLz9cc4Zg?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 82.38976820895914,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:29:56.122629+00:00"
+   },
+   {
+    "brand_key": "safeway",
+    "prices": [
+     {
+      "item": "eggs",
+      "product_name": "Lucerne Farms Cage Free Large Eggs, 12 ct",
+      "price": 2.29,
+      "per": "each",
+      "amount": 12.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/1741650/?dd_device_id=dx_88ec18387c84499a8e24e742fa36bf4d&utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "apples",
+      "product_name": "Honeycrisp Apple, each",
+      "price": 1.49,
+      "per": "each",
+      "amount": 0.6,
+      "amount_unit": "lb",
+      "on_sale": true,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/1741650/?dd_device_id=dx_88ec18387c84499a8e24e742fa36bf4d&utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 76.09123720903881,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:29:56.122629+00:00"
+   },
+   {
+    "brand_key": "target",
+    "prices": [
+     {
+      "item": "eggs",
+      "product_name": "Good & Gather Grade A Large Eggs, 12 ct",
+      "price": 1.49,
+      "per": "each",
+      "amount": 12.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/p/-/A-14713534?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "apples",
+      "product_name": "Fresh Honeycrisp Apple, each",
+      "price": 1.19,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/sl/bellevue-4th-st-and-116th-ave/3275/grocery?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "cheddar cheese",
+      "product_name": "Good & Gather Sharp Cheddar Cheese, 8 oz block",
+      "price": 1.99,
+      "per": "each",
+      "amount": 8.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/s/sharp%2Bcheddar?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 64.49552845797734,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:29:56.122629+00:00"
+   }
+  ]
+ }
+}

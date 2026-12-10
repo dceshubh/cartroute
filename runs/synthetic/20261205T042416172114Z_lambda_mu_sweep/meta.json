@@ -1,0 +1,69 @@
+{
+  "experiment": "lambda_mu_sweep",
+  "created_at": "20261205T042416172114Z",
+  "git_sha": "9273d2620ce8ba764b76fb4e095e1c281830d402",
+  "git_dirty": false,
+  "config": {
+    "plan_date": "2026-11-29",
+    "stop_penalties_usd": [
+      0.0,
+      1.0,
+      2.5,
+      5.0,
+      10.0,
+      20.0,
+      40.0
+    ],
+    "mile_costs_usd": [
+      0.0,
+      0.2,
+      0.67,
+      1.5,
+      3.0,
+      6.0,
+      12.0
+    ],
+    "worlds": [
+      "demo_world",
+      "snapshot:bellevue_2026-12-01T2020Z"
+    ],
+    "notes": [
+      "bellevue_2026-12-01T2020Z: REAL prices (recorded bellevue_2026-12-01T2020Z.json), SYNTHETIC lists, nearest store per brand, max_stops=3, plan date = capture date"
+    ]
+  },
+  "models": {},
+  "datasets": [
+    {
+      "dataset_id": "demo_world/big-monthly-stockup",
+      "synthetic": true,
+      "source": "synthetic demo list"
+    },
+    {
+      "dataset_id": "demo_world/indian-pantry",
+      "synthetic": true,
+      "source": "synthetic demo list"
+    },
+    {
+      "dataset_id": "demo_world/weekly-basics",
+      "synthetic": true,
+      "source": "synthetic demo list"
+    },
+    {
+      "dataset_id": "bellevue_2026-12-01T2020Z",
+      "synthetic": false,
+      "source": "real prices: bellevue_2026-12-01T2020Z.json (live web, cited, dated)"
+    },
+    {
+      "dataset_id": "e1_e2_lists_2026-12-01",
+      "synthetic": true,
+      "source": "SYNTHETIC lists (invented, hand-written); scenario only"
+    },
+    {
+      "dataset_id": "card_rates_gold_2026-11-30",
+      "synthetic": false,
+      "source": "issuer-published card rates (not human-verified)"
+    }
+  ],
+  "any_synthetic": true,
+  "n_results": 294
+}

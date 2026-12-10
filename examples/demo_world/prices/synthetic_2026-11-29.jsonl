@@ -1,0 +1,30 @@
+{"product_id": "milk-a2-whole-half-gal", "store_id": "demo-qfc", "pack_qty": 1, "price": 5.49, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z", "promo_price": 4.49}
+{"product_id": "milk-a2-whole-half-gal", "store_id": "demo-fredmeyer", "pack_qty": 1, "price": 5.29, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "milk-a2-whole-half-gal", "store_id": "demo-safeway", "pack_qty": 1, "price": 5.99, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "milk-a2-whole-half-gal", "store_id": "demo-wholefoods", "pack_qty": 1, "price": 5.79, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z", "member_price": 4.99, "member_program": "prime"}
+{"product_id": "milk-a2-whole-half-gal", "store_id": "demo-costco", "pack_qty": 3, "price": 11.99, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "milk-a2-whole-half-gal", "store_id": "demo-walmart", "pack_qty": 1, "price": 4.98, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "eggs-large-dozen", "store_id": "demo-qfc", "pack_qty": 1, "price": 4.99, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "eggs-large-dozen", "store_id": "demo-fredmeyer", "pack_qty": 1, "price": 4.49, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "eggs-large-dozen", "store_id": "demo-costco", "pack_qty": 2, "price": 6.99, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "eggs-large-dozen", "store_id": "demo-walmart", "pack_qty": 1, "price": 3.97, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "eggs-large-dozen", "store_id": "demo-traderjoes", "pack_qty": 1, "price": 3.79, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "bread-dkb-21grain", "store_id": "demo-qfc", "pack_qty": 1, "price": 6.99, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z", "promo_price": 4.99}
+{"product_id": "bread-dkb-21grain", "store_id": "demo-safeway", "pack_qty": 1, "price": 6.79, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "bread-dkb-21grain", "store_id": "demo-costco", "pack_qty": 2, "price": 9.49, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "bread-dkb-21grain", "store_id": "demo-walmart", "pack_qty": 1, "price": 5.48, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "bananas-lb", "store_id": "demo-qfc", "pack_qty": 1, "price": 0.69, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "bananas-lb", "store_id": "demo-traderjoes", "pack_qty": 1, "price": 0.25, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "bananas-lb", "store_id": "demo-walmart", "pack_qty": 1, "price": 0.54, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "bananas-lb", "store_id": "demo-costco", "pack_qty": 3, "price": 1.99, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "yogurt-greek-32oz", "store_id": "demo-qfc", "pack_qty": 1, "price": 6.49, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "yogurt-greek-32oz", "store_id": "demo-traderjoes", "pack_qty": 1, "price": 4.99, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "yogurt-greek-32oz", "store_id": "demo-costco", "pack_qty": 2, "price": 8.99, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "paneer-14oz", "store_id": "demo-wholefoods", "pack_qty": 1, "price": 7.99, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "paneer-14oz", "store_id": "demo-costco", "pack_qty": 2, "price": 10.99, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "rice-basmati-10lb", "store_id": "demo-costco", "pack_qty": 1, "price": 17.99, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "rice-basmati-10lb", "store_id": "demo-walmart", "pack_qty": 1, "price": 19.98, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "rice-basmati-10lb", "store_id": "demo-target-far", "pack_qty": 1, "price": 9.99, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "spinach-baby-5oz", "store_id": "demo-traderjoes", "pack_qty": 1, "price": 2.49, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "spinach-baby-5oz", "store_id": "demo-qfc", "pack_qty": 1, "price": 3.99, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z"}
+{"product_id": "spinach-baby-5oz", "store_id": "demo-costco", "pack_qty": 1, "price": 4.49, "source": "synthetic", "source_ref": "demo fixture", "captured_at": "2026-11-29T12:00:00Z", "online_only": true}

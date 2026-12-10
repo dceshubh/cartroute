@@ -1,0 +1,107 @@
+# CartRoute deploy mode (ADR-027). Runs the same on a laptop with Docker and on one AWS Lightsail instance:
+#   make stack-env && make stack-up        → http://localhost (edge on :80)
+#
+#   internet ─▶ edge (nginx: API gateway) ─▶ app (Streamlit + LangGraph agents) ─┬─▶ llm-gateway ─▶ OpenAI
+#                                            scheduler (daily re-pricing) ───────┤
+#                                                                                └─▶ mcp-gateway ─▶ mcp-tools ─▶ Kroger, OSM
+# Networks: only the edge publishes a port. `backend` and `tools` are internal (no internet). Provider keys
+# live in exactly one container each: OPENAI_API_KEY in llm-gateway, Kroger keys in mcp-tools.
+name: cartroute
+
+x-service: &service
+  image: cartroute:${CARTROUTE_VERSION:-local}
+  build: {context: .., dockerfile: deploy/Dockerfile}
+  restart: unless-stopped
+  read_only: true
+  tmpfs: ["/tmp:mode=1777", "/home/cartroute:uid=10001,gid=10001,mode=0700"]
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  logging: {driver: json-file, options: {max-size: "10m", max-file: "3"}}
+
+x-health: &health
+  interval: 15s
+  timeout: 5s
+  retries: 5
+  start_period: 20s
+
+services:
+  edge:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports: ["${CARTROUTE_HTTP_PORT:-80}:80"]
+    volumes: ["./nginx/nginx.conf:/etc/nginx/nginx.conf:ro"]
+    depends_on: {app: {condition: service_healthy}}
+    networks: [public, frontend]
+    healthcheck: {<<: *health, test: ["CMD", "wget", "-qO-", "http://127.0.0.1/healthz"]}
+
+  app:
+    <<: *service
+    env_file: [env/app.env]
+    volumes: ["app-data:/data"]
+    depends_on:
+      llm-gateway: {condition: service_healthy}
+      mcp-gateway: {condition: service_healthy}
+    # egress only for LangSmith trace export; model and tool traffic goes through the gateways.
+    networks: [frontend, backend, egress-app]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8501/_stcore/health')"]
+
+  scheduler:
+    <<: *service
+    command: ["cartroute", "scheduler", "--hour", "6"]
+    env_file: [env/scheduler.env]
+    volumes: ["app-data:/data"]
+    depends_on:
+      llm-gateway: {condition: service_healthy}
+      mcp-gateway: {condition: service_healthy}
+    networks: [backend, egress-scheduler]
+
+  llm-gateway:
+    <<: *service
+    command: ["cartroute", "serve", "llm-gateway"]
+    env_file: [env/llm-gateway.env]
+    volumes: ["llm-data:/data"]
+    networks: [backend, egress-llm]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8820/healthz')"]
+
+  mcp-gateway:
+    <<: *service
+    command: ["cartroute", "serve", "mcp-gateway"]
+    env_file: [env/mcp-gateway.env]
+    volumes: ["mcp-audit:/data"]
+    depends_on: {mcp-tools: {condition: service_healthy}}
+    networks: [backend, tools]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8810/healthz')"]
+
+  mcp-tools:
+    <<: *service
+    command: ["cartroute", "serve", "mcp-tools"]
+    env_file: [env/mcp-tools.env]
+    volumes: ["tools-cache:/data"]
+    networks: [tools, egress-tools]
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8811/healthz')"]
+
+networks:
+  public: {}
+  frontend: {internal: true}
+  backend: {internal: true}
+  tools: {internal: true}
+  # One internet-facing network per service, so services that need the internet can't reach each other
+  # through it (e.g. the app can't call mcp-tools directly, bypassing the MCP gateway).
+  egress-app: {}
+  egress-scheduler: {}
+  egress-llm: {}
+  egress-tools: {}
+
+volumes:
+  app-data: {}
+  llm-data: {}
+  mcp-audit: {}
+  tools-cache: {}

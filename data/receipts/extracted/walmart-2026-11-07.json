@@ -1,0 +1,64 @@
+{
+  "receipt_id": "walmart-2026-11-07",
+  "store_id": "walmart-bellevue-3098",
+  "purchased_at": "2026-11-07T11:06:00-08:00",
+  "source": "transcribed by an AI coding agent from a receipt photo; NOT human-verified",
+  "labelled_by": null,
+  "lines": [
+    {
+      "raw_text": "IODIZED SAL 007874235338",
+      "packs": 2,
+      "line_total": 1.88
+    },
+    {
+      "raw_text": "SALAD KIT 003022304185",
+      "packs": 1,
+      "line_total": 3.97
+    },
+    {
+      "raw_text": "SALAD KIT 003022306099",
+      "packs": 1,
+      "line_total": 3.97
+    },
+    {
+      "raw_text": "DKB RW ORG 001376402722",
+      "packs": 1,
+      "line_total": 6.42
+    },
+    {
+      "raw_text": "K BUENO 000980000055",
+      "packs": 1,
+      "line_total": 1.27
+    },
+    {
+      "raw_text": "ZULKA SUGAR 066144000101",
+      "packs": 1,
+      "line_total": 8.47
+    },
+    {
+      "raw_text": "ORG CAULIF 068113109098",
+      "packs": 1,
+      "line_total": 4.97
+    },
+    {
+      "raw_text": "ORG BANANAS 068113109895 1.53 lb @ 0.74/lb",
+      "packs": 1,
+      "line_total": 1.13
+    },
+    {
+      "raw_text": "ORG CARROTS 068113109120",
+      "packs": 1,
+      "line_total": 2.84
+    },
+    {
+      "raw_text": "RED ONION 3 085335700223",
+      "packs": 1,
+      "line_total": 2.74
+    },
+    {
+      "raw_text": "BELL PEPPER 000000004065",
+      "packs": 1,
+      "line_total": 0.86
+    }
+  ]
+}

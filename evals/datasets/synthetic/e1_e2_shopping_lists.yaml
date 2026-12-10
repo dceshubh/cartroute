@@ -1,0 +1,16 @@
+# SYNTHETIC shopping lists for experiments E1 (LLM-only vs LLM + solver) and E2 (multi-agent vs single agent).
+#
+# Invented, not a real user's lists. Written by hand by an AI coding agent on 2026-12-01 from
+# common grocery items, with no seed and no LLM generation step. They only pose the task: every PRICE the
+# experiments use is real (recorded live from cited web pages, see evals/datasets/real/market_snapshots/).
+# Never report these lists as real user data.
+dataset_id: e1_e2_lists_2026-12-01
+synthetic: true
+generator: "hand-written by an AI coding agent, 2026-12-01"
+lists:
+  - list_id: weekly-staples
+    items: [milk, eggs, bread, bananas, onions, tomatoes, rice, yogurt]
+  - list_id: indian-veg-pantry
+    items: [paneer, basmati rice, toor dal, onions, tomatoes, potatoes, yogurt, cilantro]
+  - list_id: family-mixed
+    items: [chicken breast, eggs, milk, apples, potatoes, cheddar cheese, spinach, bread]

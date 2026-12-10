@@ -1,0 +1,53 @@
+{
+  "experiment": "retrieval_ablation",
+  "created_at": "20261201T204738316040Z",
+  "git_sha": "d18ff28f2a04fdab463445cb35fe718fe417193b",
+  "git_dirty": false,
+  "config": {
+    "arms": [
+      "exact",
+      "bm25",
+      "embed",
+      "hybrid",
+      "history",
+      "llm",
+      "history_llm"
+    ],
+    "top_k": 10,
+    "rrf_k": 60,
+    "bm25": {
+      "k1": 1.2,
+      "b": 0.75,
+      "char_ngram": 3
+    },
+    "bootstrap": {
+      "resamples": 2000,
+      "seed": 0
+    },
+    "decision_rule": "simplest arm within 2 points of the best top-1 (docs/PLAN.md §4)",
+    "vocab_size": 139,
+    "embed_model": "text-embedding-3-small",
+    "rerank_model": "gpt-6-luna",
+    "labels_ai_drafted": true,
+    "labels_needing_human_review": 119,
+    "labels_note": "gold labels AI-drafted by a coding agent (labelled_by: claude-draft); later maintainer spot-check and second-agent full pass corrected 2 of 119 labels; this run predates those corrections"
+  },
+  "models": {
+    "embedding": "text-embedding-3-small",
+    "reranker": "gpt-6-luna"
+  },
+  "datasets": [
+    {
+      "dataset_id": "receipt_line_labels (AI-drafted, pre-correction version)",
+      "synthetic": false,
+      "source": ".claude/worktrees/agent-a9d23dd31958006b9/evals/datasets/real/receipt_line_labels.jsonl"
+    },
+    {
+      "dataset_id": "canonical_items_2026-12-01",
+      "synthetic": false,
+      "source": ".claude/worktrees/agent-a9d23dd31958006b9/evals/datasets/real/canonical_items.yaml"
+    }
+  ],
+  "any_synthetic": false,
+  "n_results": 834
+}

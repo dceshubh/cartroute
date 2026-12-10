@@ -1,0 +1,12 @@
+list_id: big-monthly-stockup
+source: synthetic demo list
+captured_at: 2026-11-29
+synthetic: true
+items:
+  - {label: milk, quantity: 6, bulk_ok: true}
+  - {label: paneer, quantity: 4}
+  - {label: basmati rice}
+  - {label: spinach, quantity: 4}
+  - {label: bananas, quantity: 6}
+  - {label: eggs, quantity: 4}
+  - {label: greek yogurt, quantity: 2}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CartRoute review guide</title>
+<meta name="claude:search" content="A reading guide for reviewing the CartRoute grocery-planning agent capstone. It lists every document and page in the order to read them, what each covers and roughly how long it takes, with a bar showing the reading time. A table of contents, review checklist or reading list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm newspaper reading list, clear and factual.
+   IDEA: a printed reading order, like a course packet's contents page.
+   PICTURE: a timeline bar of reading minutes, one segment per document.
+   COLOUR and TYPE: white, ink, one red accent, slate panels; Source Serif 4 + Inter.
+   LAYOUT: one column, red tab, numbered rows divided by rules. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9edef);--mute:light-dark(#5b6670,#9aa7b0);--rule:light-dark(#d9dee2,#2a3740);--red:#e3120b;--slate:light-dark(#2e6f8e,#7fb6cf);--panel:light-dark(#e3ecf0,#172630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:3px 10px;margin-bottom:14px}
+h1{font:600 clamp(32px,5vw,46px)/1.05 "Source Serif 4",Georgia,serif;margin:0 0 12px;text-wrap:balance}
+h2{font:600 24px/1.2 "Source Serif 4",Georgia,serif;margin:40px 0 10px}
+p{max-width:70ch}
+.lede{font-size:17px;color:var(--mute);margin:0 0 24px}
+.bar{display:flex;height:44px;border-radius:4px;overflow:hidden;margin:8px 0 6px}
+.bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;border-right:2px solid var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px;background:var(--c)}
+ol.read{list-style:none;padding:0;margin:0;counter-reset:n}
+ol.read li{display:grid;grid-template-columns:44px minmax(0,1fr) 84px;gap:4px 14px;padding:16px 0;border-top:1px solid var(--rule)}
+ol.read li::before{counter-increment:n;content:counter(n);font:600 26px/1 "Source Serif 4",Georgia,serif;color:var(--red)}
+.t{font-weight:600}.t a{color:var(--ink);text-decoration-color:var(--slate);text-underline-offset:3px}
+.k{font-size:13px;color:var(--slate);font-weight:500}
+.d{color:var(--mute);font-size:15px;margin-top:4px}
+.min{text-align:right;font-weight:600;white-space:nowrap}
+.min small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.panel{background:var(--panel);padding:18px 20px;border-radius:4px;margin-top:12px}
+.panel ul{margin:6px 0 0;padding-left:20px}
+code{font:14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+a{color:var(--slate)}
+@media(max-width:600px){ol.read li{grid-template-columns:34px minmax(0,1fr)}.min{grid-column:2;text-align:left}.min small{display:inline;margin-left:6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="tab">CartRoute</span>
+<h1>Review CartRoute in about two and a half hours</h1>
+<p class="lede">CartRoute is a chat-first grocery planner: it picks which nearby stores to visit, what to buy at each and which card to pay with, using live prices, memberships, discounts and card offers. Read in this order. The first five items (about 55 minutes) give the full picture; the rest are depth and reference.</p>
+
+<div class="bar" id="bar" role="img" aria-label="Reading time per item"></div>
+<div class="legend" id="legend"></div>
+
+<h2>Reading order</h2>
+<ol class="read" id="list"></ol>
+
+<h2>Try it yourself</h2>
+<div class="panel">
+<ul>
+<li><b>App:</b> <code>make app</code>, then http://localhost:8501. Sign in as <code>test_shopper</code> (13 real receipts, learned preferences) or create a new account to see onboarding. Pages: Assistant, Shop, My profile, Monitoring.</li>
+<li><b>Offline checks (free):</b> <code>make lint test</code>, <code>make verify</code>, <code>make e0-snapshot</code>, <code>make verify-snapshot</code>, <code>make demo-shop</code>.</li>
+<li><b>Live evals (OpenAI key, a few dollars):</b> <code>make security</code>, <code>make e1</code>, <code>make e2</code>, <code>make eval-cards</code>, <code>make price-sources</code>.</li>
+<li><b>Traces:</b> LangSmith, agent <code>cartroute-agent</code>. <b>CI:</b> GitHub Actions on the repository.</li>
+</ul>
+</div>
+<p class="d">Code repository: <a href="https://github.com/dceshubh/cartroute">github.com/dceshubh/cartroute</a> (private until opened for review). Pages on claude.ai open for their owner and for people they are shared with.</p>
+</div>
+<script>
+{
+const R='https://github.com/dceshubh/cartroute/blob/main/';
+const items=[
+ {t:'Demo video plan',u:R+'docs/DEMO_VIDEO_PLAN.md',k:'Start here',m:5,d:'The recorded 4:47 walkthrough, word for word: the problem, a new and a returning shopper, the architecture, how the eval data was built, monitoring and guardrails, and the trip lifecycle, with the screen and timing of every scene.'},
+ {t:'README',u:R+'README.md',k:'Overview',m:5,d:'What CartRoute does, headline results, run modes, how to run it, and the failures that shaped it.'},
+ {t:'High-level design (interactive)',u:'https://claude.ai/artifact/AwVsGD3cqtNdTh2Zrq6HSY',k:'Design',m:15,d:'Click through the architecture, light up flows (plan a trip, receipts, the gateway path), memory, evaluation results and rubric coverage.'},
+ {t:'HLD document',u:R+'docs/HLD.md',k:'Design',m:15,d:'The same design in prose: components, state and memory, key flows, price sources, evaluation, scalability, alternatives considered.'},
+ {t:'Capstone report',u:R+'docs/REPORT.md',k:'Results',m:15,d:'Problem, scope, architecture, each experiment with its decision, monitoring, cost and limitations, in four to five pages.'},
+ {t:'Prices, evals and the judge',u:'https://claude.ai/artifact/NvWnVGSKmQADuc2nvR2GZD',k:'Deep dive',m:12,d:'How prices are found, which store each price is for, why runs differ, every eval layer, and why the judge is an LLM rather than an encoder.'},
+ {t:'Features and how they work',u:'https://claude.ai/artifact/YD3KLD1SiHNZzaQ7scNdnf',k:'Deep dive',m:15,d:'Every feature end to end with a worked example, the live sessions that verified it, and current limitations.'},
+ {t:'Results table',u:R+'RESULTS.md',k:'Evidence',m:5,d:'One row per experiment, generated from run folders, each marked real or synthetic.'},
+ {t:'Review answers and gap check',u:'https://claude.ai/artifact/QqE5ECyatTKBeuboqnGTBH',k:'Rubric fit',m:12,d:'Events, tracing, memory, prices, and the course checklist area by area, plus the three human reviews still open.'},
+ {t:'User guide',u:R+'docs/USER_GUIDE.md',k:'Reference',m:10,d:'Every flow as a user sees it: onboarding, cards and offers, planning, receipts, preferences.'},
+ {t:'Status',u:R+'docs/STATUS.md',k:'Reference',m:8,d:'What is built, how it is tested, what was verified live, results, and open items.'},
+ {t:'Decisions (ADRs)',u:R+'docs/DECISIONS.md',k:'Reference',m:15,d:'Architecture decision records. A log by design: each records what was chosen, the alternatives and the evidence.'},
+ {t:'Failure log',u:R+'docs/FAILURE_LOG.md',k:'Reference',m:8,d:'What was tried, what failed and what changed. A log by design, kept in order.'},
+ {t:'Roadmap',u:R+'docs/ROADMAP.md',k:'Reference',m:3,d:'What could come next, and why.'}
+];
+const C={'Start here':'#e3120b','Overview':'#b0413e','Design':'#2e6f8e','Results':'#1f5a46','Deep dive':'#6a4c93','Evidence':'#8a6d1f','Rubric fit':'#a0522d','Reference':'#6b7780'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const total=items.reduce((a,b)=>a+b.m,0);
+document.getElementById('list').innerHTML=items.map(i=>`<li><div><div class="k">${esc(i.k)}</div><div class="t"><a href="${esc(i.u)}">${esc(i.t)}</a></div><div class="d">${esc(i.d)}</div></div><div class="min">${i.m} min</div></li>`).join('');
+document.getElementById('bar').innerHTML=items.map((i,n)=>`<div style="width:${i.m/total*100}%;background:${C[i.k]}" title="${esc(i.t)}: ${i.m} min">${i.m>=10?n+1:''}</div>`).join('');
+const kinds=[...new Set(items.map(i=>i.k))];
+document.getElementById('legend').innerHTML=kinds.map(k=>`<span style="--c:${C[k]}">${esc(k)} · ${items.filter(i=>i.k===k).reduce((a,b)=>a+b.m,0)} min</span>`).join('')+`<span style="--c:transparent">Total ≈ ${Math.round(total/6)/10} h</span>`;
+}
+</script>
+</body>
+</html>

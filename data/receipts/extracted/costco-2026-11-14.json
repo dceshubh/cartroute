@@ -1,0 +1,44 @@
+{
+  "receipt_id": "costco-2026-11-14",
+  "store_id": "costco-kirkland-8",
+  "purchased_at": "2026-11-14T17:08:00-08:00",
+  "source": "transcribed by an AI coding agent from a receipt PDF; NOT human-verified",
+  "labelled_by": null,
+  "lines": [
+    {
+      "raw_text": "1207907 UNSLT BUTTER 3 @ 14.99 = 44.97, coupon 400784 -12.00",
+      "packs": 3,
+      "line_total": 32.97
+    },
+    {
+      "raw_text": "2065821 BK SOUND",
+      "packs": 1,
+      "line_total": 19.99
+    },
+    {
+      "raw_text": "1068080 PASTURE EGGS",
+      "packs": 1,
+      "line_total": 8.79
+    },
+    {
+      "raw_text": "1985391 TCLAPTOPBACK",
+      "packs": 1,
+      "line_total": 29.99
+    },
+    {
+      "raw_text": "1129578 AVOCADO OIL 2 @ 25.99 = 51.98, coupon 397049 -12.00",
+      "packs": 2,
+      "line_total": 39.98
+    },
+    {
+      "raw_text": "1589467 DOSA BATTER",
+      "packs": 1,
+      "line_total": 9.99
+    },
+    {
+      "raw_text": "2043108 DKNY TOTE 39.99, coupon 398395 -8.00",
+      "packs": 1,
+      "line_total": 31.99
+    }
+  ]
+}

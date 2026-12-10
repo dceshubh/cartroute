@@ -1,0 +1,68 @@
+{
+  "experiment": "solver_verify_snapshot",
+  "created_at": "20261205T042453053209Z",
+  "git_sha": "01635faba863a965cdee5f31a78f1fb3665c8879",
+  "git_dirty": false,
+  "config": {
+    "snapshot": "bellevue_2026-12-01T2020Z.json",
+    "max_stops": [
+      1,
+      2,
+      3
+    ],
+    "milp_stop_penalties_usd": [
+      0.0,
+      1.0,
+      2.5,
+      5.0,
+      10.0,
+      20.0,
+      40.0
+    ],
+    "brute_force_grid": [
+      [
+        5.0,
+        0.67
+      ],
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        12.0
+      ],
+      [
+        40.0,
+        0.0
+      ],
+      [
+        40.0,
+        12.0
+      ]
+    ],
+    "tolerance": 0.0001,
+    "stores": "nearest store per brand",
+    "verifiers": "cartroute.solver.verify: brute_force_objective (with travel), milp_objective (\u03bc=0)"
+  },
+  "models": {},
+  "datasets": [
+    {
+      "dataset_id": "bellevue_2026-12-01T2020Z",
+      "synthetic": false,
+      "source": "real prices: bellevue_2026-12-01T2020Z.json (live web, cited, dated)"
+    },
+    {
+      "dataset_id": "e1_e2_lists_2026-12-01",
+      "synthetic": true,
+      "source": "SYNTHETIC lists (invented, hand-written); scenario only"
+    },
+    {
+      "dataset_id": "card_rates_gold_2026-11-30",
+      "synthetic": false,
+      "source": "issuer-published card rates (not human-verified)"
+    }
+  ],
+  "any_synthetic": true,
+  "n_results": 108
+}

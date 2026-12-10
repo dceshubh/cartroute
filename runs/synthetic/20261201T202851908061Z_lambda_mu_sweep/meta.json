@@ -1,0 +1,53 @@
+{
+  "experiment": "lambda_mu_sweep",
+  "created_at": "20261201T202851908061Z",
+  "git_sha": "e53c722d945c3be5ec93953fae6d4350829470c4",
+  "git_dirty": false,
+  "config": {
+    "plan_date": "2026-11-29",
+    "stop_penalties_usd": [
+      0.0,
+      1.0,
+      2.5,
+      5.0,
+      10.0,
+      20.0,
+      40.0
+    ],
+    "mile_costs_usd": [
+      0.0,
+      0.2,
+      0.67,
+      1.5,
+      3.0,
+      6.0,
+      12.0
+    ],
+    "worlds": [
+      "demo_world"
+    ],
+    "notes": [
+      "no real market snapshots at evals/datasets/real/market_snapshots; swept the demo world only"
+    ]
+  },
+  "models": {},
+  "datasets": [
+    {
+      "dataset_id": "demo_world/big-monthly-stockup",
+      "synthetic": true,
+      "source": "synthetic demo list"
+    },
+    {
+      "dataset_id": "demo_world/indian-pantry",
+      "synthetic": true,
+      "source": "synthetic demo list"
+    },
+    {
+      "dataset_id": "demo_world/weekly-basics",
+      "synthetic": true,
+      "source": "synthetic demo list"
+    }
+  ],
+  "any_synthetic": true,
+  "n_results": 147
+}

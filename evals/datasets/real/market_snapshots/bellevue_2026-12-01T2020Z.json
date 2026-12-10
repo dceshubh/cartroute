@@ -1,0 +1,2362 @@
+{
+ "snapshot_id": "bellevue_2026-12-01T2020Z",
+ "prices_synthetic": false,
+ "lists_synthetic": true,
+ "note": "Prices are REAL: recorded live from pages cited by OpenAI hosted web search, validated by cartroute.agents.market.validate_prices (cited URL, listed item, plausible price). The lists are SYNTHETIC (invented, see lists_dataset). Store locations are from OpenStreetMap.",
+ "captured_at": "2026-12-01T20:20:40.900372+00:00",
+ "home": [
+  47.6101,
+  -122.2015
+ ],
+ "area": "Bellevue, WA",
+ "radius_miles": 5.0,
+ "max_brands": 10,
+ "models": {
+  "research_search": "gpt-6-luna",
+  "research_extract": "gpt-6.2-sol"
+ },
+ "price_source": "web search price agents (one per brand, LangGraph Send), no cache, no Kroger API",
+ "store_source": "OpenStreetMap Overpass (cartroute.data.discovery.OsmDiscovery)",
+ "lists_dataset": "e1_e2_lists_2026-12-01",
+ "lists": [
+  {
+   "list_id": "weekly-staples",
+   "items": [
+    "milk",
+    "eggs",
+    "bread",
+    "bananas",
+    "onions",
+    "tomatoes",
+    "rice",
+    "yogurt"
+   ],
+   "synthetic": true
+  },
+  {
+   "list_id": "indian-veg-pantry",
+   "items": [
+    "paneer",
+    "basmati rice",
+    "toor dal",
+    "onions",
+    "tomatoes",
+    "potatoes",
+    "yogurt",
+    "cilantro"
+   ],
+   "synthetic": true
+  },
+  {
+   "list_id": "family-mixed",
+   "items": [
+    "chicken breast",
+    "eggs",
+    "milk",
+    "apples",
+    "potatoes",
+    "cheddar cheese",
+    "spinach",
+    "bread"
+   ],
+   "synthetic": true
+  }
+ ],
+ "brands": [
+  {
+   "key": "safeway",
+   "name": "Safeway",
+   "distance_mi": 0.2037,
+   "chain": {
+    "chain_id": "safeway",
+    "name": "Safeway",
+    "category": "grocery",
+    "membership_required": null,
+    "name_patterns": [
+     "safeway"
+    ],
+    "exclude_patterns": [],
+    "accepted_credit_networks": null,
+    "accepts_debit": true,
+    "accepts_apple_pay": true
+   },
+   "stores": [
+    {
+     "store_id": "osm-node-10731328245",
+     "chain_id": "safeway",
+     "name": "Safeway",
+     "lat": 47.6324859,
+     "lon": -122.1401516,
+     "address": "15000 Northeast 24th Street Redmond",
+     "source": "osm:node/10731328245",
+     "external_ids": []
+    },
+    {
+     "store_id": "osm-node-4358042489",
+     "chain_id": "safeway",
+     "name": "Safeway",
+     "lat": 47.6130141,
+     "lon": -122.200834,
+     "address": "300 Bellevue Way Northeast Bellevue",
+     "source": "osm:node/4358042489",
+     "external_ids": []
+    },
+    {
+     "store_id": "osm-way-136571516",
+     "chain_id": "safeway",
+     "name": "Safeway",
+     "lat": 47.6179913,
+     "lon": -122.3035603,
+     "address": "2201 East Madison Street Seattle",
+     "source": "osm:way/136571516",
+     "external_ids": []
+    },
+    {
+     "store_id": "osm-way-137275841",
+     "chain_id": "safeway",
+     "name": "Safeway",
+     "lat": 47.5692689,
+     "lon": -122.2879238,
+     "address": "3820 Rainier Avenue South Seattle",
+     "source": "osm:way/137275841",
+     "external_ids": []
+    },
+    {
+     "store_id": "osm-way-379944235",
+     "chain_id": "safeway",
+     "name": "Safeway",
+     "lat": 47.5765141,
+     "lon": -122.1381416,
+     "address": "15100 Southeast 38th Street Bellevue",
+     "source": "osm:way/379944235",
+     "external_ids": []
+    },
+    {
+     "store_id": "osm-way-54461452",
+     "chain_id": "safeway",
+     "name": "Safeway",
+     "lat": 47.6787878,
+     "lon": -122.1734056,
+     "address": "12519 Northeast 85th Street Kirkland",
+     "source": "osm:way/54461452",
+     "external_ids": []
+    },
+    {
+     "store_id": "osm-way-890471990",
+     "chain_id": "safeway",
+     "name": "Safeway",
+     "lat": 47.6257099,
+     "lon": -122.155079,
+     "address": "1645 140th Avenue Northeast Bellevue",
+     "source": "osm:way/890471990",
+     "external_ids": []
+    }
+   ]
+  },
+  {
+   "key": "local-h-mart",
+   "name": "H Mart",
+   "distance_mi": 0.2769,
+   "chain": {
+    "chain_id": "local-h-mart",
+    "name": "H Mart",
+    "category": "grocery",
+    "membership_required": null,
+    "name_patterns": [],
+    "exclude_patterns": [],
+    "accepted_credit_networks": null,
+    "accepts_debit": true,
+    "accepts_apple_pay": null
+   },
+   "stores": [
+    {
+     "store_id": "osm-node-4919162857",
+     "chain_id": "local-h-mart",
+     "name": "H Mart",
+     "lat": 47.611351,
+     "lon": -122.195852,
+     "address": null,
+     "source": "osm:node/4919162857",
+     "external_ids": []
+    }
+   ]
+  },
+  {
+   "key": "qfc",
+   "name": "QFC",
+   "distance_mi": 0.6116,
+   "chain": {
+    "chain_id": "qfc",
+    "name": "QFC",
+    "category": "grocery",
+    "membership_required": null,
+    "name_patterns": [
+     "qfc",
+     "quality food centers"
+    ],
+    "exclude_patterns": [],
+    "accepted_credit_networks": null,
+    "accepts_debit": true,
+    "accepts_apple_pay": true
+   },
+   "stores": [
+    {
+     "store_id": "osm-node-1728576393",
+     "chain_id": "qfc",
+     "name": "QFC",
+     "lat": 47.5850259,
+     "lon": -122.2329051,
+     "address": "7823 Southeast 28th Street Mercer Island",
+     "source": "osm:node/1728576393",
+     "external_ids": []
+    },
+    {
+     "store_id": "osm-node-1738808296",
+     "chain_id": "qfc",
+     "name": "QFC",
+     "lat": 47.6347691,
+     "lon": -122.200734,
+     "address": "2636 Bellevue Way Northeast Bellevue",
+     "source": "osm:node/1738808296",
+     "external_ids": []
+    },
+    {
+     "store_id": "osm-node-6849066835",
+     "chain_id": "qfc",
+     "name": "QFC",
+     "lat": 47.6776266,
+     "lon": -122.1997935,
+     "address": null,
+     "source": "osm:node/6849066835",
+     "external_ids": []
+    },
+    {
+     "store_id": "osm-node-836662542",
+     "chain_id": "qfc",
+     "name": "QFC",
+     "lat": 47.5787167,
+     "lon": -122.1672877,
+     "address": null,
+     "source": "osm:node/836662542",
+     "external_ids": []
+    },
+    {
+     "store_id": "osm-way-111733404",
+     "chain_id": "qfc",
+     "name": "QFC",
+     "lat": 47.5410702,
+     "lon": -122.2260527,
+     "address": "8421 Southeast 68th Street Mercer Island",
+     "source": "osm:way/111733404",
+     "external_ids": []
+    },
+    {
+     "store_id": "osm-way-161888054",
+     "chain_id": "qfc",
+     "name": "QFC",
+     "lat": 47.6200837,
+     "lon": -122.1308719,
+     "address": null,
+     "source": "osm:way/161888054",
+     "external_ids": []
+    },
+    {
+     "store_id": "osm-way-30758766",
+     "chain_id": "qfc",
+     "name": "QFC",
+     "lat": 47.6185586,
+     "lon": -122.2053674,
+     "address": "10116 Northeast 8th Street Bellevue",
+     "source": "osm:way/30758766",
+     "external_ids": []
+    },
+    {
+     "store_id": "osm-way-392803280",
+     "chain_id": "qfc",
+     "name": "QFC",
+     "lat": 47.5968834,
+     "lon": -122.148504,
+     "address": "1510 145th Place Southeast Bellevue",
+     "source": "osm:way/392803280",
+     "external_ids": []
+    }
+   ]
+  },
+  {
+   "key": "target",
+   "name": "Target",
+   "distance_mi": 0.7823,
+   "chain": {
+    "chain_id": "target",
+    "name": "Target",
+    "category": "superstore",
+    "membership_required": null,
+    "name_patterns": [
+     "target"
+    ],
+    "exclude_patterns": [],
+    "accepted_credit_networks": null,
+    "accepts_debit": true,
+    "accepts_apple_pay": true
+   },
+   "stores": [
+    {
+     "store_id": "osm-node-1038707356",
+     "chain_id": "target",
+     "name": "Target",
+     "lat": 47.5738505,
+     "lon": -122.1734248,
+     "address": "4053 Factoria Square Mall Southeast Bellevue",
+     "source": "osm:node/1038707356",
+     "external_ids": []
+    },
+    {
+     "store_id": "osm-node-9072804589",
+     "chain_id": "target",
+     "name": "Target",
+     "lat": 47.6124647,
+     "lon": -122.1850746,
+     "address": "272 116th Avenue Northeast Bellevue",
+     "source": "osm:node/9072804589",
+     "external_ids": []
+    }
+   ]
+  },
+  {
+   "key": "local-pcc-community-markets",
+   "name": "PCC Community Markets",
+   "distance_mi": 0.7883,
+   "chain": {
+    "chain_id": "local-pcc-community-markets",
+    "name": "PCC Community Markets",
+    "category": "grocery",
+    "membership_required": null,
+    "name_patterns": [],
+    "exclude_patterns": [],
+    "accepted_credit_networks": null,
+    "accepts_debit": true,
+    "accepts_apple_pay": null
+   },
+   "stores": [
+    {
+     "store_id": "osm-node-10767407560",
+     "chain_id": "local-pcc-community-markets",
+     "name": "PCC Community Market",
+     "lat": 47.6757093,
+     "lon": -122.2000589,
+     "address": "430 Kirkland Way Kirkland",
+     "source": "osm:node/10767407560",
+     "external_ids": []
+    },
+    {
+     "store_id": "osm-node-14066491959",
+     "chain_id": "local-pcc-community-markets",
+     "name": "PCC Community Market",
+     "lat": 47.6246388,
+     "lon": -122.294074,
+     "address": "2925 East Madison Street Seattle",
+     "source": "osm:node/14066491959",
+     "external_ids": []
+    },
+    {
+     "store_id": "osm-node-7633370253",
+     "chain_id": "local-pcc-community-markets",
+     "name": "PCC Community Market",
+     "lat": 47.6131191,
+     "lon": -122.3029763,
+     "address": "2230 East Union Street Seattle",
+     "source": "osm:node/7633370253",
+     "external_ids": []
+    },
+    {
+     "store_id": "osm-node-9072804590",
+     "chain_id": "local-pcc-community-markets",
+     "name": "PCC Community Market",
+     "lat": 47.6126036,
+     "lon": -122.1849884,
+     "address": null,
+     "source": "osm:node/9072804590",
+     "external_ids": []
+    }
+   ]
+  },
+  {
+   "key": "trader_joes",
+   "name": "Trader Joe's",
+   "distance_mi": 0.8199,
+   "chain": {
+    "chain_id": "trader_joes",
+    "name": "Trader Joe's",
+    "category": "grocery",
+    "membership_required": null,
+    "name_patterns": [
+     "trader joe"
+    ],
+    "exclude_patterns": [],
+    "accepted_credit_networks": null,
+    "accepts_debit": true,
+    "accepts_apple_pay": null
+   },
+   "stores": [
+    {
+     "store_id": "osm-node-3892685535",
+     "chain_id": "trader_joes",
+     "name": "Trader Joe's",
+     "lat": 47.6309003,
+     "lon": -122.1334738,
+     "address": "15563 Northeast 24th Street Bellevue",
+     "source": "osm:node/3892685535",
+     "external_ids": []
+    },
+    {
+     "store_id": "osm-node-4703926637",
+     "chain_id": "trader_joes",
+     "name": "Trader Joe's",
+     "lat": 47.6137607,
+     "lon": -122.1847563,
+     "address": "416 116th Avenue Northeast Bellevue",
+     "source": "osm:node/4703926637",
+     "external_ids": []
+    }
+   ]
+  },
+  {
+   "key": "whole_foods",
+   "name": "Whole Foods Market",
+   "distance_mi": 0.9692,
+   "chain": {
+    "chain_id": "whole_foods",
+    "name": "Whole Foods Market",
+    "category": "grocery",
+    "membership_required": null,
+    "name_patterns": [
+     "whole foods"
+    ],
+    "exclude_patterns": [],
+    "accepted_credit_networks": null,
+    "accepts_debit": true,
+    "accepts_apple_pay": true
+   },
+   "stores": [
+    {
+     "store_id": "osm-way-38224227",
+     "chain_id": "whole_foods",
+     "name": "Whole Foods Market",
+     "lat": 47.618225,
+     "lon": -122.1845373,
+     "address": "888 116th Avenue Northeast Bellevue",
+     "source": "osm:way/38224227",
+     "external_ids": []
+    }
+   ]
+  },
+  {
+   "key": "local-uwajimaya",
+   "name": "Uwajimaya",
+   "distance_mi": 0.9779,
+   "chain": {
+    "chain_id": "local-uwajimaya",
+    "name": "Uwajimaya",
+    "category": "grocery",
+    "membership_required": null,
+    "name_patterns": [],
+    "exclude_patterns": [],
+    "accepted_credit_networks": null,
+    "accepts_debit": true,
+    "accepts_apple_pay": null
+   },
+   "stores": [
+    {
+     "store_id": "osm-node-1242357166",
+     "chain_id": "local-uwajimaya",
+     "name": "Uwajimaya",
+     "lat": 47.6157451,
+     "lon": -122.182247,
+     "address": "699 120th Avenue Northeast Bellevue",
+     "source": "osm:node/1242357166",
+     "external_ids": []
+    }
+   ]
+  },
+  {
+   "key": "local-rose-market",
+   "name": "Rose Market",
+   "distance_mi": 1.2594,
+   "chain": {
+    "chain_id": "local-rose-market",
+    "name": "Rose Market",
+    "category": "grocery",
+    "membership_required": null,
+    "name_patterns": [],
+    "exclude_patterns": [],
+    "accepted_credit_networks": null,
+    "accepts_debit": true,
+    "accepts_apple_pay": null
+   },
+   "stores": [
+    {
+     "store_id": "osm-node-4959300128",
+     "chain_id": "local-rose-market",
+     "name": "Rose Market",
+     "lat": 47.6195395,
+     "lon": -122.1783694,
+     "address": "12005 Northeast 12th Street Bellevue",
+     "source": "osm:node/4959300128",
+     "external_ids": []
+    }
+   ]
+  },
+  {
+   "key": "local-kitchen-market",
+   "name": "Kitchen & Market",
+   "distance_mi": 2.3291,
+   "chain": {
+    "chain_id": "local-kitchen-market",
+    "name": "Kitchen & Market",
+    "category": "grocery",
+    "membership_required": null,
+    "name_patterns": [],
+    "exclude_patterns": [],
+    "accepted_credit_networks": null,
+    "accepts_debit": true,
+    "accepts_apple_pay": null
+   },
+   "stores": [
+    {
+     "store_id": "osm-node-12459825377",
+     "chain_id": "local-kitchen-market",
+     "name": "Kitchen & Market",
+     "lat": 47.6438049,
+     "lon": -122.2006534,
+     "address": "10426 Northup Way Kirkland",
+     "source": "osm:node/12459825377",
+     "external_ids": []
+    }
+   ]
+  }
+ ],
+ "scans": {
+  "weekly-staples": [
+   {
+    "brand_key": "local-h-mart",
+    "prices": [
+     {
+      "item": "rice",
+      "product_name": "CJ Medium Grain Rice, New Harvest, 15 lb bag",
+      "price": 10.98,
+      "per": "each",
+      "amount": 15.0,
+      "amount_unit": "lb",
+      "on_sale": true,
+      "source_kind": "weekly_ad",
+      "source_url": "https://sea.meiguoyes.com/deals/?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 75.31577549997019,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:22:10.866067+00:00"
+   },
+   {
+    "brand_key": "local-kitchen-market",
+    "prices": [],
+    "dropped": [],
+    "error": null,
+    "seconds": 30.157617249991745,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:22:10.866067+00:00"
+   },
+   {
+    "brand_key": "local-pcc-community-markets",
+    "prices": [
+     {
+      "item": "milk",
+      "product_name": "PCC Organic Whole Milk, 1 gal",
+      "price": 6.99,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "gal",
+      "on_sale": true,
+      "source_kind": "store_website",
+      "source_url": "https://delivery.pccmarkets.com/store/pcc-community-markets/products/24203672-pcc-whole-organic-milk-128-fl-oz?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "eggs",
+      "product_name": "PCC Large White Free Range Eggs, 12 ct",
+      "price": 3.99,
+      "per": "each",
+      "amount": 12.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://delivery.pccmarkets.com/store/pcc-community-markets/products/102780407-pcc-free-range-large-white-eggs-12-ct?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "bread",
+      "product_name": "Naked Bread Organic Bare White Sandwich Bread, 22.5 oz",
+      "price": 5.99,
+      "per": "each",
+      "amount": 22.5,
+      "amount_unit": "oz",
+      "on_sale": true,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/pcc-community-markets-bellevue-24769423/?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "bananas",
+      "product_name": "Organic Bananas",
+      "price": 1.09,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://delivery.pccmarkets.com/store/pcc-community-markets/products/3255474-organic-bananas-each?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "onions",
+      "product_name": "Organic Yellow Sweet Onion",
+      "price": 1.49,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": true,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/pcc-community-markets-bellevue-24769423/?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "tomatoes",
+      "product_name": "Organic Red Tomato on the Vine",
+      "price": 3.99,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": true,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/pcc-community-markets-bellevue-24769423/?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "rice",
+      "product_name": "Lundberg Family Farms Organic White Long Grain Rice, 2 lb",
+      "price": 7.99,
+      "per": "each",
+      "amount": 2.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://delivery.pccmarkets.com/store/pcc-community-markets/products/24425-lundberg-family-farms-white-rice-organic-long-grain-2-lb?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "yogurt",
+      "product_name": "Straus Family Creamery Organic Whole Milk European Style Plain Yogurt, 32 oz",
+      "price": 7.49,
+      "per": "each",
+      "amount": 32.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://delivery.pccmarkets.com/store/pcc-community-markets/products/29321-straus-family-creamery-organic-whole-milk-european-style-plain-yogurt-32-0-oz?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 82.97797941695899,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:22:10.866067+00:00"
+   },
+   {
+    "brand_key": "local-rose-market",
+    "prices": [],
+    "dropped": [],
+    "error": null,
+    "seconds": 27.760816833004355,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:22:10.866067+00:00"
+   },
+   {
+    "brand_key": "local-uwajimaya",
+    "prices": [
+     {
+      "item": "milk",
+      "product_name": "Alpenrose 2% Milk, \u00bd gal (64 fl oz)",
+      "price": 3.59,
+      "per": "each",
+      "amount": 64.0,
+      "amount_unit": "fl_oz",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.instacart.com/products/3149104-alpenrose-2-milk-64-oz?retailerSlug=uwajimaya&utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "eggs",
+      "product_name": "Wilcox Family Farms Cage Free Large White Eggs, 12 ct",
+      "price": 4.39,
+      "per": "each",
+      "amount": 12.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.instacart.com/products/344593-wilcox-family-farms-cage-free-large-white-eggs-12-0-ct?retailerSlug=uwajimaya&utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "bananas",
+      "product_name": "Loose bananas",
+      "price": 1.19,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.instacart.com/products/2748189-banana-each?retailerSlug=uwajimaya&utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "onions",
+      "product_name": "Yellow onion",
+      "price": 1.19,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.instacart.com/products/3265975-yellow-onion-each?retailerSlug=uwajimaya&utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "rice",
+      "product_name": "Nishiki Premium Rice, 5 lb",
+      "price": 6.99,
+      "per": "each",
+      "amount": 5.0,
+      "amount_unit": "lb",
+      "on_sale": true,
+      "source_kind": "weekly_ad",
+      "source_url": "https://www.uwajimaya.com/wp-content/uploads/2026/11/WeeklyAd-11.25.26.pdf?utm_source=openai#page=1",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 51.118938375031576,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:22:10.866067+00:00"
+   },
+   {
+    "brand_key": "qfc",
+    "prices": [
+     {
+      "item": "milk",
+      "product_name": "QFC Vitamin D Whole Milk, 1 gal",
+      "price": 3.99,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "gal",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/qfc-bellevue-35802450/?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "eggs",
+      "product_name": "QFC Cage Free Large White Eggs, 12 ct",
+      "price": 2.39,
+      "per": "each",
+      "amount": 12.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/qfc-bellevue-35802450/?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "bread",
+      "product_name": "Kroger Enriched White Sandwich Bread, 20 oz",
+      "price": 2.49,
+      "per": "each",
+      "amount": 20.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/35802450?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "bananas",
+      "product_name": "Conventional banana",
+      "price": 0.79,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/qfc-bellevue-35802450/?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "onions",
+      "product_name": "Yellow onion",
+      "price": 0.99,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/35802450?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "tomatoes",
+      "product_name": "Roma tomatoes",
+      "price": 2.19,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/qfc-bellevue-35802447/?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "rice",
+      "product_name": "Kroger Long Grain Rice, 5 lb",
+      "price": 4.29,
+      "per": "each",
+      "amount": 5.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.qfc.com/p/kroger-long-grain-rice/0001111084703?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "yogurt",
+      "product_name": "Mountain High Plain Yogurt Tub, 32 oz",
+      "price": 5.49,
+      "per": "each",
+      "amount": 32.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.qfc.com/pb/mountain-high/traditional-yogurt/0200900001?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 59.26623433397617,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:22:10.866067+00:00"
+   },
+   {
+    "brand_key": "safeway",
+    "prices": [
+     {
+      "item": "milk",
+      "product_name": "Lucerne Vitamin D Milk, 128 fl oz (1 gal)",
+      "price": 4.39,
+      "per": "each",
+      "amount": 128.0,
+      "amount_unit": "fl_oz",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://airbnb.failover.uber.com/store/safeway-1645-140th-ave-nes/PRsLAVd-VmGQ8zHVE29hLw?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "eggs",
+      "product_name": "Lucerne Cage Free Grade A Eggs, large, 18 ct",
+      "price": 3.09,
+      "per": "each",
+      "amount": 18.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://airbnb.failover.uber.com/store/safeway-1645-140th-ave-nes/PRsLAVd-VmGQ8zHVE29hLw?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "bread",
+      "product_name": "Oven Joy Enriched White Bread, 22 oz",
+      "price": 2.59,
+      "per": "each",
+      "amount": 22.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://airbnb.failover.uber.com/store/safeway-1645-140th-ave-nes/PRsLAVd-VmGQ8zHVE29hLw?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "bananas",
+      "product_name": "Loose bananas, sold by weight",
+      "price": 0.59,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": true,
+      "source_kind": "delivery_app",
+      "source_url": "https://airbnb.failover.uber.com/store/safeway-1645-140th-ave-nes/PRsLAVd-VmGQ8zHVE29hLw?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "onions",
+      "product_name": "Yellow onion, loose",
+      "price": 1.09,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": true,
+      "source_kind": "delivery_app",
+      "source_url": "https://airbnb.failover.uber.com/store/safeway-1645-140th-ave-nes/PRsLAVd-VmGQ8zHVE29hLw?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "tomatoes",
+      "product_name": "Red Roma tomato, loose",
+      "price": 3.39,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://airbnb.failover.uber.com/store/safeway-1645-140th-ave-nes/PRsLAVd-VmGQ8zHVE29hLw?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "rice",
+      "product_name": "Sun Luck Niko Niko Calrose Rice, 5 lb",
+      "price": 14.79,
+      "per": "each",
+      "amount": 5.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://airbnb.failover.uber.com/store/safeway-1645-140th-ave-nes/PRsLAVd-VmGQ8zHVE29hLw?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "yogurt",
+      "product_name": "FAGE Total 0% Milkfat Strained Yogurt, 32 oz",
+      "price": 8.49,
+      "per": "each",
+      "amount": 32.0,
+      "amount_unit": "oz",
+      "on_sale": true,
+      "source_kind": "delivery_app",
+      "source_url": "https://airbnb.failover.uber.com/store/safeway-1645-140th-ave-nes/PRsLAVd-VmGQ8zHVE29hLw?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 50.74141125002643,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:22:10.866067+00:00"
+   },
+   {
+    "brand_key": "target",
+    "prices": [
+     {
+      "item": "milk",
+      "product_name": "Good & Gather Vitamin D Whole Milk, 1 gal",
+      "price": 2.99,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "gal",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/s/gallon%2Bof%2Bmilk?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "eggs",
+      "product_name": "Good & Gather Grade A Large Eggs, 12 ct",
+      "price": 1.49,
+      "per": "each",
+      "amount": 12.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/p/-/A-14713534?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "bread",
+      "product_name": "Market Pantry White Sandwich Bread, 20 oz",
+      "price": 1.69,
+      "per": "each",
+      "amount": 20.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/c/breads-bakery-bread-grocery/market-pantry/-/N-5xt18Z85ceg?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "bananas",
+      "product_name": "Good & Gather Fresh Banana, 1 ct",
+      "price": 0.29,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/sl/bellevue-4th-st-and-116th-ave/3275/grocery?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "onions",
+      "product_name": "Fresh White Onion, 1 ct",
+      "price": 1.49,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/sl/bellevue-4th-st-and-116th-ave/3275/grocery?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "tomatoes",
+      "product_name": "Fresh Roma Tomato, 1 ct",
+      "price": 0.29,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/s/tomato%2Bfresh?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "rice",
+      "product_name": "Good & Gather Enriched Long Grain White Rice, 32 oz",
+      "price": 1.99,
+      "per": "each",
+      "amount": 32.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/c/rice-grains-dried-beans-pantry-grocery/in-stores/-/N-x1fg3?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "yogurt",
+      "product_name": "Good & Gather Greek Plain Nonfat Yogurt, 32 oz",
+      "price": 3.29,
+      "per": "each",
+      "amount": 32.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/c/yogurt-dairy-eggs-cheese-grocery/does-not-contain-milk-fat/-/N-5xszfZv4re4?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 72.64633541699732,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:22:10.866067+00:00"
+   },
+   {
+    "brand_key": "trader_joes",
+    "prices": [
+     {
+      "item": "milk",
+      "product_name": "Milk, 1 gallon",
+      "price": 3.29,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "gal",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/en/business/trader-joes-3947/menu",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "eggs",
+      "product_name": "Trader Joe\u2019s Pasture Raised Large Brown Eggs, 1 dozen",
+      "price": 5.99,
+      "per": "each",
+      "amount": 12.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.traderjoes.com/home/products/pdp/pasture-rasied-large-brown-egss-062124?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "bread",
+      "product_name": "Trader Joe\u2019s White Sliced Bread, 22 oz",
+      "price": 2.29,
+      "per": "each",
+      "amount": 22.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.traderjoes.com/home/products/pdp/white-sliced-bread-060500?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "bananas",
+      "product_name": "Trader Joe\u2019s Bananas",
+      "price": 0.23,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.traderjoes.com/home/products/pdp/bananas-048053?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "tomatoes",
+      "product_name": "Tomatoes",
+      "price": 0.19,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/en/business/trader-joes-3947/menu",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "rice",
+      "product_name": "Trader Joe\u2019s Jasmine Rice From Thailand, 3 lb",
+      "price": 3.99,
+      "per": "each",
+      "amount": 3.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.traderjoes.com/home/products/pdp/jasmine-rice-from-thailand-052252?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     },
+     {
+      "item": "yogurt",
+      "product_name": "Trader Joe\u2019s Greek Whole Milk Yogurt Plain, 16 oz",
+      "price": 2.99,
+      "per": "each",
+      "amount": 16.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.traderjoes.com/home/products/pdp/greek-whole-milk-yogurt-plain-069707?utm_source=openai",
+      "captured_at": "2026-12-01T20:22:10.866067+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 89.91130166698713,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:22:10.866067+00:00"
+   },
+   {
+    "brand_key": "whole_foods",
+    "prices": [],
+    "dropped": [],
+    "error": null,
+    "seconds": 54.3387834589812,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:22:10.866067+00:00"
+   }
+  ],
+  "indian-veg-pantry": [
+   {
+    "brand_key": "local-h-mart",
+    "prices": [
+     {
+      "item": "basmati rice",
+      "product_name": "Royal Basmati Rice, 10 lb",
+      "price": 20.39,
+      "per": "each",
+      "amount": 10.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.instacart.com/store/s?actid=bfcb34ff-46ea-43c1-a07a-96f6460a18c7&k=chopped+fresh+cilantro+leaves&utm_source=openai",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     },
+     {
+      "item": "onions",
+      "product_name": "Yellow Onion, loose",
+      "price": 1.19,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.instacart.com/store/s?actid=bfcb34ff-46ea-43c1-a07a-96f6460a18c7&k=chopped+fresh+cilantro+leaves&utm_source=openai",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     },
+     {
+      "item": "tomatoes",
+      "product_name": "Tomato 5\u00d76",
+      "price": 2.99,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.instacart.com/store/s?actid=bfcb34ff-46ea-43c1-a07a-96f6460a18c7&k=chopped+fresh+cilantro+leaves&utm_source=openai",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     },
+     {
+      "item": "potatoes",
+      "product_name": "Russet Potato Bag, 5 lb",
+      "price": 3.59,
+      "per": "each",
+      "amount": 5.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.instacart.com/store/s?actid=bfcb34ff-46ea-43c1-a07a-96f6460a18c7&k=chopped+fresh+cilantro+leaves&utm_source=openai",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     },
+     {
+      "item": "yogurt",
+      "product_name": "Chobani Plain Whole Milk Greek Yogurt, 32 oz",
+      "price": 8.39,
+      "per": "each",
+      "amount": 32.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.instacart.com/store/hmart/products/72081-chobani-whole-milk-plain-greek-yogurt-32-oz?utm_source=openai",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     },
+     {
+      "item": "cilantro",
+      "product_name": "Cilantro, 1 each",
+      "price": 1.19,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.instacart.com/store/s?actid=bfcb34ff-46ea-43c1-a07a-96f6460a18c7&k=chopped+fresh+cilantro+leaves&utm_source=openai",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 77.84784808300901,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:28:09.768114+00:00"
+   },
+   {
+    "brand_key": "local-kitchen-market",
+    "prices": [],
+    "dropped": [],
+    "error": null,
+    "seconds": 32.96255354199093,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:28:09.768114+00:00"
+   },
+   {
+    "brand_key": "local-pcc-community-markets",
+    "prices": [
+     {
+      "item": "onions",
+      "product_name": "Organic Local Yellow Onions, loose",
+      "price": 1.99,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/pcc-community-markets-bellevue-24769423/",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     },
+     {
+      "item": "tomatoes",
+      "product_name": "Organic Roma Tomatoes, loose",
+      "price": 3.99,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/pcc-community-markets-bellevue-24769423/",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     },
+     {
+      "item": "potatoes",
+      "product_name": "Organic Yukon Gold Potato, loose",
+      "price": 1.29,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": true,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/pcc-community-markets-bellevue-24769423/",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 84.49739929102361,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:28:09.768114+00:00"
+   },
+   {
+    "brand_key": "local-rose-market",
+    "prices": [],
+    "dropped": [],
+    "error": null,
+    "seconds": 27.080018958018627,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:28:09.768114+00:00"
+   },
+   {
+    "brand_key": "local-uwajimaya",
+    "prices": [
+     {
+      "item": "onions",
+      "product_name": "Yellow Onion, loose",
+      "price": 1.19,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.instacart.com/products/3265975-yellow-onion-each?retailerSlug=uwajimaya",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     },
+     {
+      "item": "cilantro",
+      "product_name": "Organic Cilantro, 1 bunch",
+      "price": 1.59,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.instacart.com/products/17329994-cilantro-per-lb?retailerSlug=uwajimaya",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 79.65980591700645,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:28:09.768114+00:00"
+   },
+   {
+    "brand_key": "qfc",
+    "prices": [
+     {
+      "item": "onions",
+      "product_name": "Medium Yellow Onions",
+      "price": 0.99,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/qfc-bellevue-35802859/",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     },
+     {
+      "item": "tomatoes",
+      "product_name": "Roma Tomatoes",
+      "price": 2.19,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/qfc-bellevue-35802859/",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     },
+     {
+      "item": "potatoes",
+      "product_name": "Russet Potato, loose",
+      "price": 1.39,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/qfc-bellevue-35802859/",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 53.07321125001181,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:28:09.768114+00:00"
+   },
+   {
+    "brand_key": "safeway",
+    "prices": [
+     {
+      "item": "onions",
+      "product_name": "Yellow onion, loose",
+      "price": 1.49,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/1741650?pickup=false&utm_source=openai",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     },
+     {
+      "item": "tomatoes",
+      "product_name": "Roma tomatoes, loose",
+      "price": 2.99,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/1741650?pickup=false&utm_source=openai",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     },
+     {
+      "item": "potatoes",
+      "product_name": "Russet potato, loose",
+      "price": 0.89,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": true,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/1741650?pickup=false&utm_source=openai",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     },
+     {
+      "item": "cilantro",
+      "product_name": "Nature\u2019s Greens Fresh Cilantro Bunch",
+      "price": 1.49,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://apple-maps-app-clip.failover.ubereats.com/store/safeway-1645-140th-ave-nes/PRsLAVd-VmGQ8zHVE29hLw?utm_source=openai",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 358.89030058297794,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:28:09.768114+00:00"
+   },
+   {
+    "brand_key": "target",
+    "prices": [
+     {
+      "item": "basmati rice",
+      "product_name": "Good & Gather Basmati Rice, 32 oz",
+      "price": 3.89,
+      "per": "each",
+      "amount": 32.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/s/basmati%2Brice?utm_source=openai",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     },
+     {
+      "item": "onions",
+      "product_name": "Fresh Yellow Onion, 1 ct",
+      "price": 1.49,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/p/-/A-13474244?utm_source=openai",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     },
+     {
+      "item": "tomatoes",
+      "product_name": "Fresh Organic Roma Tomatoes, 1 lb package",
+      "price": 2.99,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/c/fresh-tomatoes-vegetables-produce-grocery/-/N-tuolb?utm_source=openai",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     },
+     {
+      "item": "potatoes",
+      "product_name": "Fresh Russet Potato, 1 ct",
+      "price": 0.79,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/c/fresh-potatoes-sweet-vegetables-produce-grocery/potatoes/-/N-38su9Zkj7tx?utm_source=openai",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     },
+     {
+      "item": "yogurt",
+      "product_name": "Good & Gather Greek Plain Whole Milk Yogurt, 32 oz",
+      "price": 3.79,
+      "per": "each",
+      "amount": 32.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/s/whole%2Bmilk%2Byoghurt?utm_source=openai",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     },
+     {
+      "item": "cilantro",
+      "product_name": "Organic Fresh Cilantro, 1 ct",
+      "price": 1.79,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/p/-/A-95161820?utm_source=openai",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 47.31574874999933,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:28:09.768114+00:00"
+   },
+   {
+    "brand_key": "trader_joes",
+    "prices": [
+     {
+      "item": "paneer",
+      "product_name": "Trader Joe\u2019s Paneer Indian Style Cheese, 10 oz",
+      "price": 4.99,
+      "per": "each",
+      "amount": 10.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.traderjoes.com/home?stream=top&utm_source=openai",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     },
+     {
+      "item": "basmati rice",
+      "product_name": "Trader Joe\u2019s Basmati Rice from India, 2 lb",
+      "price": 2.99,
+      "per": "each",
+      "amount": 2.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.traderjoes.com/home/products/pdp/basmati-rice-from-india-025880?hypwct=feed_kimbino_us_trader-joes_3913179&utm_source=openai",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     },
+     {
+      "item": "onions",
+      "product_name": "Trader Joe\u2019s Vidalia Onions, 2 lb",
+      "price": 3.69,
+      "per": "each",
+      "amount": 2.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.traderjoes.com/home/products/pdp/vidalia-onions-058006?utm_source=openai",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     },
+     {
+      "item": "tomatoes",
+      "product_name": "Trader Joe\u2019s Campari Tomatoes, 1 lb",
+      "price": 3.79,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.traderjoes.com/home/products/pdp/campari-tomatoes-095554?utm_source=openai",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     },
+     {
+      "item": "potatoes",
+      "product_name": "Trader Joe\u2019s Gold Potatoes, 5 lb",
+      "price": 4.99,
+      "per": "each",
+      "amount": 5.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.traderjoes.com/home/products/pdp/gold-potatoes-5-lb-070120?utm_source=openai",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     },
+     {
+      "item": "yogurt",
+      "product_name": "Trader Joe\u2019s European Style Organic Plain Yogurt, 32 oz",
+      "price": 4.99,
+      "per": "each",
+      "amount": 32.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.traderjoes.com/home/products/pdp/european-style-organic-plain-yogurt-090588?utm_source=openai",
+      "captured_at": "2026-12-01T20:28:09.768114+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 59.748782375012524,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:28:09.768114+00:00"
+   },
+   {
+    "brand_key": "whole_foods",
+    "prices": [],
+    "dropped": [],
+    "error": null,
+    "seconds": 42.54279220796889,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:28:09.768114+00:00"
+   }
+  ],
+  "family-mixed": [
+   {
+    "brand_key": "local-h-mart",
+    "prices": [
+     {
+      "item": "chicken breast",
+      "product_name": "Fresh Chicken Boneless Breast",
+      "price": 4.79,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://sameday.hmart.com/store/hmart/products/3181247-fresh-chicken-boneless-breast-per-lb",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "eggs",
+      "product_name": "Today\u2019s Farm Large White Eggs, 18 ct",
+      "price": 9.59,
+      "per": "each",
+      "amount": 18.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://sameday.hmart.com/store/hmart/products/20104750-today-s-farm-large-white-eggs-18-ct?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "milk",
+      "product_name": "Borden Milk, Vitamin D, 1 gal",
+      "price": 10.59,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "gal",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://sameday.hmart.com/store/hmart/products/226094-borden-milk-vitamin-d-1-gl?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "apples",
+      "product_name": "Gala Apple, loose",
+      "price": 2.39,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://sameday.hmart.com/store/hmart/products/18748053-gala-apple-per-lb?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "potatoes",
+      "product_name": "White Potato, loose",
+      "price": 2.39,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://sameday.hmart.com/store/hmart/products/16345677-white-potato-each",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "cheddar cheese",
+      "product_name": "Borden Thick Cut Shredded Cheese, Sharp Cheddar, 8 oz",
+      "price": 4.79,
+      "per": "each",
+      "amount": 8.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://sameday.hmart.com/store/hmart/storefront?return_to=%2Fhelp%2Fsection%2F360007797992&utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "spinach",
+      "product_name": "Spinach Bunch, 1 bunch",
+      "price": 2.09,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://sameday.hmart.com/store/hmart/products/3182144-spinach-bunch-1-bunch",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "bread",
+      "product_name": "Sara Lee Sandwich White Bread, 24 oz",
+      "price": 3.99,
+      "per": "each",
+      "amount": 24.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://sameday.hmart.com/store/hmart/products/40071-sara-lee-sandwich-white-bread-24-oz?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 75.4264151250245,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:29:56.122629+00:00"
+   },
+   {
+    "brand_key": "local-kitchen-market",
+    "prices": [],
+    "dropped": [],
+    "error": null,
+    "seconds": 29.203485125035513,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:29:56.122629+00:00"
+   },
+   {
+    "brand_key": "local-pcc-community-markets",
+    "prices": [
+     {
+      "item": "chicken breast",
+      "product_name": "PCC Organic Boneless Skinless Chicken Breasts",
+      "price": 10.99,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.instacart.com/products/18593470-pcc-organic-boneless-skinless-chicken-breast-per-lb?retailerSlug=pcc-community-markets&utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "eggs",
+      "product_name": "PCC Organic Mobile Pasture Large Brown Eggs, 12 ct",
+      "price": 6.99,
+      "per": "each",
+      "amount": 12.0,
+      "amount_unit": "count",
+      "on_sale": true,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.instacart.com/store/pcc-community-markets/storefront",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "milk",
+      "product_name": "PCC Organic Whole Milk, 1 gal",
+      "price": 6.99,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "gal",
+      "on_sale": true,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.instacart.com/store/pcc-community-markets/storefront",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "apples",
+      "product_name": "Organic Gala Apple",
+      "price": 1.99,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": true,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.instacart.com/store/pcc-community-markets/storefront",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "cheddar cheese",
+      "product_name": "Tillamook Farmstyle Sharp Cheddar Cheese Slices, 8 oz",
+      "price": 5.49,
+      "per": "each",
+      "amount": 8.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.instacart.com/store/pcc-community-markets/products/190097-tillamook-farmstyle-thick-cut-sharp-cheddar-cheese-slices-8-oz?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "spinach",
+      "product_name": "Organic Girl Baby Spinach, 5 oz",
+      "price": 3.99,
+      "per": "each",
+      "amount": 5.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.instacart.com/products/17314724-organic-girl-baby-spinach-5-0-oz?retailerSlug=pcc-community-markets&utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "bread",
+      "product_name": "Naked Bread Organic Great Seed Thin Sliced, 20 oz",
+      "price": 5.99,
+      "per": "each",
+      "amount": 20.0,
+      "amount_unit": "oz",
+      "on_sale": true,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.instacart.com/store/pcc-community-markets/products/57159734-naked-bread-organic-thin-sliced-bread-20-oz?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 54.793449666001834,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:29:56.122629+00:00"
+   },
+   {
+    "brand_key": "local-rose-market",
+    "prices": [],
+    "dropped": [],
+    "error": null,
+    "seconds": 26.515452541993,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:29:56.122629+00:00"
+   },
+   {
+    "brand_key": "local-uwajimaya",
+    "prices": [
+     {
+      "item": "eggs",
+      "product_name": "Wilcox Family Farms Cage Free Large White Eggs, 12 ct",
+      "price": 4.39,
+      "per": "each",
+      "amount": 12.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.instacart.com/products/344593-wilcox-family-farms-cage-free-large-white-eggs-12-0-ct?retailerSlug=uwajimaya&utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "milk",
+      "product_name": "Alpenrose 2% Milk, \u00bd gallon",
+      "price": 3.59,
+      "per": "each",
+      "amount": 0.5,
+      "amount_unit": "gal",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.instacart.com/products/3149104-alpenrose-2-milk-64-oz?retailerSlug=uwajimaya&utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "bread",
+      "product_name": "Oyatsupan Kaku Shokupan Thin Slice, 10.8 oz",
+      "price": 5.49,
+      "per": "each",
+      "amount": 10.8,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.instacart.com/store/uwajimaya/products/19136792-oyatsupan-bakers-thin-slice-kaku-shokupan-11-oz?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 79.72919083299348,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:29:56.122629+00:00"
+   },
+   {
+    "brand_key": "qfc",
+    "prices": [
+     {
+      "item": "chicken breast",
+      "product_name": "Simple Truth All Natural Boneless Skinless Fresh Chicken Breast Family Pack",
+      "price": 6.99,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/qfc-bellevue-35802450/?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "eggs",
+      "product_name": "QFC Cage Free Large White Eggs, 12 ct",
+      "price": 2.39,
+      "per": "each",
+      "amount": 12.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/35802450/?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "milk",
+      "product_name": "QFC Vitamin D Whole Milk, 1 gal",
+      "price": 3.99,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "gal",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/35802450/?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "apples",
+      "product_name": "Cosmic Crisp Large Apple",
+      "price": 1.72,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/35802450/?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "potatoes",
+      "product_name": "Kroger Russet Potatoes Bag, 5 lb",
+      "price": 3.19,
+      "per": "each",
+      "amount": 5.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/35802450/?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "cheddar cheese",
+      "product_name": "Tillamook Sharp Cheddar Cheese, 1 lb",
+      "price": 8.99,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://airbnb.failover.uber.com/store/quality-food-center-bellevue-east/VFudM6hTVtGRVRLz9cc4Zg?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "spinach",
+      "product_name": "Kroger Baby Spinach, 10 oz",
+      "price": 2.69,
+      "per": "each",
+      "amount": 10.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/en/convenience/store/qfc-redmond-35802973/?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "bread",
+      "product_name": "Kroger Enriched White Sandwich Bread, 20 oz",
+      "price": 2.49,
+      "per": "each",
+      "amount": 20.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/en/convenience/store/qfc-bellevue-35802450?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 82.38976820895914,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:29:56.122629+00:00"
+   },
+   {
+    "brand_key": "safeway",
+    "prices": [
+     {
+      "item": "chicken breast",
+      "product_name": "Hand Trimmed Boneless Skinless Chicken Breast, sold by weight",
+      "price": 4.99,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": true,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/1741650/?dd_device_id=dx_88ec18387c84499a8e24e742fa36bf4d&utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "eggs",
+      "product_name": "Lucerne Farms Cage Free Large Eggs, 12 ct",
+      "price": 2.29,
+      "per": "each",
+      "amount": 12.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/1741650/?dd_device_id=dx_88ec18387c84499a8e24e742fa36bf4d&utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "milk",
+      "product_name": "Lucerne Foods Whole Milk, 1 gal",
+      "price": 4.69,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "gal",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/1741650/?dd_device_id=dx_88ec18387c84499a8e24e742fa36bf4d&utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "apples",
+      "product_name": "Honeycrisp Apple, each",
+      "price": 1.49,
+      "per": "each",
+      "amount": 0.6,
+      "amount_unit": "lb",
+      "on_sale": true,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/1741650/?dd_device_id=dx_88ec18387c84499a8e24e742fa36bf4d&utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "potatoes",
+      "product_name": "Russet Potato, loose",
+      "price": 0.89,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": true,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/1741650/?dd_device_id=dx_88ec18387c84499a8e24e742fa36bf4d&utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "spinach",
+      "product_name": "Signature Farms Spinach, 8 oz",
+      "price": 1.99,
+      "per": "each",
+      "amount": 8.0,
+      "amount_unit": "oz",
+      "on_sale": true,
+      "source_kind": "delivery_app",
+      "source_url": "https://www.doordash.com/convenience/store/1741650/?dd_device_id=dx_88ec18387c84499a8e24e742fa36bf4d&utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "bread",
+      "product_name": "Oven Joy Enriched White Bread, 22 oz",
+      "price": 2.59,
+      "per": "each",
+      "amount": 22.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "delivery_app",
+      "source_url": "https://airbnb.failover.uber.com/store/safeway-1645-140th-ave-nes/PRsLAVd-VmGQ8zHVE29hLw?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 76.09123720903881,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:29:56.122629+00:00"
+   },
+   {
+    "brand_key": "target",
+    "prices": [
+     {
+      "item": "chicken breast",
+      "product_name": "Good & Gather Fresh All Natural Boneless & Skinless Chicken Breast Value Pack, 2.5\u20135.25 lb",
+      "price": 2.29,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/sl/bellevue-4th-st-and-116th-ave/3275/grocery?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "eggs",
+      "product_name": "Good & Gather Grade A Large Eggs, 12 ct",
+      "price": 1.49,
+      "per": "each",
+      "amount": 12.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/p/-/A-14713534?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "milk",
+      "product_name": "Good & Gather Vitamin D Whole Milk, 1 gal",
+      "price": 2.99,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "gal",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/p/-/A-13276134?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "apples",
+      "product_name": "Fresh Honeycrisp Apple, each",
+      "price": 1.19,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/sl/bellevue-4th-st-and-116th-ave/3275/grocery?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "potatoes",
+      "product_name": "Fresh Russet Potato, each",
+      "price": 0.79,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/sl/bellevue-4th-st-and-116th-ave/3275/grocery?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "cheddar cheese",
+      "product_name": "Good & Gather Sharp Cheddar Cheese, 8 oz block",
+      "price": 1.99,
+      "per": "each",
+      "amount": 8.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/s/sharp%2Bcheddar?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "spinach",
+      "product_name": "Good & Gather Fresh Baby Spinach, 5 oz",
+      "price": 2.29,
+      "per": "each",
+      "amount": 5.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/c/fresh-leafy-greens-vegetables-produce-grocery/spinach/-/N-kw27yZv6hz9?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "bread",
+      "product_name": "Market Pantry White Sandwich Bread, 20 oz",
+      "price": 1.69,
+      "per": "each",
+      "amount": 20.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.target.com/sl/bellevue-4th-st-and-116th-ave/3275/grocery?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 64.49552845797734,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:29:56.122629+00:00"
+   },
+   {
+    "brand_key": "trader_joes",
+    "prices": [
+     {
+      "item": "chicken breast",
+      "product_name": "Trader Joe\u2019s Organic Free Range Boneless Skinless Chicken Breasts",
+      "price": 7.49,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.traderjoes.com/home/products/pdp/063550?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "apples",
+      "product_name": "Trader Joe\u2019s Honeycrisp Apples",
+      "price": 1.79,
+      "per": "each",
+      "amount": 1.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.traderjoes.com/home/products/pdp/honeycrisp-apples-093872?utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "potatoes",
+      "product_name": "Trader Joe\u2019s Gold Potatoes, 5 lb bag",
+      "price": 4.99,
+      "per": "each",
+      "amount": 5.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.traderjoes.com/home/ff?curius=1184&utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "bread",
+      "product_name": "Trader Joe\u2019s Sourdough Bread Sliced, 24 oz",
+      "price": 3.69,
+      "per": "each",
+      "amount": 24.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.traderjoes.com/home/search?global=no&q=mustard&section=products&utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 57.10782037500758,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:29:56.122629+00:00"
+   },
+   {
+    "brand_key": "whole_foods",
+    "prices": [
+     {
+      "item": "chicken breast",
+      "product_name": "365 by Whole Foods Market, Organic Boneless Skinless Chicken Breast; variable weight",
+      "price": 7.99,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.wholefoodsmarket.com/alm/category//Chicken?almBrandId=VUZHIFdob2xlIEZvb2Rz&content-id=amzn1.sym.1b5cb9f8-31cf-4678-a9d1-a536e58aeff6&node=2256156011&pd_rd_r=aa8f9e80-aef4-44d1-983f-f5a714ba5a38&pd_rd_w=TtB0o&pd_rd_wg=Omvbe&pf_rd_p=1b5cb9f8-31cf-4678-a9d1-a536e58aeff6&pf_rd_r=XN23TKBJPB3RE2N5BM53",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "eggs",
+      "product_name": "365 by Whole Foods Market, Outdoor Access, Non-GMO Large Brown Grade A Eggs, 12 count",
+      "price": 5.63,
+      "per": "each",
+      "amount": 12.0,
+      "amount_unit": "count",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.wholefoodsmarket.com/alm/category/fresh/Eggs-Egg-Substitutes?almBrandId=QW1hem9uIEZyZXNo&content-id=amzn1.sym.1b5cb9f8-31cf-4678-a9d1-a536e58aeff6&node=371464011&pd_rd_r=7b9102fa-9de5-4999-862a-d5aae3524bb8&pd_rd_w=pzvXU&pd_rd_wg=gbN22&pf_rd_p=1b5cb9f8-31cf-4678-a9d1-a536e58aeff6&pf_rd_r=RKR6QBHSRS66EHQ0CWAA",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "milk",
+      "product_name": "365 by Whole Foods Market, Whole Milk, Gallon, 128 fl oz",
+      "price": 6.29,
+      "per": "each",
+      "amount": 128.0,
+      "amount_unit": "fl_oz",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.wholefoodsmarket.com/alm/category?_encoding=UTF8&almBrandId=VUZHIFdob2xlIEZvb2Rz&node=371460011&pf_rd_p=74cecde8-0fd9-460c-9d60-1c7e73e51e15&pf_rd_r=AYJZ3Q0PAX5KCN93K9YG",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "apples",
+      "product_name": "Honeycrisp apple, loose",
+      "price": 2.99,
+      "per": "lb",
+      "amount": 1.0,
+      "amount_unit": "lb",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.wholefoodsmarket.com/alm/category//Fresh-Fruits?almBrandId=VUZHIFdob2xlIEZvb2Rz&content-id=amzn1.sym.e2af5fa8-735d-4724-94e7-b15c09236225&node=16318981&pd_rd_r=3f26fd2b-c417-41de-bd66-44cec7153f37&pd_rd_w=5ud6K&pd_rd_wg=9yszn&pf_rd_p=e2af5fa8-735d-4724-94e7-b15c09236225&pf_rd_r=SS20PP9HCJAV3SQ7T30Z&utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "cheddar cheese",
+      "product_name": "365 by Whole Foods Market, Shredded Mild Cheddar, 16 oz",
+      "price": 4.99,
+      "per": "each",
+      "amount": 16.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.wholefoodsmarket.com/alm/category?_encoding=UTF8&almBrandId=VUZHIFdob2xlIEZvb2Rz&node=371460011&pf_rd_p=74cecde8-0fd9-460c-9d60-1c7e73e51e15&pf_rd_r=AYJZ3Q0PAX5KCN93K9YG",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "spinach",
+      "product_name": "365 by Whole Foods Market, Organic Baby Spinach, 5 oz",
+      "price": 3.19,
+      "per": "each",
+      "amount": 5.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.wholefoodsmarket.com/fmc/category/Fresh-Packaged-Produce?almBrandId=VUZHIFdob2xlIEZvb2Rz&node=6507187011&utm_source=openai",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     },
+     {
+      "item": "bread",
+      "product_name": "Nature\u2019s Own Butterbread, sandwich loaf, 20 oz",
+      "price": 4.69,
+      "per": "each",
+      "amount": 20.0,
+      "amount_unit": "oz",
+      "on_sale": false,
+      "source_kind": "store_website",
+      "source_url": "https://www.wholefoodsmarket.com/alm/category/whole-foods-market/Breads?almBrandId=VUZHIFdob2xlIEZvb2Rz&content-id=amzn1.sym.c799102d-d6fe-42ca-8be3-308edc7b5ebc&node=18776870011&pd_rd_r=e569b014-1725-444f-a9bf-82aba190a094&pd_rd_w=S04gz&pd_rd_wg=BtqsP&pf_rd_p=c799102d-d6fe-42ca-8be3-308edc7b5ebc&pf_rd_r=G5FR6B0KENFE4HRSKW8N",
+      "captured_at": "2026-12-01T20:29:56.122629+00:00"
+     }
+    ],
+    "dropped": [],
+    "error": null,
+    "seconds": 106.33709329098929,
+    "from_cache": 0,
+    "captured_at": "2026-12-01T20:29:56.122629+00:00"
+   }
+  ]
+ }
+}

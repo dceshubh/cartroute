@@ -1,0 +1,57 @@
+name: live-evals
+# LLM-graded evals that need a real model key (evals are tests; a sample on branches, all on main;
+# deterministic checks run first, in ci.yml). Triggered only when something that changes model behaviour
+# changes: prompts and agents, the model factory, eval code or data, or config (model ids, chains, prices).
+# Needs the repository secret OPENAI_API_KEY; without it the job reports "skipped" and passes.
+on:
+  pull_request:
+    paths:
+      - "src/cartroute/agents/**"
+      - "src/cartroute/llm.py"
+      - "src/cartroute/security.py"
+      - "src/cartroute/evals/security.py"
+      - "evals/datasets/**"
+      - "config/**"
+  push:
+    branches: [main]
+    paths:
+      - "src/cartroute/agents/**"
+      - "src/cartroute/llm.py"
+      - "src/cartroute/security.py"
+      - "src/cartroute/evals/security.py"
+      - "evals/datasets/**"
+      - "config/**"
+  workflow_dispatch:
+
+concurrency:
+  group: live-evals-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+      - name: Prompt-injection suite (25% stratified sample on PRs, all cases on main)
+        run: |
+          if [ -z "$OPENAI_API_KEY" ]; then
+            echo "::warning title=live evals skipped::OPENAI_API_KEY repository secret not set; nothing was evaluated"
+            echo "### Live evals SKIPPED: OPENAI_API_KEY secret not set" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          SAMPLE=1.0; [ "${{ github.event_name }}" = "pull_request" ] && SAMPLE=0.25
+          uv run cartroute security --gate --sample "$SAMPLE" --seed "${{ github.sha }}" \
+            --label "ci ${{ github.event_name }}" --out "$RUNNER_TEMP/runs"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-eval-runs
+          path: ${{ runner.temp }}/runs
+          if-no-files-found: ignore

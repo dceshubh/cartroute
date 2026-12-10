@@ -1,0 +1,87 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+      - run: uv run ruff check src tests
+      - run: uv run ruff format --check src tests
+      - run: uv run pytest
+      - run: uv run cartroute verify --date 2026-11-29
+      # Offline eval gates on the frozen REAL-price market snapshot (deterministic, no API keys):
+      # the solver must agree with brute force / MILP, and no baseline may beat it.
+      - run: uv run cartroute verify-snapshot --snapshot latest --out "$RUNNER_TEMP/runs"
+      - run: uv run cartroute e0 --snapshot latest --gate --out "$RUNNER_TEMP/runs"
+      - run: uv run cartroute check-runs
+      # MCP tool definitions must match their reviewed pins (a changed description = possible rug pull).
+      - run: uv run cartroute mcp-pin --check
+
+  containers:
+    # Deploy-mode stack: build the image, start all six containers with dummy provider keys, and check the
+    # wiring end to end (edge → app, app → LLM gateway, app → MCP gateway → tool server). No AWS, no real keys.
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --locked
+      - run: uv run python deploy/make_env.py --ci
+      - run: docker compose -f deploy/compose.yaml up -d --build --wait --wait-timeout 300
+      - name: Edge serves the app
+        run: |
+          curl -fsS http://localhost/healthz
+          curl -fsS http://localhost/_stcore/health
+          curl -fsS http://localhost/ | grep -qi "<html"
+      - name: App reaches both gateways; pinned tools exposed
+        run: docker compose -f deploy/compose.yaml exec -T app cartroute platform-check
+      - name: Gateways refuse what they must
+        run: |
+          docker compose -f deploy/compose.yaml exec -T app python -c "
+          import os, httpx
+          base = os.environ['OPENAI_BASE_URL']
+          key = {'Authorization': 'Bearer ' + os.environ['OPENAI_API_KEY']}
+          r = httpx.post(base + '/responses', json={'model': 'gpt-unpinned'}, headers=key)
+          assert r.status_code == 403 and r.json()['error']['code'] == 'model_not_allowed', r.text
+          r = httpx.post(base + '/responses', json={'model': 'gpt-6-luna'}, headers={'Authorization': 'Bearer x'})
+          assert r.status_code == 401, r.text
+          print('LLM gateway refusals ok')
+          "
+      - name: App container has no internet route except via egress, and no provider keys
+        run: |
+          docker compose -f deploy/compose.yaml exec -T app sh -c '! env | grep -E "^(KROGER_CLIENT_SECRET|OPENAI_API_KEY=sk-)"'
+          docker compose -f deploy/compose.yaml exec -T mcp-gateway python -c "
+          import urllib.request
+          try:
+              urllib.request.urlopen('https://api.openai.com', timeout=5); raise SystemExit('mcp-gateway reached the internet')
+          except OSError: print('mcp-gateway has no internet route: ok')
+          "
+      - name: App cannot bypass the MCP gateway; the tool server refuses calls without a gateway token
+        run: |
+          docker compose -f deploy/compose.yaml exec -T app python -c "
+          import socket
+          try:
+              socket.create_connection(('mcp-tools', 8811), timeout=5); raise SystemExit('app reached mcp-tools directly')
+          except OSError: print('app cannot reach mcp-tools: ok')
+          "
+          docker compose -f deploy/compose.yaml exec -T mcp-gateway python -c "
+          from cartroute.gateways.mcp_client import McpToolClient
+          try:
+              McpToolClient('http://mcp-tools:8811/mcp', token='').call('geocode', query='98004')
+          except Exception as e: print('tool server refused an unsigned call: ok', type(e).__name__)
+          else: raise SystemExit('tool server answered without a gateway token')
+          "
+      - if: failure()
+        run: docker compose -f deploy/compose.yaml logs --tail 200
+      - if: always()
+        run: docker compose -f deploy/compose.yaml down -v

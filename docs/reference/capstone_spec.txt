@@ -1,0 +1,97 @@
+Capstone Project Specification
+AI Engineering Cohort
+
+
+Objective
+This capstone requires participants to validate their problem definition, architecture, and
+evaluation methodology before implementation. Participants must avoid common
+pitfalls like vague objectives or lack of objective performance metrics.
+
+
+
+Design Doc Requirement
+Approval of the design doc is a prerequisite for receiving an OpenAI API key.
+
+
+
+Required Design Doc Sections
+   1.​ Problem Statement: A specific, narrow definition of the challenge being
+       addressed.
+   2.​ Architecture: A high-level overview of the system design (RAG, ReAct, etc.).
+   3.​ Evaluation Criteria: Specific quantitative and qualitative success metrics.
+   4.​ Framework Justification: Selection of frameworks (e.g., Pydantic AI, smolagents,
+       LangGraph) with reasoning.
+
+Group Allocation: Capstone Groups_Nov'26
+One Pager Submission: Submission Form
+Project Requirements
+Functional systems must include:
+
+   ●​ Data Surface: A knowledge base or tool-use interface that the system actively
+      queries.
+   ●​ Core Flow: An implementation of a retrieval or orchestration flow, such as a RAG
+      pipeline, a ReAct-style loop, or Multi-Agents System.
+   ●​ Comparative Evaluation: A mandatory evaluation comparing at least two distinct
+      approaches (e.g., Vanilla RAG vs. Agent), with a justified final choice.
+   ●​ Failure Analysis: A README section documenting attempted approaches,
+      failures, and subsequent pivots.
+   ●​ User Interface (Optional): A functional interface that allows external users to
+      interact with the system.
+
+
+
+Project Timeline
+  Milestone                                    Deadline
+
+  One-Pager Submission Deadline                Friday, Nov 20th 2026, 11:59 PM IST
+
+  Project Submission Deadline                  Thursday, Dec 10th, 2026 11:59 PM IST
+
+
+
+
+Deliverables
+   ●​ Design Doc: 1–2 pages.
+   ●​ Code Repository: Access must be provided for review (waived for proprietary
+      corporate projects).
+   ●​ Documentation: max 4–5 pages.
+   ●​ Demo Video: A concise 3-minute walkthrough of the system.
+Evaluation Rubric
+  Criteria                                      Focus Area
+
+                                                Is the problem statement narrow and
+  Problem Specificity
+                                                well-defined?
+
+  Data Processing                               Effective Data Ingestion Pipeline
+
+  Retrieval Design                              For RAG or search optimization.
+
+                                                Logical design of single/multi-agent
+  Orchestration
+                                                tool use, Handling Context, etc
+
+                                                Use of LLM-as-a-judge and quantitative
+  Evaluations
+                                                metrics.
+
+                                                Justification for architectural and
+  Decision Reasoning
+                                                framework choices.
+
+
+Note: Reused projects or fabricated evaluation data will result in a score of zero.
+
+
+
+Common Failure Modes to Avoid
+   ●​ Vague Problem Statements: "An AI that helps with everything" is not a project.
+   ●​ Architecture-First Bias: Selecting complex frameworks before establishing a
+       baseline or understanding data.
+   ●​ Complexity Bias: Example, Skipping a simple baseline before adding advanced
+       retrieval techniques.
+
+
+Note: For project inspiration, participants are encouraged to refer here:
+   Project_Ideas_RAG_and_Agents.pdf ​
+

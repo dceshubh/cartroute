@@ -1,0 +1,24 @@
+{
+  "experiment": "e3_memory",
+  "created_at": "20261201T202604765343Z",
+  "git_sha": "eb90ee1d0357f697d2c8e78230783aede1a7dfae",
+  "git_dirty": true,
+  "config": {
+    "users": 4,
+    "sessions_per_user": 6,
+    "turns_per_session": 30
+  },
+  "models": {
+    "answer": "gpt-6.2-sol",
+    "memory_writer_and_summary": "gpt-6-luna"
+  },
+  "datasets": [
+    {
+      "dataset_id": "e3_template_sessions",
+      "synthetic": true,
+      "source": "cartroute.evals.e3_memory templates"
+    }
+  ],
+  "any_synthetic": true,
+  "n_results": 19
+}

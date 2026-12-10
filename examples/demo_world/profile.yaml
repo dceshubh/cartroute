@@ -1,0 +1,9 @@
+synthetic: true
+home_lat: 47.6150   # public point in downtown Bellevue, not a real home
+home_lon: -122.2010
+memberships: [costco, prime]
+default_store_id: demo-qfc
+radius_miles: 10
+max_stops: 3
+stop_penalty_usd: 5.0    # λ: what an extra stop "costs" you in time/hassle
+mile_cost_usd: 0.67      # μ: per-mile driving cost

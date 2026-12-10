@@ -1,0 +1,38 @@
+{
+  "experiment": "judge_price_faithfulness",
+  "created_at": "20261201T203003406030Z",
+  "git_sha": "4fefb0d99bc2dcf7af695c8407e62b596058f25d",
+  "git_dirty": true,
+  "config": {
+    "list": [
+      "milk",
+      "eggs",
+      "bread",
+      "rice",
+      "onions",
+      "tomatoes",
+      "bananas",
+      "paneer"
+    ],
+    "n": 47
+  },
+  "models": {
+    "judge": "gpt-5.5",
+    "price_search": "gpt-6-luna",
+    "price_extract": "gpt-6.2-sol"
+  },
+  "datasets": [
+    {
+      "dataset_id": "live_scan_rows",
+      "synthetic": false,
+      "source": "live market scan (real notes and rows)"
+    },
+    {
+      "dataset_id": "perturbed_negatives",
+      "synthetic": true,
+      "source": "copies of real rows with a corrupted field"
+    }
+  ],
+  "any_synthetic": true,
+  "n_results": 47
+}

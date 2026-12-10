@@ -1,0 +1,40 @@
+# Store-verified prices: the ground truth for the price agents.
+# Read by Claude in Chrome on each chain's own website with a store selected, signed out (Safeway, Target,
+# Walmart) or with the account's saved location (Whole Foods), at human pace, a handful of pages.
+# Same products the price agents returned in the price_sources runs, so differences are price, not product.
+# Each price is what the site showed online for that store; shelf prices can still differ.
+source: chain websites, store selected, read in a browser
+captured_at: "2026-12-09T07:30:00Z"
+synthetic: false
+rows:
+  - {brand: safeway, item: milk, product: "Lucerne Milk Whole 1 Gallon", price: 4.29,
+     store: "Safeway, 300 Bellevue Way NE (pickup store set on safeway.com)",
+     url: "https://www.safeway.com/shop/search-results.html?q=lucerne%20whole%20milk"}
+  - {brand: safeway, item: eggs, product: "Lucerne Farms Eggs Large Cage Free 12 Count", price: 1.99,
+     store: "Safeway, 300 Bellevue Way NE (pickup store set on safeway.com)",
+     url: "https://www.safeway.com/shop/search-results.html?q=lucerne%20cage%20free%20large%20eggs"}
+  - {brand: safeway, item: bananas, product: "Banana, each (approx., $0.55/lb)", price: 0.18,
+     store: "Safeway, 300 Bellevue Way NE (pickup store set on safeway.com)",
+     url: "https://www.safeway.com/shop/search-results.html?q=banana"}
+  - {brand: target, item: milk, product: "Good & Gather Vitamin D Whole Milk 1 gal", price: 3.59,
+     store: "Target, Bellevue 4th St and 116th Ave", url: "https://www.target.com/s?searchTerm=good+and+gather+whole+milk+gallon"}
+  - {brand: target, item: eggs, product: "Good & Gather Cage-Free Large White Grade A Eggs 12ct", price: 1.69,
+     store: "Target, Bellevue 4th St and 116th Ave", product_differs: true,
+     note: "the agent's 'Grade A Large Eggs 12 ct' is not listed; closest store product",
+     url: "https://www.target.com/s?searchTerm=good+and+gather+grade+a+large+eggs+12"}
+  - {brand: target, item: bananas, product: "Good & Gather Fresh Banana, each", price: 0.29,
+     store: "Target, Bellevue 4th St and 116th Ave", url: "https://www.target.com/s?searchTerm=banana"}
+  - {brand: target, item: basmati rice, product: "Good & Gather Basmati Rice 32oz", price: 3.89,
+     store: "Target, Bellevue 4th St and 116th Ave", in_store: false,
+     note: "shipping only: not stocked at the store", url: "https://www.target.com/s?searchTerm=good+and+gather+basmati+rice+32+oz"}
+  - {brand: walmart, item: milk, product: "Great Value Whole Vitamin D Milk, Gallon", price: 3.72,
+     store: "Walmart, Bellevue 98004 (store set on walmart.com)", url: "https://www.walmart.com/search?q=great+value+whole+vitamin+d+milk+gallon"}
+  - {brand: walmart, item: eggs, product: "Great Value Cage-Free Large White Eggs, 12 Count", price: 1.97,
+     store: "Walmart, Bellevue 98004 (store set on walmart.com)", url: "https://www.walmart.com/search?q=great+value+cage+free+large+white+eggs+12"}
+  - {brand: walmart, item: bananas, product: "Fresh Banana, Each (est., $0.50/lb)", price: 0.20,
+     store: "Walmart, Bellevue 98004 (store set on walmart.com)", url: "https://www.walmart.com/search?q=banana"}
+  - {brand: walmart, item: basmati rice, product: "Great Value Basmati Rice, 5 lb", price: 8.93,
+     store: "Walmart, Bellevue 98004 (store set on walmart.com)", url: "https://www.walmart.com/search?q=great+value+basmati+rice+5+lb"}
+  - {brand: whole_foods, item: eggs, product: "365 Large Brown Eggs, 12ct", price: 2.99,
+     store: "Whole Foods for ZIP 98101 (the account's saved delivery location; not changed)", store_differs: true,
+     url: "https://www.wholefoodsmarket.com/grocery/search?k=365+large+brown+eggs"}

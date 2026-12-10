@@ -1,0 +1,14 @@
+# Copy to data/private/cards.yaml (git-ignored). METADATA ONLY — never card numbers.
+# Value per $ = points_per_dollar × cents_per_point / 100.  Cash-back cards: cents_per_point 1, points = percent.
+# Copy each rule from the issuer's published terms and put the URL in `source`.
+cards:
+  - {card_id: costco-visa, name: "Costco Anywhere Visa", network: visa}
+  - {card_id: prime-visa, name: "Prime Visa", network: visa}
+reward_rules:
+  - {rule_id: cv-costco, card_id: costco-visa, chain_id: costco, points_per_dollar: 2, source: "<issuer terms URL>"}
+  - {rule_id: cv-base, card_id: costco-visa, is_base: true, points_per_dollar: 1, source: "<issuer terms URL>"}
+  - {rule_id: pv-wfm, card_id: prime-visa, chain_id: whole_foods, points_per_dollar: 5, source: "<issuer terms URL>"}
+  - {rule_id: pv-base, card_id: prime-visa, is_base: true, points_per_dollar: 1, source: "<issuer terms URL>"}
+# Example of a category card that excludes superstores/warehouse clubs:
+#  - {rule_id: x-groc, card_id: some-card, merchant_category: grocery, points_per_dollar: 4,
+#     exclude_chains: [walmart, target, costco], valid_until: 2026-12-31, source: "<url>"}

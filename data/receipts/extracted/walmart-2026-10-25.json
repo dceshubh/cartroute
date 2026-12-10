@@ -1,0 +1,64 @@
+{
+  "receipt_id": "walmart-2026-10-25",
+  "store_id": "walmart-bellevue-3098",
+  "purchased_at": "2026-10-25T14:01:00-07:00",
+  "source": "transcribed by an AI coding agent from a receipt photo; NOT human-verified",
+  "labelled_by": null,
+  "lines": [
+    {
+      "raw_text": "PEAS CARRO 007874223738",
+      "packs": 1,
+      "line_total": 0.98
+    },
+    {
+      "raw_text": "GV WK CORN 007874223750",
+      "packs": 1,
+      "line_total": 2.48
+    },
+    {
+      "raw_text": "SALAD KIT 003022306099",
+      "packs": 1,
+      "line_total": 2.97
+    },
+    {
+      "raw_text": "SALAD KIT 003022304185",
+      "packs": 1,
+      "line_total": 2.97
+    },
+    {
+      "raw_text": "ORG GARLIC 068113118073",
+      "packs": 1,
+      "line_total": 2.48
+    },
+    {
+      "raw_text": "RED ONION 3 085335700223",
+      "packs": 1,
+      "line_total": 2.0
+    },
+    {
+      "raw_text": "ORG SALAD 068113132898",
+      "packs": 1,
+      "line_total": 3.14
+    },
+    {
+      "raw_text": "POTATOES 003338353010",
+      "packs": 1,
+      "line_total": 2.47
+    },
+    {
+      "raw_text": "BELL PEPPER 085024400465 2 AT 1 FOR 0.86",
+      "packs": 2,
+      "line_total": 1.72
+    },
+    {
+      "raw_text": "TOMATO ROMA 000000004087 4.95 lb @ 0.97/lb",
+      "packs": 1,
+      "line_total": 4.8
+    },
+    {
+      "raw_text": "BEETS 000000004539",
+      "packs": 1,
+      "line_total": 2.77
+    }
+  ]
+}

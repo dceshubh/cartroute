@@ -1,0 +1,30 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	understand(understand)
+	update_list(update_list)
+	resolve(resolve)
+	confirm(confirm)
+	plan(plan)
+	respond(respond)
+	complete(complete)
+	__end__([<p>__end__</p>]):::last
+	__start__ -.-> resolve;
+	__start__ -.-> understand;
+	confirm --> plan;
+	resolve -.-> confirm;
+	resolve -.-> plan;
+	understand -.-> complete;
+	understand -. &nbsp;update&nbsp; .-> update_list;
+	update_list -.-> resolve;
+	update_list -.-> respond;
+	complete --> __end__;
+	plan --> __end__;
+	respond --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

@@ -1,0 +1,172 @@
+# Canonical grocery-item vocabulary: the targets that receipt lines (and, later, chat phrasings) resolve to.
+#
+# Written on 2026-12-01 by an AI coding agent. The maintainer spot-checked some entries; a second coding
+# agent did a full pass on 2026-12-09 (names, aliases, categories, duplicates). NOT a full human review.
+# It is a vocabulary, not measured data: generic item names a US + Indian household buys, plus
+# household / baby / personal-care items and non-grocery categories so that every receipt line has a target.
+#
+# Alias policy (keeps the retrieval ablation honest):
+#   aliases are common names, synonyms and Hindi/regional names a shopper would use
+#   (e.g. "lauki", "dhania", "kaju"). They deliberately do NOT include receipt-specific abbreviations
+#   seen on the receipts (e.g. "CSHW", "BROCI", "PLNYOG", "DKB", "KITCHEN KING"). Learning those is the job of
+#   the retrieval arms and of the history prior (confirmed past mappings), not of the vocabulary.
+#
+# category: produce | dairy | bakery | pantry | indian_pantry | spices | snacks | frozen | beverages |
+#           condiments | household | baby | personal_care | non_grocery
+dataset_id: canonical_items_2026-12-01
+synthetic: false
+source: "written by an AI coding agent on 2026-12-01; maintainer spot-checked; full pass by a second coding agent on 2026-12-09"
+items:
+  # --- produce ---
+  - {id: tomatoes, name: tomatoes, category: produce, aliases: [tomato, roma tomatoes, tamatar]}
+  - {id: onions, name: onions, category: produce, aliases: [onion, red onion, yellow onion, pyaaz]}
+  - {id: potatoes, name: potatoes, category: produce, aliases: [potato, aloo, russet potatoes]}
+  - {id: sweet_potatoes, name: sweet potatoes, category: produce, aliases: [sweet potato, yam, shakarkandi]}
+  - {id: garlic, name: garlic, category: produce, aliases: [lehsun, garlic bulbs]}
+  - {id: ginger, name: ginger, category: produce, aliases: [adrak, ginger root]}
+  - {id: green_chilies, name: green chilies, category: produce, aliases: [green chili, thai chili, serrano pepper, hari mirch]}
+  - {id: cilantro, name: cilantro, category: produce, aliases: [coriander leaves, fresh coriander, dhania]}
+  - {id: mint, name: mint, category: produce, aliases: [pudina, mint leaves]}
+  - {id: curry_leaves, name: curry leaves, category: produce, aliases: [kadi patta, curry leaf]}
+  - {id: methi_leaves, name: methi leaves, category: produce, aliases: [fenugreek leaves, fresh methi]}
+  - {id: spinach, name: spinach, category: produce, aliases: [palak, baby spinach]}
+  - {id: salad_greens, name: salad greens, category: produce, aliases: [packaged salad, lettuce, mixed greens, spring mix, romaine]}
+  - {id: salad_kit, name: salad kit, category: produce, aliases: [chopped salad kit, bagged salad kit]}
+  - {id: broccoli, name: broccoli, category: produce, aliases: [broccoli florets]}
+  - {id: cauliflower, name: cauliflower, category: produce, aliases: [gobi, cauliflower florets]}
+  - {id: carrots, name: carrots, category: produce, aliases: [carrot, gajar, baby carrots]}
+  - {id: beets, name: beets, category: produce, aliases: [beetroot, beet, chukandar]}
+  - {id: bell_peppers, name: bell peppers, category: produce, aliases: [bell pepper, capsicum, shimla mirch]}
+  - {id: cucumbers, name: cucumbers, category: produce, aliases: [cucumber, kheera]}
+  - {id: okra, name: okra, category: produce, aliases: [bhindi, ladies finger]}
+  - {id: eggplant, name: eggplant, category: produce, aliases: [brinjal, baingan]}
+  - {id: opo_squash, name: opo squash / lauki, category: produce, aliases: [lauki, bottle gourd, opo, doodhi]}
+  - {id: drumsticks, name: drumsticks (moringa), category: produce, aliases: [moringa, drumstick vegetable, sahjan]}
+  - {id: fresh_turmeric, name: fresh turmeric root, category: produce, aliases: [turmeric root, kachi haldi]}
+  - {id: lemons_limes, name: lemons and limes, category: produce, aliases: [lemon, lime, nimbu]}
+  - {id: mushrooms, name: mushrooms, category: produce, aliases: [mushroom, button mushrooms]}
+  - {id: corn, name: corn, category: produce, aliases: [sweet corn, corn on the cob, whole kernel corn, makai]}
+  - {id: avocados, name: avocados, category: produce, aliases: [avocado]}
+  - {id: bananas, name: bananas, category: produce, aliases: [banana, kela]}
+  - {id: apples, name: apples, category: produce, aliases: [apple, seb]}
+  - {id: pears, name: pears, category: produce, aliases: [pear, bosc pear, anjou pear]}
+  - {id: oranges, name: oranges, category: produce, aliases: [orange, mandarin, clementine]}
+  - {id: grapes, name: grapes, category: produce, aliases: [grape, angoor]}
+  - {id: strawberries, name: strawberries, category: produce, aliases: [strawberry]}
+  - {id: blueberries, name: blueberries, category: produce, aliases: [blueberry]}
+  - {id: pomegranates, name: pomegranates, category: produce, aliases: [pomegranate, anar]}
+  - {id: melons, name: melons, category: produce, aliases: [cantaloupe, honeydew, muskmelon, watermelon]}
+  - {id: mangoes, name: mangoes, category: produce, aliases: [mango, aam]}
+  # --- dairy & eggs ---
+  - {id: milk, name: milk, category: dairy, aliases: [whole milk, 2% milk, doodh]}
+  - {id: a2_milk, name: a2 milk, category: dairy, aliases: [a2 whole milk, a2 protein milk]}
+  - {id: plant_milk, name: plant milk, category: dairy, aliases: [almond milk, oat milk, soy milk]}
+  - {id: yogurt, name: yogurt, category: dairy, aliases: [curd, dahi, greek yogurt, skyr, plain yogurt]}
+  - {id: paneer, name: paneer, category: dairy, aliases: [indian cottage cheese, paneer block]}
+  - {id: cottage_cheese, name: cottage cheese, category: dairy, aliases: [cottage cheese cup]}
+  - {id: butter, name: butter, category: dairy, aliases: [unsalted butter, salted butter, makhan]}
+  - {id: ghee, name: ghee, category: dairy, aliases: [clarified butter]}
+  - {id: cheese, name: cheese, category: dairy, aliases: [cheddar, mozzarella, cheese slices]}
+  - {id: eggs, name: eggs, category: dairy, aliases: [egg, anda, pasture raised eggs]}
+  # --- bakery ---
+  - {id: bread, name: bread, category: bakery, aliases: [sandwich bread, white bread, whole wheat bread, loaf]}
+  - {id: tortillas_roti, name: tortillas / roti, category: bakery, aliases: [tortilla, roti, chapati]}
+  - {id: naan, name: naan, category: bakery, aliases: [naan bread]}
+  # --- pantry: grains, flours, lentils ---
+  - {id: basmati_rice, name: basmati rice, category: pantry, aliases: [basmati, basmati chawal]}
+  - {id: rice, name: rice, category: pantry, aliases: [white rice, jasmine rice, sona masoori, chawal]}
+  - {id: quinoa, name: quinoa, category: pantry, aliases: []}
+  - {id: oats, name: oats, category: pantry, aliases: [oatmeal, rolled oats]}
+  - {id: pasta, name: pasta, category: pantry, aliases: [spaghetti, penne, macaroni]}
+  - {id: atta, name: atta, category: pantry, aliases: [whole wheat flour, chapati flour]}
+  - {id: all_purpose_flour, name: all-purpose flour, category: pantry, aliases: [maida, plain flour]}
+  - {id: almond_flour, name: almond flour, category: pantry, aliases: [almond meal]}
+  - {id: besan, name: besan, category: pantry, aliases: [gram flour, chickpea flour]}
+  - {id: rava_sooji, name: rava / sooji, category: pantry, aliases: [semolina, sooji, rava]}
+  - {id: poha, name: poha, category: indian_pantry, aliases: [flattened rice, beaten rice, aval]}
+  - {id: toor_dal, name: toor dal, category: indian_pantry, aliases: [arhar dal, split pigeon peas]}
+  - {id: moong_dal, name: moong dal, category: indian_pantry, aliases: [mung dal, split mung beans]}
+  - {id: chana_dal, name: chana dal, category: indian_pantry, aliases: [split bengal gram]}
+  - {id: masoor_dal, name: masoor dal, category: indian_pantry, aliases: [red lentils]}
+  - {id: urad_dal, name: urad dal, category: indian_pantry, aliases: [split black gram]}
+  - {id: chickpeas, name: chickpeas, category: indian_pantry, aliases: [kabuli chana, garbanzo beans]}
+  - {id: rajma, name: rajma, category: indian_pantry, aliases: [kidney beans, red kidney beans]}
+  - {id: dosa_batter, name: dosa / idli batter, category: indian_pantry, aliases: [idli batter, dosa batter, idli dosa batter]}
+  - {id: pickles_achar, name: pickles / achar, category: indian_pantry, aliases: [achar, mango pickle, pickle]}
+  # --- oils ---
+  - {id: avocado_oil, name: avocado oil, category: pantry, aliases: []}
+  - {id: peanut_oil, name: peanut oil, category: pantry, aliases: [groundnut oil]}
+  - {id: olive_oil, name: olive oil, category: pantry, aliases: [extra virgin olive oil]}
+  - {id: vegetable_oil, name: vegetable oil, category: pantry, aliases: [canola oil, sunflower oil, cooking oil]}
+  - {id: mustard_oil, name: mustard oil, category: pantry, aliases: [sarson ka tel]}
+  # --- spices & seasonings ---
+  - {id: salt, name: salt, category: spices, aliases: [iodized salt, table salt, namak]}
+  - {id: sugar, name: sugar, category: pantry, aliases: [cane sugar, white sugar, cheeni]}
+  - {id: jaggery, name: jaggery, category: pantry, aliases: [gur]}
+  - {id: turmeric, name: turmeric powder, category: spices, aliases: [haldi, ground turmeric]}
+  - {id: red_chili_powder, name: red chili powder, category: spices, aliases: [lal mirch, chili powder, kashmiri chili]}
+  - {id: cumin, name: cumin, category: spices, aliases: [jeera, cumin seeds]}
+  - {id: coriander_seeds, name: coriander seeds / powder, category: spices, aliases: [whole coriander, dhania seeds, coriander powder]}
+  - {id: mustard_seeds, name: mustard seeds, category: spices, aliases: [rai, sarson]}
+  - {id: sesame_seeds, name: sesame seeds, category: spices, aliases: [til]}
+  - {id: garam_masala, name: garam masala / spice blend, category: spices, aliases: [masala powder, spice mix, sabzi masala]}
+  - {id: black_pepper, name: black pepper, category: spices, aliases: [kali mirch, peppercorns]}
+  - {id: cardamom, name: cardamom, category: spices, aliases: [elaichi]}
+  - {id: hing, name: hing, category: spices, aliases: [asafoetida]}
+  # --- snacks, nuts, sweets ---
+  - {id: cashews, name: cashews, category: snacks, aliases: [kaju, cashew nuts]}
+  - {id: almonds, name: almonds, category: snacks, aliases: [badam]}
+  - {id: peanuts, name: peanuts, category: snacks, aliases: [moongphali, groundnuts, roasted peanuts]}
+  - {id: walnuts, name: walnuts, category: snacks, aliases: [akhrot]}
+  - {id: raisins, name: raisins, category: snacks, aliases: [kishmish]}
+  - {id: makhana, name: makhana, category: snacks, aliases: [fox nuts, lotus seeds, phool makhana]}
+  - {id: namkeen, name: namkeen / indian snack mix, category: snacks, aliases: [bhujia, mixture, chivda, sev, bhel]}
+  - {id: chips, name: chips, category: snacks, aliases: [potato chips, crisps]}
+  - {id: cookies_biscuits, name: cookies / biscuits, category: snacks, aliases: [biscuits, cookies, crackers]}
+  - {id: chocolate, name: chocolate, category: snacks, aliases: [chocolate bar, candy, chocolate wafer]}
+  - {id: indian_sweets, name: indian sweets / mithai, category: snacks, aliases: [mithai, halwa, laddu, barfi, rasgulla]}
+  - {id: baking_mix, name: baking mix, category: pantry, aliases: [cake mix, brownie mix]}
+  # --- frozen ---
+  - {id: green_peas, name: green peas, category: frozen, aliases: [peas, matar, frozen peas]}
+  - {id: mixed_vegetables, name: frozen mixed vegetables, category: frozen, aliases: [mixed veg, peas and carrots, frozen vegetables]}
+  - {id: momos_dumplings, name: momos / dumplings, category: frozen, aliases: [momos, dumplings, potstickers]}
+  - {id: samosas, name: samosas, category: frozen, aliases: [samosa]}
+  - {id: spring_rolls, name: spring rolls, category: frozen, aliases: [spring roll, egg rolls]}
+  - {id: frozen_parathas, name: frozen parathas, category: frozen, aliases: [paratha]}
+  - {id: ice_cream, name: ice cream, category: frozen, aliases: [ice cream bars, kulfi, gelato]}
+  # --- beverages ---
+  - {id: water, name: water, category: beverages, aliases: [spring water, bottled water, sparkling water]}
+  - {id: juice, name: juice, category: beverages, aliases: [orange juice, apple juice]}
+  - {id: protein_shake, name: protein shake, category: beverages, aliases: [protein drink, protein beverage]}
+  - {id: soda, name: soda, category: beverages, aliases: [soft drink, cola]}
+  - {id: tea, name: tea, category: beverages, aliases: [chai, black tea, chai patti]}
+  - {id: coffee, name: coffee, category: beverages, aliases: [ground coffee, coffee beans]}
+  # --- condiments ---
+  - {id: ketchup, name: ketchup, category: condiments, aliases: [tomato ketchup]}
+  - {id: honey, name: honey, category: condiments, aliases: [shahad]}
+  - {id: peanut_butter, name: peanut butter, category: condiments, aliases: []}
+  # --- household ---
+  - {id: paper_towels, name: paper towels, category: household, aliases: [kitchen towels, paper towel rolls]}
+  - {id: toilet_paper, name: toilet paper, category: household, aliases: [bath tissue]}
+  - {id: dish_soap, name: dish soap, category: household, aliases: [dishwashing liquid, dish detergent]}
+  - {id: dishwasher_detergent, name: dishwasher detergent, category: household, aliases: [dishwasher pods]}
+  - {id: laundry_detergent, name: laundry detergent, category: household, aliases: [laundry pods]}
+  - {id: trash_bags, name: trash bags, category: household, aliases: [garbage bags]}
+  - {id: foil_wrap, name: foil and food wrap, category: household, aliases: [aluminum foil, cling wrap]}
+  - {id: cleaning_supplies, name: cleaning supplies, category: household, aliases: [all purpose cleaner, disinfectant wipes]}
+  # --- baby ---
+  - {id: diapers, name: diapers, category: baby, aliases: [baby diapers, nappies]}
+  - {id: baby_wipes, name: baby wipes, category: baby, aliases: [wipes]}
+  - {id: baby_formula, name: baby formula, category: baby, aliases: [infant formula]}
+  - {id: baby_food, name: baby food, category: baby, aliases: [baby cereal, puree pouches]}
+  # --- personal care ---
+  - {id: shampoo, name: shampoo / conditioner, category: personal_care, aliases: [shampoo, conditioner]}
+  - {id: toothpaste, name: toothpaste / toothbrush, category: personal_care, aliases: [toothpaste, toothbrush]}
+  - {id: soap, name: soap, category: personal_care, aliases: [body wash, hand soap]}
+  # --- non-grocery (bought on grocery trips; must not pollute grocery history) ---
+  - {id: clothing, name: clothing, category: non_grocery, aliases: [apparel, pants, jacket, sweater, shirt, pajamas, baby clothes]}
+  - {id: jewelry, name: jewelry, category: non_grocery, aliases: [earrings, necklace, ring]}
+  - {id: bags, name: bags, category: non_grocery, aliases: [tote bag, backpack, handbag, luggage]}
+  - {id: electronics, name: electronics, category: non_grocery, aliases: [headphones, speaker, charger]}
+  - {id: toys_books, name: toys and books, category: non_grocery, aliases: [toy, book, kids book]}
+  - {id: home_goods, name: home goods, category: non_grocery, aliases: [kitchenware, cookware, storage containers]}
